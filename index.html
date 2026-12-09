@@ -8,13 +8,14 @@
 <meta name="theme-color" content="#0B120F" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="工具">
-<meta name="description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換。">
+<meta name="apple-mobile-web-app-title" content="工具及GAME">
+<meta name="description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附四款小遊戲。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="工具">
-<meta property="og:description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換。">
+<meta property="og:title" content="工具及GAME">
+<meta property="og:description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附四款小遊戲。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2218%22%20fill%3D%22%230B6B4E%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2210.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22/%3E%3Cpath%20d%3D%22M20%205.5v8M20%2026.5v8M5.5%2020h8M26.5%2020h8%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%222%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
-<title>工具</title>
+<title>工具及GAME</title>
+<meta name="claude:search" content="無線電工程小工具，含四個計算分頁與四款小遊戲。輸入兩點的度分秒座標與高度，算出水平距離、水平角與仰角；另有自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm 與瓦特互換，每頁都附公式與代入過程。遊戲分頁有 2048、貪吃蛇、消消樂、掃雷。綠色卡片式版面，手機與電腦皆可用，支援深色模式，離線也能跑。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -24,6 +25,8 @@
   --field:#FFFFFF; --field-rule:#C4CEC7; --accent:#0B6B4E; --focus:rgba(11,107,78,.22);
   --err:#B42318; --err-ring:rgba(180,35,24,.16); --a:#2455C8; --b:#BF4516; --on-tag:#FFFFFF;
   --res:#E4EFE8; --res-rule:#CADDD1; --seg:#DDE5DF;
+  --tlt:72%; --tct:#152019;
+  --m1:#1D4ED8; --m2:#15803D; --m3:#B91C1C; --m4:#6D28D9; --m5:#B45309; --m6:#0E7490; --m7:#3F3F46; --m8:#71717A;
   --ui:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Roboto Mono",monospace;
   color-scheme:light;
@@ -34,6 +37,8 @@
     --field:#0E1612; --field-rule:#304036; --accent:#3DBB8B; --focus:rgba(61,187,139,.3);
     --err:#FF7C70; --err-ring:rgba(255,124,112,.2); --a:#8CA9FF; --b:#FF935F; --on-tag:#0A1220;
     --res:#0F201A; --res-rule:#22392F; --seg:#1A2620;
+    --tlt:36%; --tct:#EAF2EC;
+    --m1:#93B2FF; --m2:#5DD39E; --m3:#FF8A80; --m4:#C4A7FF; --m5:#F3BC55; --m6:#67E8F9; --m7:#CBD5E1; --m8:#94A3B8;
     color-scheme:dark;
   }
 }
@@ -42,6 +47,8 @@
   --field:#0E1612; --field-rule:#304036; --accent:#3DBB8B; --focus:rgba(61,187,139,.3);
   --err:#FF7C70; --err-ring:rgba(255,124,112,.2); --a:#8CA9FF; --b:#FF935F; --on-tag:#0A1220;
   --res:#0F201A; --res-rule:#22392F; --seg:#1A2620;
+  --tlt:36%; --tct:#EAF2EC;
+  --m1:#93B2FF; --m2:#5DD39E; --m3:#FF8A80; --m4:#C4A7FF; --m5:#F3BC55; --m6:#67E8F9; --m7:#CBD5E1; --m8:#94A3B8;
   color-scheme:dark;
 }
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -110,6 +117,53 @@ h1{margin:0;font:700 22px/1.2 var(--ui);letter-spacing:.03em}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fld{display:grid;gap:4px}
 
+/* 遊戲 */
+#tabGame{grid-column:1 / -1}
+.gsel{margin-bottom:12px}
+.gsel button{flex:1;min-width:0;padding:0 4px}
+.gcard{padding:12px}
+.gbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:10px}
+.gstat{display:flex;align-items:baseline;gap:5px}
+.gk{font-size:12px;color:var(--muted)}
+.gv{font:600 17px/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.gbtns{margin-left:auto;display:flex;gap:6px}
+.gbtn{min-height:34px;padding:0 12px;border:1px solid var(--field-rule);border-radius:9px;background:var(--field);color:var(--accent);font-size:13px;font-weight:600;cursor:pointer;touch-action:manipulation}
+.gbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.gbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gboard{position:relative;width:100%;max-width:400px;margin:0 auto;aspect-ratio:1;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.gmsg{margin:10px 0 0;min-height:20px;text-align:center;font-size:14px;font-weight:600;color:var(--muted)}
+.gmsg.win{color:var(--accent)} .gmsg.lose{color:var(--err)}
+.ghint{margin:12px 2px 0;font-size:13px;line-height:1.5;color:var(--muted)}
+
+/* 2048 */
+.b2048{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;height:100%;padding:6px;border-radius:12px;background:var(--seg)}
+.tl{display:grid;place-items:center;border-radius:8px;background:var(--field);font:700 min(7.2vw,30px)/1 var(--mono);font-variant-numeric:tabular-nums}
+.tl.on{background:hsl(var(--h) 58% var(--tlt));color:var(--tct)}
+.tl.md{font-size:min(6vw,26px)}
+.tl.sm{font-size:min(4.8vw,21px)}
+.tl.pop{animation:gpop .15s ease-out}
+@keyframes gpop{from{transform:scale(.62)}to{transform:scale(1)}}
+
+/* 貪吃蛇 */
+.bsnake{width:100%;height:100%;display:block;border-radius:12px;background:var(--seg)}
+
+/* 消消樂 */
+.bmatch{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;width:100%;height:100%;padding:4px;border-radius:12px;background:var(--seg)}
+.mt{display:grid;place-items:center;border:0;padding:0;border-radius:7px;background:hsl(var(--h) 58% var(--tlt));color:var(--tct);font:700 min(4.6vw,20px)/1 var(--ui);cursor:pointer;touch-action:manipulation;transition:transform .1s}
+.mt.sel{outline:3px solid var(--accent);outline-offset:-3px;transform:scale(.88)}
+.mt.gone{opacity:0;transform:scale(.4);transition:opacity .13s,transform .13s}
+.mt.nope{animation:gshake .22s}
+@keyframes gshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* 掃雷 */
+.bmine{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;width:100%;height:100%;padding:3px;border-radius:12px;background:var(--seg)}
+.mc{display:grid;place-items:center;border:0;padding:0;border-radius:5px;background:var(--field-rule);color:var(--ink);font:700 min(4.2vw,18px)/1 var(--mono);cursor:pointer;touch-action:manipulation}
+.mc.op{background:var(--field);cursor:default}
+.mc.fl{background:var(--field-rule);color:var(--err)}
+.mc.bomb{background:var(--err);color:#fff}
+.mc.n1{color:var(--m1)} .mc.n2{color:var(--m2)} .mc.n3{color:var(--m3)} .mc.n4{color:var(--m4)}
+.mc.n5{color:var(--m5)} .mc.n6{color:var(--m6)} .mc.n7{color:var(--m7)} .mc.n8{color:var(--m8)}
+
 @media (max-width:359px){
   .pt{padding:12px}
   .ln{grid-template-columns:30px minmax(0,1fr) 8px minmax(0,.8fr) 8px minmax(0,1.2fr) 8px 34px;gap:3px}
@@ -126,6 +180,7 @@ h1{margin:0;font:700 22px/1.2 var(--ui);letter-spacing:.03em}
     <button type="button" class="tab" role="tab" id="tabFsl" aria-controls="panelFsl" aria-selected="false">自由空間<wbr>路徑損耗<wbr>(FSL)</button>
     <button type="button" class="tab" role="tab" id="tabLos" aria-controls="panelLos" aria-selected="false">射頻視距<wbr>(LOS)</button>
     <button type="button" class="tab" role="tab" id="tabPow" aria-controls="panelPow" aria-selected="false">dBm／W<wbr> 轉換</button>
+    <button type="button" class="tab" role="tab" id="tabGame" aria-controls="panelGame" aria-selected="false">遊戲</button>
   </div>
 
   <div id="panelGeo" role="tabpanel" aria-labelledby="tabGeo">
@@ -302,6 +357,29 @@ h1{margin:0;font:700 22px/1.2 var(--ui);letter-spacing:.03em}
       <div class="fx-i"><p>P(W) = 10^((dBm − 30) ÷ 10)</p><p class="fx-n">每加 3 dB 功率約變 2 倍，每加 10 dB 變 10 倍</p></div>
       <div class="fx-w" id="wPow" hidden></div>
     </div>
+  </div>
+
+  <div id="panelGame" role="tabpanel" aria-labelledby="tabGame" hidden>
+    <div class="seg gsel" role="group" aria-label="選擇遊戲">
+      <button type="button" id="selG2048" aria-pressed="true">2048</button>
+      <button type="button" id="selGSnake" aria-pressed="false">貪吃蛇</button>
+      <button type="button" id="selGMatch" aria-pressed="false">消消樂</button>
+      <button type="button" id="selGMine" aria-pressed="false">掃雷</button>
+    </div>
+    <div class="card gcard">
+      <div class="gbar">
+        <div class="gstat" id="gs1"><span class="gk"></span><span class="gv"></span></div>
+        <div class="gstat" id="gs2"><span class="gk"></span><span class="gv"></span></div>
+        <div class="gstat" id="gs3" hidden><span class="gk"></span><span class="gv"></span></div>
+        <div class="gbtns">
+          <button type="button" class="gbtn" id="gFlag" aria-pressed="false" hidden>插旗</button>
+          <button type="button" class="gbtn" id="gNew">新遊戲</button>
+        </div>
+      </div>
+      <div class="gboard" id="gBoard"></div>
+      <p class="gmsg" id="gMsg"></p>
+    </div>
+    <p class="ghint" id="gHint"></p>
   </div>
 </div>
 
@@ -964,7 +1042,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
   function refreshPow() { if (PW.last === 'dbm') powFromDbm(); else powFromW(); }
 
   /* ---------- 分頁 ---------- */
-  var TABS = { geo: { tab: $('tabGeo'), panel: $('panelGeo') }, fsl: { tab: $('tabFsl'), panel: $('panelFsl') }, los: { tab: $('tabLos'), panel: $('panelLos') }, pow: { tab: $('tabPow'), panel: $('panelPow') } };
+  var TABS = { geo: { tab: $('tabGeo'), panel: $('panelGeo') }, fsl: { tab: $('tabFsl'), panel: $('panelFsl') }, los: { tab: $('tabLos'), panel: $('panelLos') }, pow: { tab: $('tabPow'), panel: $('panelPow') }, game: { tab: $('tabGame'), panel: $('panelGame') } };
   var curTab = 'geo';
   function showTab(name) {
     curTab = TABS[name] ? name : 'geo';
@@ -972,7 +1050,545 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       TABS[k].tab.setAttribute('aria-selected', String(k === curTab));
       TABS[k].panel.hidden = k !== curTab;
     });
+    if (curTab === 'game') gResume(); else gStop();
   }
+
+
+  /* ---------- 遊戲 ---------- */
+  var GB = $('gBoard'), GMSGEL = $('gMsg'), GHINT = $('gHint'), GFLAG = $('gFlag');
+  var GSEL = { g2048: $('selG2048'), gsnake: $('selGSnake'), gmatch: $('selGMatch'), gmine: $('selGMine') };
+  var GAME = { sel: 'g2048', best: { g2048: 0, gsnake: 0, gmatch: 0, gmine: 0 } };
+
+  function gStats(list) {
+    [1, 2, 3].forEach(function (i) {
+      var el = $('gs' + i), d = list[i - 1];
+      if (!d) { el.hidden = true; return; }
+      el.hidden = false;
+      el.children[0].textContent = d[0];
+      el.children[1].textContent = d[1];
+    });
+  }
+  function gMsg(t, cls) { GMSGEL.textContent = t || ''; GMSGEL.className = 'gmsg' + (cls ? ' ' + cls : ''); }
+  function gBest(id, v, lower) {
+    var b = GAME.best[id];
+    if (!b || (lower ? v < b : v > b)) { GAME.best[id] = v; save(); return true; }
+    return false;
+  }
+  function gClear() { while (GB.firstChild) GB.removeChild(GB.firstChild); }
+  function el(tag, cls, parent) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  // 0 上、1 右、2 下、3 左
+  function onSwipe(node, fn) {
+    var x0 = 0, y0 = 0, t0 = 0, on = false;
+    node.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { on = false; return; }
+      on = true; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
+    }, { passive: true });
+    node.addEventListener('touchend', function (e) {
+      if (!on) return;
+      on = false;
+      if (Date.now() - t0 > 900) return;
+      var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+      var ax = Math.abs(dx), ay = Math.abs(dy);
+      if (Math.max(ax, ay) < 22) return;
+      fn(ax > ay ? (dx > 0 ? 1 : 3) : (dy > 0 ? 2 : 0));
+    }, { passive: true });
+  }
+  function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+  /* ----- 2048 ----- */
+  var G2048 = (function () {
+    var N = 4, g, score, dead, won, root, fresh = [];
+    function hue(v) { return Math.max(0, 150 - (Math.round(Math.log(v) / Math.LN2) - 1) * 15); }
+    function add() {
+      var e = [], i;
+      for (i = 0; i < N * N; i++) if (!g[i]) e.push(i);
+      if (!e.length) return;
+      var k = e[Math.floor(Math.random() * e.length)];
+      g[k] = Math.random() < 0.9 ? 2 : 4;
+      fresh.push(k);
+    }
+    function draw() {
+      for (var i = 0; i < N * N; i++) {
+        var c = root.children[i], v = g[i];
+        c.textContent = v ? String(v) : '';
+        c.className = 'tl' + (v ? ' on' : '') + (v >= 1024 ? ' sm' : v >= 128 ? ' md' : '') +
+          (fresh.indexOf(i) >= 0 ? ' pop' : '');
+        if (v) c.style.setProperty('--h', String(hue(v))); else c.style.removeProperty('--h');
+      }
+      fresh = [];
+      if (score > GAME.best.g2048) gBest('g2048', score);
+      gStats([['分數', String(score)], ['最高', String(GAME.best.g2048)]]);
+    }
+    function move(dir) {
+      var moved = false, gained = 0, k, j, a, b;
+      for (k = 0; k < N; k++) {
+        var idx = [];
+        for (j = 0; j < N; j++) {
+          var r, c;
+          if (dir === 3) { r = k; c = j; } else if (dir === 1) { r = k; c = N - 1 - j; }
+          else if (dir === 0) { r = j; c = k; } else { r = N - 1 - j; c = k; }
+          idx.push(r * N + c);
+        }
+        var vals = [];
+        for (j = 0; j < N; j++) if (g[idx[j]]) vals.push(g[idx[j]]);
+        var out = [];
+        for (a = 0; a < vals.length; a++) {
+          if (a + 1 < vals.length && vals[a] === vals[a + 1]) {
+            out.push(vals[a] * 2); gained += vals[a] * 2; a++;
+          } else out.push(vals[a]);
+        }
+        while (out.length < N) out.push(0);
+        for (b = 0; b < N; b++) {
+          if (g[idx[b]] !== out[b]) { moved = true; if (out[b] > (g[idx[b]] || 0)) fresh.push(idx[b]); }
+          g[idx[b]] = out[b];
+        }
+      }
+      if (moved) { score += gained; add(); }
+      return moved;
+    }
+    function stuck() {
+      for (var i = 0; i < N * N; i++) {
+        if (!g[i]) return false;
+        var r = Math.floor(i / N), c = i % N;
+        if (c + 1 < N && g[i] === g[i + 1]) return false;
+        if (r + 1 < N && g[i] === g[i + N]) return false;
+      }
+      return true;
+    }
+    return {
+      hint: '滑動螢幕或按方向鍵移動，碰到相同數字會合併，目標是湊出 2048。',
+      mount: function () {
+        root = el('div', 'b2048', GB);
+        for (var i = 0; i < N * N; i++) el('div', 'tl', root);
+        onSwipe(GB, this.dir);
+      },
+      reset: function () {
+        g = []; for (var i = 0; i < N * N; i++) g.push(0);
+        score = 0; dead = false; won = false; fresh = [];
+        add(); add(); draw(); gMsg('');
+      },
+      dir: function (d) {
+        if (dead || !root) return;
+        if (!move(d)) return;
+        var hit2048 = false, i;
+        for (i = 0; i < N * N; i++) if (g[i] >= 2048) hit2048 = true;
+        draw();
+        if (hit2048 && !won) { won = true; gMsg('湊到 2048 了，可以繼續玩', 'win'); }
+        if (stuck()) {
+          dead = true;
+          gBest('g2048', score);
+          draw();
+          gMsg('沒有空格了，' + score + ' 分', 'lose');
+        }
+      }
+    };
+  })();
+
+  /* ----- 貪吃蛇 ----- */
+  var GSnake = (function () {
+    var N = 17, cv, ctx, body, dir, pend, food, timer, score, dead, run, speed;
+    function cell() { return cv.width / N; }
+    function paint() {
+      if (!ctx) return;
+      var s = cell(), i;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = cssVar('--field') || '#fff';
+      for (i = 0; i < N * N; i++) {
+        if ((Math.floor(i / N) + (i % N)) % 2) continue;
+        ctx.globalAlpha = 0.45;
+        ctx.fillRect((i % N) * s, Math.floor(i / N) * s, s, s);
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = cssVar('--b') || '#BF4516';
+      ctx.beginPath();
+      ctx.arc((food % N + 0.5) * s, (Math.floor(food / N) + 0.5) * s, s * 0.32, 0, 6.2832);
+      ctx.fill();
+      ctx.fillStyle = cssVar('--accent') || '#0B6B4E';
+      for (i = 0; i < body.length; i++) {
+        ctx.globalAlpha = i === 0 ? 1 : 0.82;
+        var p = s * (i === 0 ? 0.06 : 0.13);
+        ctx.fillRect((body[i] % N) * s + p, Math.floor(body[i] / N) * s + p, s - 2 * p, s - 2 * p);
+      }
+      ctx.globalAlpha = 1;
+      if (score > GAME.best.gsnake) gBest('gsnake', score);
+      gStats([['分數', String(score)], ['最高', String(GAME.best.gsnake)]]);
+    }
+    function drop() {
+      var free = [], i;
+      for (i = 0; i < N * N; i++) if (body.indexOf(i) < 0) free.push(i);
+      food = free.length ? free[Math.floor(Math.random() * free.length)] : -1;
+    }
+    function step() {
+      dir = pend;
+      var h = body[0], r = Math.floor(h / N), c = h % N;
+      if (dir === 0) r--; else if (dir === 1) c++; else if (dir === 2) r++; else c--;
+      if (r < 0 || c < 0 || r >= N || c >= N) return stop(true);
+      var nh = r * N + c;
+      if (body.indexOf(nh) >= 0 && nh !== body[body.length - 1]) return stop(true);
+      body.unshift(nh);
+      if (nh === food) {
+        score += 10;
+        speed = Math.max(70, speed - 4);
+        clearInterval(timer); timer = setInterval(step, speed);
+        drop();
+      } else body.pop();
+      paint();
+    }
+    function stop(lost) {
+      clearInterval(timer); timer = 0; run = false;
+      if (lost) {
+        dead = true;
+        gBest('gsnake', score);
+        paint();
+        gMsg('撞到了，' + score + ' 分', 'lose');
+      }
+    }
+    function go() {
+      if (dead || run) return;
+      run = true;
+      clearInterval(timer);
+      timer = setInterval(step, speed);
+      gMsg('');
+    }
+    function fit() {
+      if (!cv) return;
+      var w = Math.round(GB.clientWidth || 300), dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.max(100, Math.round(w * dpr));
+      cv.height = cv.width;
+      paint();
+    }
+    return {
+      hint: '滑動螢幕或按方向鍵控制方向，吃到橘點會變長，撞牆或咬到自己就結束。',
+      mount: function () {
+        cv = el('canvas', 'bsnake', GB);
+        ctx = cv.getContext('2d');
+        onSwipe(GB, this.dir);
+        window.addEventListener('resize', fit);
+      },
+      reset: function () {
+        body = [8 * N + 8, 8 * N + 7, 8 * N + 6];
+        dir = pend = 1; score = 0; dead = false; run = false; speed = 150;
+        clearInterval(timer); timer = 0;
+        drop(); fit();
+        gMsg('滑動或按方向鍵開始');
+      },
+      dir: function (d) {
+        if (dead || !cv) return;
+        if ((d === 0 && dir === 2) || (d === 2 && dir === 0) || (d === 1 && dir === 3) || (d === 3 && dir === 1)) return;
+        pend = d;
+        go();
+      },
+      stop: function () { if (run) { clearInterval(timer); timer = 0; run = false; gMsg('已暫停，滑動或按方向鍵繼續'); } },
+      kill: function () { clearInterval(timer); timer = 0; run = false; window.removeEventListener('resize', fit); }
+    };
+  })();
+
+  /* ----- 消消樂 ----- */
+  var GMatch = (function () {
+    var N = 8, K = 6, MOVES = 30, g, root, score, left, sel, busy, dead;
+    var HUE = [150, 45, 0, 265, 200, 320], SYM = ['●', '◆', '▲', '■', '★', '✚'];
+    function at(r, c) { return (r < 0 || c < 0 || r >= N || c >= N) ? -1 : g[r * N + c]; }
+    function runs() {
+      var hit = {}, r, c, i, k;
+      for (r = 0; r < N; r++) for (c = 0; c < N - 2; c++) {
+        k = at(r, c);
+        if (k < 0) continue;
+        if (at(r, c + 1) === k && at(r, c + 2) === k) for (i = 0; i < 3; i++) hit[r * N + c + i] = 1;
+      }
+      for (c = 0; c < N; c++) for (r = 0; r < N - 2; r++) {
+        k = at(r, c);
+        if (k < 0) continue;
+        if (at(r + 1, c) === k && at(r + 2, c) === k) for (i = 0; i < 3; i++) hit[(r + i) * N + c] = 1;
+      }
+      return Object.keys(hit).map(Number);
+    }
+    function draw(marks) {
+      for (var i = 0; i < N * N; i++) {
+        var b = root.children[i], v = g[i];
+        b.textContent = v < 0 ? '' : SYM[v];
+        b.className = 'mt' + (i === sel ? ' sel' : '') + (marks && marks.indexOf(i) >= 0 ? ' gone' : '');
+        if (v < 0) b.style.visibility = 'hidden';
+        else { b.style.visibility = ''; b.style.setProperty('--h', String(HUE[v])); }
+      }
+      if (score > GAME.best.gmatch) gBest('gmatch', score);
+      gStats([['分數', String(score)], ['剩餘', String(left) + ' 步'], ['最高', String(GAME.best.gmatch)]]);
+    }
+    function fall() {
+      for (var c = 0; c < N; c++) {
+        var w = N - 1;
+        for (var r = N - 1; r >= 0; r--) if (g[r * N + c] >= 0) { g[w * N + c] = g[r * N + c]; w--; }
+        for (; w >= 0; w--) g[w * N + c] = Math.floor(Math.random() * K);
+      }
+    }
+    function resolve(chain) {
+      var hit = runs();
+      if (!hit.length) {
+        busy = false;
+        if (!movable()) { shuffle(); draw(); }
+        if (left <= 0) {
+          dead = true; gBest('gmatch', score);
+          gMsg('步數用完，' + score + ' 分', 'lose');
+        }
+        return;
+      }
+      score += hit.length * 10 * chain;
+      draw(hit);
+      if (chain > 1) gMsg('連鎖 ×' + chain, 'win');
+      setTimeout(function () {
+        hit.forEach(function (i) { g[i] = -1; });
+        fall();
+        draw();
+        setTimeout(function () { resolve(chain + 1); }, 110);
+      }, 140);
+    }
+    function wouldMatch(a, b) {
+      var t = g[a]; g[a] = g[b]; g[b] = t;
+      var ok = runs().length > 0;
+      t = g[a]; g[a] = g[b]; g[b] = t;
+      return ok;
+    }
+    function movable() {
+      for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) {
+        var i = r * N + c;
+        if (c + 1 < N && wouldMatch(i, i + 1)) return true;
+        if (r + 1 < N && wouldMatch(i, i + N)) return true;
+      }
+      return false;
+    }
+    function shuffle() {
+      do {
+        for (var i = 0; i < N * N; i++) g[i] = Math.floor(Math.random() * K);
+      } while (runs().length || !movable());
+    }
+    function tap(i) {
+      if (busy || dead) return;
+      if (sel < 0) { sel = i; draw(); return; }
+      if (sel === i) { sel = -1; draw(); return; }
+      var a = sel, r1 = Math.floor(a / N), c1 = a % N, r2 = Math.floor(i / N), c2 = i % N;
+      if (Math.abs(r1 - r2) + Math.abs(c1 - c2) !== 1) { sel = i; draw(); return; }
+      sel = -1;
+      if (!wouldMatch(a, i)) {
+        draw();
+        root.children[a].classList.add('nope');
+        root.children[i].classList.add('nope');
+        setTimeout(function () { draw(); }, 240);
+        return;
+      }
+      var t = g[a]; g[a] = g[i]; g[i] = t;
+      left--; busy = true;
+      draw();
+      gMsg('');
+      setTimeout(function () { resolve(1); }, 90);
+    }
+    return {
+      hint: '點兩個相鄰的方塊交換，連成三個以上同樣的圖案就會消除，一共 30 步。',
+      mount: function () {
+        root = el('div', 'bmatch', GB);
+        for (var i = 0; i < N * N; i++) {
+          var b = el('button', 'mt', root);
+          b.type = 'button';
+          b.setAttribute('data-i', String(i));
+        }
+        root.addEventListener('click', function (e) {
+          var b = e.target.closest ? e.target.closest('.mt') : null;
+          if (b) tap(Number(b.getAttribute('data-i')));
+        });
+      },
+      reset: function () {
+        g = []; for (var i = 0; i < N * N; i++) g.push(0);
+        score = 0; left = MOVES; sel = -1; busy = false; dead = false;
+        shuffle(); draw(); gMsg('');
+      }
+    };
+  })();
+
+  /* ----- 掃雷 ----- */
+  var GMine = (function () {
+    var N = 9, MINES = 10, mine, open, flag, root, started, dead, won, secs, timer, flagMode, press;
+    function around(i, fn) {
+      var r = Math.floor(i / N), c = i % N;
+      for (var dr = -1; dr <= 1; dr++) for (var dc = -1; dc <= 1; dc++) {
+        if (!dr && !dc) continue;
+        var nr = r + dr, nc = c + dc;
+        if (nr >= 0 && nc >= 0 && nr < N && nc < N) fn(nr * N + nc);
+      }
+    }
+    function count(i) { var n = 0; around(i, function (j) { if (mine[j]) n++; }); return n; }
+    function plant(safe) {
+      var pool = [], i;
+      for (i = 0; i < N * N; i++) if (i !== safe) pool.push(i);
+      around(safe, function (j) { var k = pool.indexOf(j); if (k >= 0) pool.splice(k, 1); });
+      for (i = 0; i < MINES && pool.length; i++) {
+        var k = Math.floor(Math.random() * pool.length);
+        mine[pool[k]] = 1; pool.splice(k, 1);
+      }
+    }
+    function stats() {
+      var f = 0, i;
+      for (i = 0; i < N * N; i++) if (flag[i]) f++;
+      gStats([['地雷', String(MINES - f)], ['時間', secs + ' 秒'],
+        ['最快', GAME.best.gmine ? GAME.best.gmine + ' 秒' : '—']]);
+    }
+    function draw() {
+      for (var i = 0; i < N * N; i++) {
+        var b = root.children[i], t = '', cls = 'mc';
+        if (open[i]) {
+          cls += ' op';
+          if (mine[i]) { t = '✸'; cls += ' bomb'; }
+          else { var n = count(i); if (n) { t = String(n); cls += ' n' + n; } }
+        } else if (flag[i]) { t = '▲'; cls += ' fl'; }
+        b.textContent = t;
+        b.className = cls;
+      }
+      stats();
+    }
+    function tick() { if (!dead && !won && started) { secs++; stats(); } }
+    function begin() {
+      if (timer) return;
+      timer = setInterval(tick, 1000);
+    }
+    function halt() { clearInterval(timer); timer = 0; }
+    function flood(i) {
+      var q = [i];
+      while (q.length) {
+        var k = q.pop();
+        if (open[k] || flag[k]) continue;
+        open[k] = 1;
+        if (!count(k)) around(k, function (j) { if (!open[j] && !mine[j]) q.push(j); });
+      }
+    }
+    function check() {
+      var left = 0, i;
+      for (i = 0; i < N * N; i++) if (!mine[i] && !open[i]) left++;
+      if (left) return;
+      won = true; halt();
+      var t = Math.max(1, secs), rec = gBest('gmine', t, true);
+      for (i = 0; i < N * N; i++) if (mine[i]) flag[i] = 1;
+      draw();
+      gMsg('全部清完，' + t + ' 秒' + (rec ? '，新紀錄' : ''), 'win');
+    }
+    function tap(i, asFlag) {
+      if (dead || won) return;
+      if (asFlag) {
+        if (open[i]) return;
+        flag[i] = flag[i] ? 0 : 1;
+        draw();
+        return;
+      }
+      if (flag[i] || open[i]) return;
+      if (!started) { started = true; plant(i); begin(); }
+      if (mine[i]) {
+        dead = true; halt();
+        for (var k = 0; k < N * N; k++) if (mine[k]) open[k] = 1;
+        draw();
+        gMsg('踩到地雷了', 'lose');
+        return;
+      }
+      flood(i);
+      draw();
+      check();
+    }
+    return {
+      hint: '點格子開啟，數字是周圍的地雷數。長按格子，或先按「插旗」再點，可以標記地雷。',
+      mount: function () {
+        root = el('div', 'bmine', GB);
+        for (var i = 0; i < N * N; i++) {
+          var b = el('button', 'mc', root);
+          b.type = 'button';
+          b.setAttribute('data-i', String(i));
+        }
+        root.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+        root.addEventListener('pointerdown', function (e) {
+          var b = e.target.closest ? e.target.closest('.mc') : null;
+          if (!b) return;
+          var i = Number(b.getAttribute('data-i'));
+          press = { i: i, long: false };
+          press.t = setTimeout(function () {
+            if (press && press.i === i) { press.long = true; tap(i, true); }
+          }, 450);
+        });
+        root.addEventListener('pointerup', function (e) {
+          if (!press) return;
+          clearTimeout(press.t);
+          var b = e.target.closest ? e.target.closest('.mc') : null;
+          var long = press.long, i = press.i;
+          press = null;
+          if (!b || long) return;
+          if (Number(b.getAttribute('data-i')) !== i) return;
+          tap(i, flagMode || e.button === 2);
+        });
+        root.addEventListener('pointercancel', function () { if (press) { clearTimeout(press.t); press = null; } });
+        root.addEventListener('pointerleave', function () { if (press) { clearTimeout(press.t); press = null; } });
+      },
+      reset: function () {
+        mine = []; open = []; flag = [];
+        for (var i = 0; i < N * N; i++) { mine.push(0); open.push(0); flag.push(0); }
+        started = false; dead = false; won = false; secs = 0; press = null;
+        halt(); draw(); gMsg('');
+      },
+      flagBtn: true,
+      setFlag: function (v) { flagMode = v; },
+      stop: halt,
+      resume: function () { if (started && !dead && !won) begin(); },
+      kill: halt
+    };
+  })();
+
+  var GAMES = { g2048: G2048, gsnake: GSnake, gmatch: GMatch, gmine: GMine };
+
+  function gSelect(id, keep) {
+    if (!GAMES[id]) id = 'g2048';
+    var old = GAMES[GAME.sel];
+    if (old && old.kill) old.kill();
+    GAME.sel = id;
+    Object.keys(GSEL).forEach(function (k) { GSEL[k].setAttribute('aria-pressed', String(k === id)); });
+    gClear();
+    var G = GAMES[id];
+    GFLAG.hidden = !G.flagBtn;
+    GFLAG.setAttribute('aria-pressed', 'false');
+    if (G.setFlag) G.setFlag(false);
+    GHINT.textContent = G.hint;
+    G.mount();
+    G.reset();
+    if (!keep) save();
+  }
+  function gStop() { var G = GAMES && GAMES[GAME.sel]; if (G && G.stop) G.stop(); }
+  function gResume() { var G = GAMES && GAMES[GAME.sel]; if (G && G.resume) G.resume(); }
+
+  var GNEWBTN = $('gNew');
+  GNEWBTN.addEventListener('click', function () { GAMES[GAME.sel].reset(); });
+  GFLAG.addEventListener('click', function () {
+    var on = GFLAG.getAttribute('aria-pressed') !== 'true';
+    GFLAG.setAttribute('aria-pressed', String(on));
+    var G = GAMES[GAME.sel];
+    if (G.setFlag) G.setFlag(on);
+  });
+  Object.keys(GSEL).forEach(function (k) {
+    GSEL[k].addEventListener('click', function () { gSelect(k); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (curTab !== 'game' || e.ctrlKey || e.metaKey || e.altKey) return;
+    var a = document.activeElement;
+    if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) return;
+    var k = e.key, d = -1;
+    if (k === 'ArrowUp' || k === 'w' || k === 'W') d = 0;
+    else if (k === 'ArrowRight' || k === 'd' || k === 'D') d = 1;
+    else if (k === 'ArrowDown' || k === 's' || k === 'S') d = 2;
+    else if (k === 'ArrowLeft' || k === 'a' || k === 'A') d = 3;
+    if (d < 0) return;
+    var G = GAMES[GAME.sel];
+    if (!G.dir) return;
+    e.preventDefault();
+    G.dir(d);
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) gStop(); else if (curTab === 'game') gResume();
+  });
 
   /* ---------- 保存 ---------- */
   var saveT = 0;
@@ -987,7 +1603,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       var fsl = { f: FS.f.value, unit: FS.unit, d: FS.d.value, manual: FS.manual };
       var los = { hA: LS.hA.value, hB: LS.hB.value, man: LS.man };
       var pow = { dbm: PW.dbm.value, w: PW.w.value, unit: PW.unit, last: PW.last };
-      try { localStorage.setItem(KEY, JSON.stringify({ A: dump(P.A), B: dump(P.B), fsl: fsl, los: los, pow: pow, tab: curTab })); } catch (e) { /* 無痕模式等 */ }
+      var game = { sel: GAME.sel, best: GAME.best };
+      try { localStorage.setItem(KEY, JSON.stringify({ A: dump(P.A), B: dump(P.B), fsl: fsl, los: los, pow: pow, game: game, tab: curTab })); } catch (e) { /* 無痕模式等 */ }
     }, 250);
   }
   function load(key) { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; } }
@@ -1098,12 +1715,21 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     PW.dbm.value = saved.pow.dbm || ''; PW.w.value = saved.pow.w || '';
   } else { PW.dbm.value = '30'; setPowUnit('W'); }
   refreshPow();
+  if (saved && saved.game) {
+    if (saved.game.best) Object.keys(GAME.best).forEach(function (k) {
+      var v = Number(saved.game.best[k]);
+      if (isFinite(v) && v > 0) GAME.best[k] = v;
+    });
+    if (GAMES[saved.game.sel]) GAME.sel = saved.game.sel;
+  }
+  gSelect(GAME.sel, true);
   showTab(saved && saved.tab);
 
   TABS.geo.tab.addEventListener('click', function () { showTab('geo'); save(); });
   TABS.fsl.tab.addEventListener('click', function () { showTab('fsl'); save(); });
   TABS.los.tab.addEventListener('click', function () { showTab('los'); save(); });
   TABS.pow.tab.addEventListener('click', function () { showTab('pow'); save(); });
+  TABS.game.tab.addEventListener('click', function () { showTab('game'); save(); });
   PW.dbm.addEventListener('input', function () { PW.last = 'dbm'; powFromDbm(); save(); });
   PW.w.addEventListener('input', function () { PW.last = 'w'; powFromW(); save(); });
   [['W', PW.bW], ['mW', PW.bMW]].forEach(function (u) {
