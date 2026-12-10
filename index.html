@@ -9,13 +9,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="工具及GAME">
-<meta name="description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附六款小遊戲與多益單字練習。">
+<meta name="description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附七款小遊戲與多益單字練習。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="工具及GAME">
-<meta property="og:description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附六款小遊戲與多益單字練習。">
+<meta property="og:description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附七款小遊戲與多益單字練習。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2218%22%20fill%3D%22%230B6B4E%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2210.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22/%3E%3Cpath%20d%3D%22M20%205.5v8M20%2026.5v8M5.5%2020h8M26.5%2020h8%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%222%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
 <title>工具及GAME</title>
-<meta name="claude:search" content="無線電工程小工具，含四個計算分頁與四款小遊戲。輸入兩點的度分秒座標與高度，算出水平距離、水平角與仰角；另有自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm 與瓦特互換，每頁都附公式與代入過程。遊戲分頁有 2048、貪吃蛇、消消樂、掃雷、打地鼠、棒球打擊，另有多益常用單字練習，十種模式：閃卡、英中互選、克漏字、拼字、配對、聽音選字、聽寫、放著聽、跟讀，附 KK 音標、發音、間隔重複與每日目標。綠色卡片式版面，手機與電腦皆可用，支援深色模式，離線也能跑。">
+<meta name="claude:search" content="無線電工程小工具，含四個計算分頁與七款小遊戲。輸入兩點的度分秒座標與高度，算出水平距離、水平角與仰角；另有自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm 與瓦特互換，每頁都附公式與代入過程。遊戲分頁有 2048、貪吃蛇、消消樂、掃雷、打地鼠、棒球打擊、數獨，另有多益常用單字練習，十種模式：閃卡、英中互選、克漏字、拼字、配對、聽音選字、聽寫、放著聽、跟讀，附 KK 音標、發音、間隔重複與每日目標。綠色卡片式版面，手機與電腦皆可用，支援深色模式，離線也能跑。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -203,8 +203,8 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
 .ghint{margin:12px 2px 0;font-size:calc(13px*var(--fs));line-height:1.5;color:var(--muted)}
 
 /* 2048 */
-.b2048{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;height:100%;padding:6px;border-radius:12px;background:var(--seg)}
-.tl{display:grid;place-items:center;border-radius:8px;background:var(--field);font-weight:700;font-size:calc(min(7.2vw,30px)*var(--fs));line-height:1;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.b2048{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:6px;width:100%;height:100%;padding:6px;border-radius:12px;background:var(--seg)}
+.tl{display:grid;place-items:center;overflow:hidden;min-height:0;border-radius:8px;background:var(--field);font-weight:700;font-size:calc(min(7.2vw,30px)*var(--fs));line-height:1;font-family:var(--mono);font-variant-numeric:tabular-nums}
 .tl.on{background:hsl(var(--h) 58% var(--tlt));color:var(--tct)}
 .tl.md{font-size:calc(min(6vw,26px)*var(--fs))}
 .tl.sm{font-size:calc(min(4.8vw,21px)*var(--fs))}
@@ -212,7 +212,7 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
 @keyframes gpop{from{transform:scale(.62)}to{transform:scale(1)}}
 
 /* 打地鼠 */
-.bmole{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;height:100%;padding:8px;border-radius:12px;background:var(--seg)}
+.bmole{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:8px;width:100%;height:100%;padding:8px;border-radius:12px;background:var(--seg)}
 .hole{position:relative;display:grid;place-items:center;border:0;padding:0;background:transparent;cursor:pointer;touch-action:manipulation}
 .hole::before{content:"";position:absolute;inset:12%;border-radius:50%;background:var(--field-rule)}
 .mole{position:relative;width:62%;aspect-ratio:1;border-radius:50%;background:#9a5f2e;transform:scale(0);transition:transform .08s}
@@ -231,7 +231,7 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
 .bsnake{width:100%;height:100%;display:block;border-radius:12px;background:var(--seg)}
 
 /* 消消樂 */
-.bmatch{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;width:100%;height:100%;padding:4px;border-radius:12px;background:var(--seg)}
+.bmatch{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);gap:3px;width:100%;height:100%;padding:4px;border-radius:12px;background:var(--seg)}
 .mt{display:grid;place-items:center;border:0;padding:0;border-radius:7px;background:hsl(var(--h) 58% var(--tlt));color:var(--tct);font-weight:700;font-size:calc(min(4.6vw,20px)*var(--fs));line-height:1;font-family:var(--ui);cursor:pointer;touch-action:manipulation;transition:transform .1s}
 .mt.sel{outline:3px solid var(--accent);outline-offset:-3px;transform:scale(.88)}
 .mt.gone{opacity:0;transform:scale(.4);transition:opacity .13s,transform .13s}
@@ -239,8 +239,8 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
 @keyframes gshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 
 /* 掃雷 */
-.bmine{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;width:100%;height:100%;padding:3px;border-radius:12px;background:var(--seg)}
-.mc{display:grid;place-items:center;border:0;padding:0;border-radius:5px;background:var(--field-rule);color:var(--ink);font-weight:700;font-size:calc(min(4.2vw,18px)*var(--fs));line-height:1;font-family:var(--mono);cursor:pointer;touch-action:manipulation}
+.bmine{display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);gap:2px;width:100%;height:100%;padding:3px;border-radius:12px;background:var(--seg)}
+.mc{display:grid;place-items:center;overflow:hidden;min-height:0;border:0;padding:0;border-radius:5px;background:var(--field-rule);color:var(--ink);font-weight:700;font-size:calc(min(4.2vw,18px)*var(--fs));line-height:1;font-family:var(--mono);cursor:pointer;touch-action:manipulation}
 .mc.op{background:var(--field);cursor:default}
 .mc.fl{background:var(--field-rule);color:var(--err)}
 .mc.bomb{background:var(--err);color:#fff}
@@ -254,6 +254,27 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
   .in{padding:8px 3px}
 }
 
+/* ---------- 數獨 ---------- */
+.gboard.sud{aspect-ratio:auto}
+.bsud{display:grid;gap:10px}
+.sdiff{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;border-radius:9px;background:var(--seg)}
+.sdiff button{min-height:32px;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:calc(13px*var(--fs));font-weight:600;cursor:pointer;touch-action:manipulation}
+.sdiff button[aria-pressed="true"]{background:var(--card);color:var(--accent);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;border-radius:10px;background:var(--field-rule)}
+.sblk{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border-radius:3px;overflow:hidden;background:var(--field-rule)}
+.sc{position:relative;display:grid;place-items:center;aspect-ratio:1;min-width:0;padding:0;border:0;background:var(--field);color:var(--accent);font-family:var(--mono);font-size:calc(min(4.6vw,20px)*var(--fs));font-weight:600;line-height:1;cursor:pointer;touch-action:manipulation}
+.sc.fix{background:var(--seg);color:var(--ink)}
+.sc.rel{background:var(--res)}
+.sc.fix.rel{background:var(--res-rule)}
+.sc.same{color:var(--b)}
+.sc.bad{color:var(--err)}
+.sc.sel{box-shadow:inset 0 0 0 2px var(--accent)}
+.sc .nt{position:absolute;left:1px;right:1px;top:1px;bottom:1px;display:grid;grid-template-columns:repeat(3,1fr);font-size:calc(min(2.2vw,9px)*var(--fs));line-height:1;color:var(--faint);pointer-events:none}
+.sc .nt i{display:grid;place-items:center;font-style:normal}
+.spad{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.spad button{min-height:44px;border:1px solid var(--field-rule);border-radius:9px;background:var(--field);color:var(--ink);font-family:var(--mono);font-size:calc(19px*var(--fs));font-weight:600;cursor:pointer;touch-action:manipulation}
+.spad button.full{opacity:.35}
+.spad button.cl{font-family:var(--ui);font-size:calc(min(3.6vw,14px)*var(--fs));white-space:nowrap}
 /* ---------- 字體大小 ---------- */
 :root[data-fs="md"]{--fs:1}
 :root[data-fs="lg"]{--fs:1.14}
@@ -267,8 +288,8 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
 .fsseg button{min-width:32px;min-height:28px;font-size:calc(12.5px*var(--fs))}
 /* ---------- 浮動字 ---------- */
 #fxLayer{position:fixed;inset:0;z-index:70;overflow:hidden;pointer-events:none}
-.pop{position:absolute;font-weight:700;font-size:calc(21px*var(--fs));color:var(--accent);text-shadow:0 0 8px var(--card),0 0 16px var(--card);white-space:nowrap;animation:popUp 1s ease-out forwards}
-.pop.lose{color:var(--err)}
+.fxpop{position:absolute;font-weight:700;font-size:calc(21px*var(--fs));color:var(--accent);text-shadow:0 0 8px var(--card),0 0 16px var(--card);white-space:nowrap;animation:popUp 1s ease-out forwards}
+.fxpop.lose{color:var(--err)}
 @keyframes popUp{0%{opacity:0;transform:translate(-50%,-20%) scale(.7)}18%{opacity:1;transform:translate(-50%,-55%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-160%) scale(1)}}
 /* ---------- 通知 ---------- */
 #toastBox{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;width:min(92vw,430px);display:grid;gap:6px;justify-items:center;pointer-events:none}
@@ -507,6 +528,7 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
       <button type="button" id="selGMine" aria-pressed="false">掃雷</button>
       <button type="button" id="selGMole" aria-pressed="false">打地鼠</button>
       <button type="button" id="selGBat" aria-pressed="false">棒球打擊</button>
+      <button type="button" id="selGSud" aria-pressed="false">數獨</button>
     </div>
     <div class="card gcard">
       <div class="gbar">
@@ -2018,13 +2040,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     ['mine', '🚩', '拆彈專家', '掃雷全部清完'],
     ['mole', '🔨', '手速驚人', '打地鼠拿到 200 分以上'],
     ['hr', '⚾', '全壘打', '棒球打擊擊出全壘打'],
-    ['all6', '🎮', '六款通吃', '六款遊戲都玩過'],
+    ['all6', '🎮', '七款通吃', '七款遊戲都玩過'],
+    ['sud', '🧩', '數獨達人', '解開一盤數獨'],
     ['goal', '🎯', '今日達標', '達成當天的單字目標'],
     ['streak3', '🔥', '三天不斷', '連續三天達成目標'],
     ['perfect', '💯', '完美一輪', '單字測驗一輪全對'],
     ['w50', '📚', '單字五十', '學會 50 個單字']
   ];
-  var GNAME = { g2048: '2048', gsnake: '貪吃蛇', gmatch: '消消樂', gmine: '掃雷', gmole: '打地鼠', gbat: '棒球打擊' };
+  var GNAME = { g2048: '2048', gsnake: '貪吃蛇', gmatch: '消消樂', gmine: '掃雷', gmole: '打地鼠', gbat: '棒球打擊',
+    gsud: '數獨', gsud0: '數獨（簡單）', gsud1: '數獨（普通）', gsud2: '數獨（難）' };
 
   function slow() {
     try { return window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches; } catch (e) { return false; }
@@ -2079,7 +2103,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     var t = String(txt);
     if (t.length > 13) t = t.slice(0, 13);
     var e = document.createElement('div');
-    e.className = 'pop' + (cls ? ' ' + cls : '');
+    e.className = 'fxpop' + (cls ? ' ' + cls : '');
     e.textContent = t;
     e.style.left = Math.round(r.left + r.width / 2) + 'px';
     e.style.top = Math.round(r.top + r.height * 0.45) + 'px';
@@ -2201,8 +2225,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
 
   /* ---------- 遊戲 ---------- */
   var GB = $('gBoard'), GMSGEL = $('gMsg'), GHINT = $('gHint'), GFLAG = $('gFlag');
-  var GSEL = { g2048: $('selG2048'), gsnake: $('selGSnake'), gmatch: $('selGMatch'), gmine: $('selGMine'), gmole: $('selGMole'), gbat: $('selGBat') };
-  var GAME = { sel: 'g2048', best: { g2048: 0, gsnake: 0, gmatch: 0, gmine: 0, gmole: 0, gbat: 0 } };
+  var GSEL = { g2048: $('selG2048'), gsnake: $('selGSnake'), gmatch: $('selGMatch'), gmine: $('selGMine'), gmole: $('selGMole'), gbat: $('selGBat'), gsud: $('selGSud') };
+  var GAME = { sel: 'g2048', sudLv: 1, best: { g2048: 0, gsnake: 0, gmatch: 0, gmine: 0, gmole: 0, gbat: 0, gsud0: 0, gsud1: 0, gsud2: 0 } };
 
   function gStats(list) {
     [1, 2, 3].forEach(function (i) {
@@ -2918,7 +2942,251 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     };
   })();
 
-  var GAMES = { g2048: G2048, gsnake: GSnake, gmatch: GMatch, gmine: GMine, gmole: GMole, gbat: GBat };
+  /* ----- 數獨 ----- */
+  var GSudoku = (function () {
+    var LV = [['簡單', 42], ['普通', 34], ['難', 28]];
+    var sol = [], puz = [], val = [], note = [], cells = [], diffBtns = [], padBtns = [];
+    var sel = -1, secs = 0, timer = 0, started = false, done = false, noteMode = false, ready = false;
+
+    function cand(g, i) {
+      var r = Math.floor(i / 9), c = i % 9, used = {}, k, br, bc, rr, cc, out = [];
+      for (k = 0; k < 9; k++) { used[g[r * 9 + k]] = 1; used[g[k * 9 + c]] = 1; }
+      br = Math.floor(r / 3) * 3; bc = Math.floor(c / 3) * 3;
+      for (rr = 0; rr < 3; rr++) for (cc = 0; cc < 3; cc++) used[g[(br + rr) * 9 + bc + cc]] = 1;
+      for (k = 1; k <= 9; k++) if (!used[k]) out.push(k);
+      return out;
+    }
+    function mix(a) {
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+    function fill(g, i) {
+      while (i < 81 && g[i]) i++;
+      if (i >= 81) return true;
+      var cs = mix(cand(g, i)), k;
+      for (k = 0; k < cs.length; k++) {
+        g[i] = cs[k];
+        if (fill(g, i + 1)) return true;
+      }
+      g[i] = 0;
+      return false;
+    }
+    // 解的數量，最多數到 limit（只要知道是不是唯一解）
+    function nsol(g, limit) {
+      var i, best = -1, bn = 10, cs;
+      for (i = 0; i < 81; i++) {
+        if (g[i]) continue;
+        cs = cand(g, i);
+        if (cs.length < bn) { bn = cs.length; best = i; if (bn <= 1) break; }
+      }
+      if (best < 0) return 1;
+      if (bn === 0) return 0;
+      cs = cand(g, best);
+      var n = 0;
+      for (i = 0; i < cs.length; i++) {
+        g[best] = cs[i];
+        n += nsol(g, limit - n);
+        g[best] = 0;
+        if (n >= limit) break;
+      }
+      return n;
+    }
+    function make() {
+      var g = [], i;
+      for (i = 0; i < 81; i++) g.push(0);
+      fill(g, 0);
+      sol = g.slice();
+      var order = [];
+      for (i = 0; i < 81; i++) order.push(i);
+      mix(order);
+      var cur = g.slice(), left = 81, keep = LV[GAME.sudLv][1];
+      for (i = 0; i < order.length && left > keep; i++) {
+        var p = order[i], v = cur[p];
+        if (!v) continue;
+        cur[p] = 0;
+        if (nsol(cur.slice(), 2) !== 1) cur[p] = v; else left--;
+      }
+      puz = cur;
+    }
+    function rel(i, j) {
+      return Math.floor(i / 9) === Math.floor(j / 9) || i % 9 === j % 9 ||
+        (Math.floor(Math.floor(i / 9) / 3) === Math.floor(Math.floor(j / 9) / 3) &&
+         Math.floor((i % 9) / 3) === Math.floor((j % 9) / 3));
+    }
+    function at(i) { return puz[i] || val[i] || 0; }
+    function bad(i) {
+      var v = at(i), j;
+      if (!v) return false;
+      for (j = 0; j < 81; j++) if (j !== i && rel(i, j) && at(j) === v) return true;
+      return false;
+    }
+    function full() {
+      for (var i = 0; i < 81; i++) if (!at(i)) return false;
+      return true;
+    }
+    function stats() {
+      var k = 'gsud' + GAME.sudLv, b = GAME.best[k];
+      gStats([['難度', LV[GAME.sudLv][0]], ['時間', secs + ' 秒'], ['最快', b ? b + ' 秒' : '—']]);
+    }
+    function padState() {
+      var cnt = {}, i, v;
+      for (i = 0; i < 81; i++) { v = at(i); if (v) cnt[v] = (cnt[v] || 0) + 1; }
+      for (i = 0; i < 9; i++) padBtns[i].className = cnt[i + 1] >= 9 ? 'full' : '';
+    }
+    function draw() {
+      var sv = sel >= 0 ? at(sel) : 0, i, k;
+      for (i = 0; i < 81; i++) {
+        var b = cells[i], fix = !!puz[i], v = at(i), cls = 'sc' + (fix ? ' fix' : '');
+        if (sel >= 0 && i !== sel && rel(i, sel)) cls += ' rel';
+        if (v && sv && v === sv) cls += ' same';
+        if (v && bad(i)) cls += ' bad';
+        if (i === sel) cls += ' sel';
+        b.className = cls;
+        b.children[0].textContent = v ? String(v) : '';
+        var nt = b.children[1];
+        nt.hidden = !!v;
+        if (!v) for (k = 0; k < 9; k++) nt.children[k].textContent = (note[i] && note[i][k]) ? String(k + 1) : '';
+      }
+      stats();
+      padState();
+    }
+    function tick() { if (started && !done) { secs++; stats(); } }
+    function begin() { if (!timer && started && !done) timer = setInterval(tick, 1000); }
+    function halt() { clearInterval(timer); timer = 0; }
+    function win() {
+      done = true; halt();
+      var t = Math.max(1, secs), rec = gBest('gsud' + GAME.sudLv, t, true);
+      sel = -1; draw();
+      gMsg('解開了，' + t + ' 秒' + (rec ? '，新紀錄' : ''), 'win');
+      bd('sud'); burst(44);
+      addXp(40 + GAME.sudLv * 30);
+    }
+    function put(v) {
+      if (done || sel < 0 || puz[sel]) return;
+      if (noteMode && v) {
+        if (!note[sel]) note[sel] = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+        note[sel][v - 1] = note[sel][v - 1] ? 0 : 1;
+        val[sel] = 0;
+      } else if (v) {
+        val[sel] = val[sel] === v ? 0 : v;
+        note[sel] = null;
+        sfx('tap');
+      } else {
+        val[sel] = 0; note[sel] = null;
+      }
+      if (!started) { started = true; begin(); }
+      draw();
+      if (full()) {
+        var okAll = true;
+        for (var i = 0; i < 81; i++) if (bad(i)) okAll = false;
+        if (okAll) win(); else gMsg('填滿了，但有重複的數字', 'lose');
+      }
+    }
+    function pick(i) {
+      sel = i;
+      if (!started) { started = true; begin(); }
+      draw();
+    }
+    function setLv(n) {
+      GAME.sudLv = n;
+      diffBtns.forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === n)); });
+      save();
+      API.reset();
+    }
+    var API = {
+      hint: '點空格再按下面的數字；同一個數字再按一次可以清掉。按「筆記」可以在格子裡記候選數字。每列、每行、每宮都要有 1～9，重複的會變紅色。',
+      flagBtn: true,
+      flagLabel: '筆記',
+      setFlag: function (v) { noteMode = !!v; },
+      mount: function () {
+        GB.classList.add('sud');
+        var root = el('div', 'bsud', GB);
+        var dif = el('div', 'sdiff', root);
+        dif.setAttribute('role', 'group');
+        dif.setAttribute('aria-label', '難度');
+        diffBtns = [];
+        LV.forEach(function (d, k) {
+          var b = el('button', '', dif);
+          b.type = 'button';
+          b.textContent = d[0];
+          b.setAttribute('aria-pressed', String(k === GAME.sudLv));
+          b.addEventListener('click', function () { if (GAME.sudLv !== k) setLv(k); });
+          diffBtns.push(b);
+        });
+        var grid = el('div', 'sgrid', root), i, k;
+        cells = [];
+        for (i = 0; i < 81; i++) cells.push(null);
+        for (var blk = 0; blk < 9; blk++) {
+          var bx = el('div', 'sblk', grid);
+          for (k = 0; k < 9; k++) {
+            var r = Math.floor(blk / 3) * 3 + Math.floor(k / 3), c = (blk % 3) * 3 + (k % 3), idx = r * 9 + c;
+            var b = el('button', 'sc', bx);
+            b.type = 'button';
+            b.setAttribute('data-i', String(idx));
+            el('span', '', b);
+            var nt = el('span', 'nt', b);
+            for (var m = 0; m < 9; m++) el('i', '', nt);
+            cells[idx] = b;
+          }
+        }
+        grid.addEventListener('click', function (e) {
+          var b = e.target.closest ? e.target.closest('.sc') : null;
+          if (b) pick(Number(b.getAttribute('data-i')));
+        });
+        var pad = el('div', 'spad', root);
+        padBtns = [];
+        for (i = 1; i <= 9; i++) {
+          (function (n) {
+            var b = el('button', '', pad);
+            b.type = 'button';
+            b.textContent = String(n);
+            b.addEventListener('click', function () { put(n); });
+            padBtns.push(b);
+          })(i);
+        }
+        var cl = el('button', 'cl', pad);
+        cl.type = 'button';
+        cl.textContent = '清除';
+        cl.addEventListener('click', function () { put(0); });
+        ready = true;
+      },
+      reset: function () {
+        if (!ready) return;
+        gMsg('出題中…');
+        halt();
+        sel = -1; secs = 0; started = false; done = false;
+        val = []; note = [];
+        for (var i = 0; i < 81; i++) { val.push(0); note.push(null); }
+        make();
+        draw();
+        gMsg('');
+      },
+      // 方向鍵移動游標
+      dir: function (d) {
+        if (sel < 0) { pick(40); return; }
+        var r = Math.floor(sel / 9), c = sel % 9;
+        if (d === 0) r = (r + 8) % 9;
+        else if (d === 1) c = (c + 1) % 9;
+        else if (d === 2) r = (r + 1) % 9;
+        else c = (c + 8) % 9;
+        pick(r * 9 + c);
+      },
+      typeKey: function (k) {
+        if (k >= '1' && k <= '9') { put(Number(k)); return true; }
+        if (k === '0' || k === 'Backspace' || k === 'Delete') { put(0); return true; }
+        if (k === 'n' || k === 'N') { GFLAG.click(); return true; }
+        return false;
+      },
+      stop: halt,
+      resume: begin,
+      kill: function () { halt(); GB.classList.remove('sud'); }
+    };
+    return API;
+  })();
+
+  var GAMES = { g2048: G2048, gsnake: GSnake, gmatch: GMatch, gmine: GMine, gmole: GMole, gbat: GBat, gsud: GSudoku };
 
   function gSelect(id, keep) {
     if (!GAMES[id]) id = 'g2048';
@@ -2926,11 +3194,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     if (old && old.kill) old.kill();
     GAME.sel = id;
     FX.played[id] = 1;
-    if (Object.keys(GNAME).every(function (k) { return FX.played[k]; })) bd('all6');
+    if (Object.keys(GSEL).every(function (k) { return FX.played[k]; })) bd('all6');
     Object.keys(GSEL).forEach(function (k) { GSEL[k].setAttribute('aria-pressed', String(k === id)); });
     gClear();
     var G = GAMES[id];
     GFLAG.hidden = !G.flagBtn;
+    GFLAG.textContent = G.flagLabel || '插旗';
     GFLAG.setAttribute('aria-pressed', 'false');
     if (G.setFlag) G.setFlag(false);
     GHINT.textContent = G.hint;
@@ -2957,6 +3226,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     var a = document.activeElement;
     if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) return;
     var k = e.key, d = -1;
+    var Gk = GAMES[GAME.sel];
+    if (Gk && Gk.typeKey && Gk.typeKey(k)) { e.preventDefault(); return; }
     if (k === 'ArrowUp' || k === 'w' || k === 'W') d = 0;
     else if (k === 'ArrowRight' || k === 'd' || k === 'D') d = 1;
     else if (k === 'ArrowDown' || k === 's' || k === 'S') d = 2;
@@ -2987,7 +3258,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       var fsl = { f: FS.f.value, unit: FS.unit, d: FS.d.value, manual: FS.manual };
       var los = { hA: LS.hA.value, hB: LS.hB.value, man: LS.man };
       var pow = { dbm: PW.dbm.value, w: PW.w.value, unit: PW.unit, last: PW.last };
-      var game = { sel: GAME.sel, best: GAME.best };
+      var game = { sel: GAME.sel, best: GAME.best, sudLv: GAME.sudLv };
       var fx = { sfx: FX.sfx, fs: FX.fs, xp: FX.xp, bd: FX.bd, played: FX.played };
     var word = { mode: WD.mode, srs: WD.srs, day: WD.day, goal: WD.goal, rate: WD.rate, auto: SPEAK.on, bm: WD.bestMatch };
       try { localStorage.setItem(KEY, JSON.stringify({ A: dump(P.A), B: dump(P.B), fsl: fsl, los: los, pow: pow, game: game, word: word, fx: fx, tab: curTab })); } catch (e) { /* 無痕模式等 */ }
@@ -3104,7 +3375,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
   if (saved && saved.fx) {
     FX.sfx = saved.fx.sfx !== false;
     if (saved.fx.bd && typeof saved.fx.bd === 'object') BADGES.forEach(function (b) { if (saved.fx.bd[b[0]]) FX.bd[b[0]] = 1; });
-    if (saved.fx.played && typeof saved.fx.played === 'object') Object.keys(GNAME).forEach(function (k) { if (saved.fx.played[k]) FX.played[k] = 1; });
+    if (saved.fx.played && typeof saved.fx.played === 'object') Object.keys(GSEL).forEach(function (k) { if (saved.fx.played[k]) FX.played[k] = 1; });
     var xp = Number(saved.fx.xp);
     if (isFinite(xp) && xp > 0) FX.xp = Math.min(999999, Math.round(xp));
     if (['md', 'lg', 'xl'].indexOf(saved.fx.fs) >= 0) FX.fs = saved.fx.fs;
@@ -3119,6 +3390,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       if (isFinite(v) && v > 0) GAME.best[k] = v;
     });
     if (GAMES[saved.game.sel]) GAME.sel = saved.game.sel;
+    var sl = Number(saved.game.sudLv);
+    if (sl === 0 || sl === 1 || sl === 2) GAME.sudLv = sl;
   }
   gSelect(GAME.sel, true);
   if (saved && saved.word) {
