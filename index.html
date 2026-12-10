@@ -1915,7 +1915,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
 
   /* 放著聽 */
   function playStart() {
-    WD.q = queue(40); WD.qi = 0;
+    WD.q = queue(WORDS.length); WD.qi = 0;
     var s = stage();
     var p = el('div', 'pstage', s);
     el('div', 'fw', p).id = 'pWord';
@@ -1941,7 +1941,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     return [first, ['You will often hear the word ' + w[0] + ' at work.', '你在工作上常會聽到 ' + w[0] + ' 這個字。']];
   }
   function playShow() {
-    if (WD.qi >= WD.q.length) { WD.q = queue(40); WD.qi = 0; }
+    if (WD.qi >= WD.q.length) { WD.q = queue(WORDS.length); WD.qi = 0; }
     var w = WORDS[WD.q[WD.qi]];
     $('pWord').textContent = w[0];
     $('pKk').textContent = '[' + w[5] + ']';
@@ -1979,7 +1979,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
               later(go(function () {
                 grade(WD.q[WD.qi], true); save();
                 WD.qi++; playShow();
-                if (WD.qi >= WD.q.length) { WD.q = queue(40); WD.qi = 0; playShow(); }
+                if (WD.qi >= WD.q.length) { WD.q = queue(WORDS.length); WD.qi = 0; playShow(); }
                 playStep();
               }), 3000);
             }), 3000);
