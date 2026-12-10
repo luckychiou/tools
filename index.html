@@ -9,13 +9,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="工具及GAME">
-<meta name="description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附四款小遊戲。">
+<meta name="description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附六款小遊戲與多益單字練習。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="工具及GAME">
-<meta property="og:description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附四款小遊戲。">
+<meta property="og:description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附六款小遊戲與多益單字練習。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2218%22%20fill%3D%22%230B6B4E%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2210.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22/%3E%3Cpath%20d%3D%22M20%205.5v8M20%2026.5v8M5.5%2020h8M26.5%2020h8%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%222%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
 <title>工具及GAME</title>
-<meta name="claude:search" content="無線電工程小工具，含四個計算分頁與四款小遊戲。輸入兩點的度分秒座標與高度，算出水平距離、水平角與仰角；另有自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm 與瓦特互換，每頁都附公式與代入過程。遊戲分頁有 2048、貪吃蛇、消消樂、掃雷。綠色卡片式版面，手機與電腦皆可用，支援深色模式，離線也能跑。">
+<meta name="claude:search" content="無線電工程小工具，含四個計算分頁與四款小遊戲。輸入兩點的度分秒座標與高度，算出水平距離、水平角與仰角；另有自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm 與瓦特互換，每頁都附公式與代入過程。遊戲分頁有 2048、貪吃蛇、消消樂、掃雷、打地鼠、棒球打擊，另有多益常用單字練習，十種模式：閃卡、英中互選、克漏字、拼字、配對、聽音選字、聽寫、放著聽、跟讀，附 KK 音標、發音、間隔重複與每日目標。綠色卡片式版面，手機與電腦皆可用，支援深色模式，離線也能跑。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -53,103 +53,186 @@
 }
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--ui)}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:calc(15px*var(--fs));line-height:1.5;font-family:var(--ui)}
 [hidden]{display:none!important}
 input,button{font:inherit}
 
 .app{max-width:540px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:22px 32px}
-h1{margin:0;font:700 22px/1.2 var(--ui);letter-spacing:.03em}
-.hint{margin:4px 0 16px;font-size:13px;line-height:1.5;color:var(--muted)}
+h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-family:var(--ui);letter-spacing:.03em}
+.hint{margin:4px 0 16px;font-size:calc(13px*var(--fs));line-height:1.5;color:var(--muted)}
 
 .card{background:var(--card);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
 .pt{display:grid;gap:8px;padding:14px 16px}
 .pt+.pt{border-top:1px solid var(--rule)}
-.pt-head{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
-.pt-head .note{margin-left:auto;font-size:12.5px;font-weight:400;color:var(--muted)}
-.tag{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;font:600 14px/1 var(--mono);color:var(--on-tag)}
+.pt-head{display:flex;align-items:center;gap:8px;font-size:calc(15px*var(--fs));font-weight:600}
+.pt-head .note{margin-left:auto;font-size:calc(12.5px*var(--fs));font-weight:400;color:var(--muted)}
+.tag{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;font-weight:600;font-size:calc(14px*var(--fs));line-height:1;font-family:var(--mono);color:var(--on-tag)}
 .tag-a{background:var(--a)} .tag-b{background:var(--b)}
 
 .ln{display:grid;grid-template-columns:34px minmax(0,1fr) 10px minmax(0,.8fr) 10px minmax(0,1.2fr) 10px 40px;align-items:center;gap:4px}
 .ln-h{grid-template-columns:34px minmax(0,186px)}
-.ax{font-size:13px;color:var(--muted)}
-.sym{font:500 16px/1 var(--mono);color:var(--faint);text-align:center}
-.in{display:block;width:100%;min-width:0;padding:9px 6px;border:1px solid var(--field-rule);border-radius:9px;background:var(--field);color:var(--ink);font:500 16px/1.3 var(--mono);text-align:center;-webkit-appearance:none;appearance:none}
+.ax{font-size:calc(13px*var(--fs));color:var(--muted)}
+.sym{font-weight:500;font-size:calc(16px*var(--fs));line-height:1;font-family:var(--mono);color:var(--faint);text-align:center}
+.in{display:block;width:100%;min-width:0;padding:9px 6px;border:1px solid var(--field-rule);border-radius:9px;background:var(--field);color:var(--ink);font-weight:500;font-size:calc(16px*var(--fs));line-height:1.3;font-family:var(--mono);text-align:center;-webkit-appearance:none;appearance:none}
 .in::placeholder{color:var(--faint);font-weight:400}
 .in:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--focus)}
 .in.bad{border-color:var(--err);box-shadow:0 0 0 3px var(--err-ring)}
-.hemi{align-self:stretch;min-height:40px;padding:0;border:1px solid var(--field-rule);border-radius:9px;background:var(--field);color:var(--accent);font:600 15px/1 var(--mono);cursor:pointer}
+.hemi{align-self:stretch;min-height:40px;padding:0;border:1px solid var(--field-rule);border-radius:9px;background:var(--field);color:var(--accent);font-weight:600;font-size:calc(15px*var(--fs));line-height:1;font-family:var(--mono);cursor:pointer}
 .hemi:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hw{position:relative}
 .hw .in{text-align:left;padding:9px 34px 9px 10px}
-.hw .u{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:400 13px/1 var(--mono);color:var(--faint);pointer-events:none}
-.err{margin:0;font-size:12.5px;line-height:1.4;color:var(--err)}
+.hw .u{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-weight:400;font-size:calc(13px*var(--fs));line-height:1;font-family:var(--mono);color:var(--faint);pointer-events:none}
+.err{margin:0;font-size:calc(12.5px*var(--fs));line-height:1.4;color:var(--err)}
 
 .res{background:var(--res);border-top:1px solid var(--rule);padding:2px 16px}
 .r{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0}
 .r+.r{border-top:1px solid var(--res-rule)}
-.r-k{flex:none;font-size:14px;color:var(--muted)}
-.big{font:600 25px/1.15 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
-.big small{margin-left:5px;font:500 13px/1 var(--ui);letter-spacing:0;color:var(--muted)}
+.r-k{flex:none;font-size:calc(14px*var(--fs));color:var(--muted)}
+.big{font-weight:600;font-size:calc(25px*var(--fs));line-height:1.15;font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.big small{margin-left:5px;font-weight:500;font-size:calc(13px*var(--fs));line-height:1;font-family:var(--ui);letter-spacing:0;color:var(--muted)}
 
 .tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;padding:4px;margin:12px 0;border-radius:12px;background:var(--seg)}
-.tab{min-height:40px;padding:6px 4px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:14px;font-weight:600;line-height:1.25;word-break:keep-all;overflow-wrap:break-word;cursor:pointer}
+.tab{min-height:40px;padding:6px 4px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:calc(14px*var(--fs));font-weight:600;line-height:1.25;word-break:keep-all;overflow-wrap:break-word;cursor:pointer}
 .tab[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .tab:focus-visible,.seg button:focus-visible,.sync:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .fr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px}
 .in-l{text-align:left;padding-inline:10px}
 .seg{display:flex;gap:3px;padding:3px;border-radius:10px;background:var(--seg)}
-.seg button{min-width:52px;min-height:34px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:600 13px/1 var(--mono);cursor:pointer}
+.seg button{min-width:52px;min-height:34px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-weight:600;font-size:calc(13px*var(--fs));line-height:1;font-family:var(--mono);cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
-.sync{min-height:38px;padding:0 12px;border:1px solid var(--field-rule);border-radius:9px;background:var(--field);color:var(--accent);font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
-.sub{margin:0;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.sync{min-height:38px;padding:0 12px;border:1px solid var(--field-rule);border-radius:9px;background:var(--field);color:var(--accent);font-size:calc(13px*var(--fs));font-weight:600;white-space:nowrap;cursor:pointer}
+.sub{margin:0;font-size:calc(12.5px*var(--fs));line-height:1.4;color:var(--muted)}
 .fx{margin:14px 2px 0;display:grid;gap:12px}
 .fx-i{display:grid;gap:2px}
-.fx-h{margin:0;font-size:14px;font-weight:700;color:var(--accent)}
+.fx-h{margin:0;font-size:calc(14px*var(--fs));font-weight:700;color:var(--accent)}
 .fx sub{font-size:.7em}
-.fx-t{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted)}
-.fx p{margin:0;font-size:15.5px;line-height:1.55;color:var(--ink)}
-.fx p.fx-n{font-size:13.5px;color:var(--muted)}
+.fx-t{font-size:calc(13px*var(--fs));font-weight:600;letter-spacing:.08em;color:var(--muted)}
+.fx p{margin:0;font-size:calc(15.5px*var(--fs));line-height:1.55;color:var(--ink)}
+.fx p.fx-n{font-size:calc(13.5px*var(--fs));color:var(--muted)}
 .fx-w{display:grid;gap:3px;margin-top:6px;padding:9px 11px;border-radius:10px;background:var(--res);border:1px solid var(--res-rule)}
-.fx-w p{margin:0;font-size:14px;line-height:1.5;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.fx-w p.fx-wt{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--accent)}
+.fx-w p{margin:0;font-size:calc(14px*var(--fs));line-height:1.5;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.fx-w p.fx-wt{font-size:calc(12px*var(--fs));font-weight:700;letter-spacing:.08em;color:var(--accent)}
 .fx-w p.fx-ws{margin-top:4px;font-weight:700}
 .note-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fld{display:grid;gap:4px}
 
+/* 英文單字 */
+.wgrp{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;margin-bottom:8px}
+.wgl{font-size:calc(12px*var(--fs));color:var(--muted);white-space:nowrap}
+.wsel{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.wsel.s4{grid-template-columns:repeat(4,1fr)}
+.wsel button{min-width:0;padding:0 2px;font-size:calc(12.5px*var(--fs));font-family:var(--ui)}
+.wcard{padding:12px}
+.wfoot{margin:10px 2px 0;font-size:calc(12.5px*var(--fs));line-height:1.5;color:var(--muted)}
+.wsec{margin-top:10px}
+.wsec .sec-body{gap:10px}
+.wrow{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px}
+.wrow .ax{white-space:nowrap}
+.wgoal{width:84px}
+
+.flash{position:relative;display:grid;align-content:center;justify-items:center;gap:4px;min-height:206px;padding:20px 16px;border:1px solid var(--field-rule);border-radius:12px;background:var(--field);cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.fw{font-weight:700;font-size:calc(clamp(25px,7.6vw,36px)*var(--fs));line-height:1.15;font-family:var(--ui);overflow-wrap:anywhere}
+.fp{font-weight:500;font-size:calc(13px*var(--fs));line-height:1;font-family:var(--mono);color:var(--accent)}
+.fk{font-weight:400;font-size:calc(15.5px*var(--fs));line-height:1.3;font-family:var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.fz{margin-top:10px;font-weight:600;font-size:calc(20px*var(--fs));line-height:1.4;font-family:var(--ui)}
+.fe{margin-top:10px;font-size:calc(15px*var(--fs));line-height:1.55}
+.fez{margin-top:3px;font-size:calc(13.5px*var(--fs));line-height:1.5;color:var(--muted)}
+.ftip{position:absolute;left:0;right:0;bottom:9px;font-size:calc(12px*var(--fs));color:var(--faint)}
+.spk{display:inline-grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid var(--field-rule);border-radius:50%;background:var(--card);color:var(--accent);cursor:pointer;touch-action:manipulation}
+.spk svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.spk.big{width:64px;height:64px}
+.spk.big svg{width:28px;height:28px}
+.spk:active{background:var(--res)}
+.spk.on{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.flash .spk{position:absolute;top:10px;right:10px}
+.wbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.wbtn{min-height:42px;padding:0 10px;border:1px solid var(--field-rule);border-radius:10px;background:var(--field);color:var(--ink);font-size:calc(15px*var(--fs));font-weight:600;cursor:pointer;touch-action:manipulation}
+.wbtn.ok{border-color:var(--accent);color:var(--accent)}
+.wbtn:disabled{opacity:.45;cursor:default}
+
+.qhead{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px;min-height:84px;padding:10px 4px;text-align:center}
+.qw{font-weight:700;font-size:calc(clamp(22px,6.8vw,32px)*var(--fs));line-height:1.2;font-family:var(--ui);overflow-wrap:anywhere}
+.qzh{font-weight:700;font-size:calc(clamp(21px,6.4vw,30px)*var(--fs));line-height:1.3;font-family:var(--ui)}
+.qp{font-weight:500;font-size:calc(13px*var(--fs));line-height:1;font-family:var(--mono);color:var(--accent)}
+.qk{font-weight:400;font-size:calc(14px*var(--fs));line-height:1.3;font-family:var(--mono);color:var(--muted)}
+.qsent{width:100%;font-size:calc(16px*var(--fs));line-height:1.6}
+.qsent b{display:inline-block;min-width:68px;border-bottom:2px solid var(--accent);color:var(--accent)}
+.qopts{display:grid;gap:8px}
+.qopt{min-height:48px;padding:8px 12px;border:1px solid var(--field-rule);border-radius:10px;background:var(--field);color:var(--ink);font-size:calc(15.5px*var(--fs));text-align:left;cursor:pointer;touch-action:manipulation}
+.qopt .qn{display:inline-block;min-width:20px;font-weight:600;font-size:calc(13px*var(--fs));line-height:1;font-family:var(--mono);color:var(--faint)}
+.qopt.right{border-color:var(--accent);background:var(--res);color:var(--accent);font-weight:600}
+.qopt.wrong{border-color:var(--err);color:var(--err)}
+.qopt:disabled{cursor:default}
+
+.tin{display:block;width:100%;padding:12px;border:1px solid var(--field-rule);border-radius:10px;background:var(--field);color:var(--ink);font-weight:600;font-size:calc(20px*var(--fs));line-height:1.3;font-family:var(--mono);text-align:center;letter-spacing:.06em;-webkit-appearance:none;appearance:none}
+.tin:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--focus)}
+.tin.right{border-color:var(--accent);color:var(--accent)}
+.tin.wrong{border-color:var(--err);color:var(--err)}
+.tmask{margin:4px 0 10px;font-weight:500;font-size:calc(17px*var(--fs));line-height:1.4;font-family:var(--mono);letter-spacing:.14em;color:var(--muted);text-align:center;overflow-wrap:anywhere}
+.tans{margin-top:8px;min-height:22px;text-align:center;font-size:calc(15px*var(--fs));line-height:1.5}
+.tans b{color:var(--accent)}
+
+.bmt{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.mtile{display:grid;place-items:center;min-height:62px;padding:6px 4px;border:1px solid var(--field-rule);border-radius:10px;background:var(--field);color:var(--ink);font-size:calc(14px*var(--fs));line-height:1.25;text-align:center;cursor:pointer;touch-action:manipulation;overflow-wrap:anywhere}
+.mtile.en{font-family:var(--ui);font-weight:600}
+.mtile.sel{border-color:var(--accent);background:var(--res);color:var(--accent)}
+.mtile.bad{border-color:var(--err);color:var(--err)}
+.mtile.done{opacity:.25;pointer-events:none}
+
+.pstage{display:grid;justify-items:center;gap:8px;min-height:206px;align-content:center;padding:16px 12px;border:1px solid var(--field-rule);border-radius:12px;background:var(--field);text-align:center}
+.pbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.mic{min-height:42px;border:1px solid var(--field-rule);border-radius:10px;background:var(--field);color:var(--accent);font-size:calc(15px*var(--fs));font-weight:600;cursor:pointer;touch-action:manipulation}
+.mic.rec{background:var(--err);border-color:var(--err);color:#fff}
+
 /* 遊戲 */
-#tabGame{grid-column:1 / -1}
-.gsel{margin-bottom:12px}
+.gsel{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-bottom:12px}
 .gsel button{flex:1;min-width:0;padding:0 4px}
 .gcard{padding:12px}
 .gbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:10px}
 .gstat{display:flex;align-items:baseline;gap:5px}
-.gk{font-size:12px;color:var(--muted)}
-.gv{font:600 17px/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.gk{font-size:calc(12px*var(--fs));color:var(--muted)}
+.gv{font-weight:600;font-size:calc(17px*var(--fs));line-height:1;font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
 .gbtns{margin-left:auto;display:flex;gap:6px}
-.gbtn{min-height:34px;padding:0 12px;border:1px solid var(--field-rule);border-radius:9px;background:var(--field);color:var(--accent);font-size:13px;font-weight:600;cursor:pointer;touch-action:manipulation}
+.gbtn{min-height:34px;padding:0 12px;border:1px solid var(--field-rule);border-radius:9px;background:var(--field);color:var(--accent);font-size:calc(13px*var(--fs));font-weight:600;cursor:pointer;touch-action:manipulation}
 .gbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--card)}
 .gbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .gboard{position:relative;width:100%;max-width:400px;margin:0 auto;aspect-ratio:1;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.gmsg{margin:10px 0 0;min-height:20px;text-align:center;font-size:14px;font-weight:600;color:var(--muted)}
+.gmsg{margin:10px 0 0;min-height:20px;text-align:center;font-size:calc(14px*var(--fs));font-weight:600;color:var(--muted)}
 .gmsg.win{color:var(--accent)} .gmsg.lose{color:var(--err)}
-.ghint{margin:12px 2px 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.ghint{margin:12px 2px 0;font-size:calc(13px*var(--fs));line-height:1.5;color:var(--muted)}
 
 /* 2048 */
 .b2048{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;height:100%;padding:6px;border-radius:12px;background:var(--seg)}
-.tl{display:grid;place-items:center;border-radius:8px;background:var(--field);font:700 min(7.2vw,30px)/1 var(--mono);font-variant-numeric:tabular-nums}
+.tl{display:grid;place-items:center;border-radius:8px;background:var(--field);font-weight:700;font-size:calc(min(7.2vw,30px)*var(--fs));line-height:1;font-family:var(--mono);font-variant-numeric:tabular-nums}
 .tl.on{background:hsl(var(--h) 58% var(--tlt));color:var(--tct)}
-.tl.md{font-size:min(6vw,26px)}
-.tl.sm{font-size:min(4.8vw,21px)}
+.tl.md{font-size:calc(min(6vw,26px)*var(--fs))}
+.tl.sm{font-size:calc(min(4.8vw,21px)*var(--fs))}
 .tl.pop{animation:gpop .15s ease-out}
 @keyframes gpop{from{transform:scale(.62)}to{transform:scale(1)}}
+
+/* 打地鼠 */
+.bmole{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;height:100%;padding:8px;border-radius:12px;background:var(--seg)}
+.hole{position:relative;display:grid;place-items:center;border:0;padding:0;background:transparent;cursor:pointer;touch-action:manipulation}
+.hole::before{content:"";position:absolute;inset:12%;border-radius:50%;background:var(--field-rule)}
+.mole{position:relative;width:62%;aspect-ratio:1;border-radius:50%;background:#9a5f2e;transform:scale(0);transition:transform .08s}
+.mole.up{transform:scale(1)}
+.mole.hit{transform:scale(.5)}
+.mole::before,.mole::after{content:"";position:absolute;top:30%;width:15%;aspect-ratio:1;border-radius:50%;background:#fff;opacity:0}
+.mole.up::before,.mole.up::after,.mole.hit::before,.mole.hit::after{opacity:1}
+.mole::before{left:24%} .mole::after{right:24%}
+.mole.bomb{background:#33373b}
+.mole.bomb::before,.mole.bomb::after{top:36%;width:20%;height:8%;aspect-ratio:auto;border-radius:2px;background:#ff6b5e}
+
+/* 棒球打擊 */
+.bbat{width:100%;height:100%;display:block;border-radius:12px;background:var(--seg)}
 
 /* 貪吃蛇 */
 .bsnake{width:100%;height:100%;display:block;border-radius:12px;background:var(--seg)}
 
 /* 消消樂 */
 .bmatch{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;width:100%;height:100%;padding:4px;border-radius:12px;background:var(--seg)}
-.mt{display:grid;place-items:center;border:0;padding:0;border-radius:7px;background:hsl(var(--h) 58% var(--tlt));color:var(--tct);font:700 min(4.6vw,20px)/1 var(--ui);cursor:pointer;touch-action:manipulation;transition:transform .1s}
+.mt{display:grid;place-items:center;border:0;padding:0;border-radius:7px;background:hsl(var(--h) 58% var(--tlt));color:var(--tct);font-weight:700;font-size:calc(min(4.6vw,20px)*var(--fs));line-height:1;font-family:var(--ui);cursor:pointer;touch-action:manipulation;transition:transform .1s}
 .mt.sel{outline:3px solid var(--accent);outline-offset:-3px;transform:scale(.88)}
 .mt.gone{opacity:0;transform:scale(.4);transition:opacity .13s,transform .13s}
 .mt.nope{animation:gshake .22s}
@@ -157,7 +240,7 @@ h1{margin:0;font:700 22px/1.2 var(--ui);letter-spacing:.03em}
 
 /* 掃雷 */
 .bmine{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;width:100%;height:100%;padding:3px;border-radius:12px;background:var(--seg)}
-.mc{display:grid;place-items:center;border:0;padding:0;border-radius:5px;background:var(--field-rule);color:var(--ink);font:700 min(4.2vw,18px)/1 var(--mono);cursor:pointer;touch-action:manipulation}
+.mc{display:grid;place-items:center;border:0;padding:0;border-radius:5px;background:var(--field-rule);color:var(--ink);font-weight:700;font-size:calc(min(4.2vw,18px)*var(--fs));line-height:1;font-family:var(--mono);cursor:pointer;touch-action:manipulation}
 .mc.op{background:var(--field);cursor:default}
 .mc.fl{background:var(--field-rule);color:var(--err)}
 .mc.bomb{background:var(--err);color:#fff}
@@ -170,17 +253,74 @@ h1{margin:0;font:700 22px/1.2 var(--ui);letter-spacing:.03em}
   .ln-h{grid-template-columns:30px minmax(0,170px)}
   .in{padding:8px 3px}
 }
+
+/* ---------- 字體大小 ---------- */
+:root[data-fs="md"]{--fs:1}
+:root[data-fs="lg"]{--fs:1.14}
+:root[data-fs="xl"]{--fs:1.3}
+/* ---------- 頂列 ---------- */
+.top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.top h1{margin-right:auto}
+.chip{min-height:34px;padding:0 11px;border:1px solid var(--field-rule);border-radius:999px;background:var(--field);color:var(--accent);font-size:calc(13px*var(--fs));font-weight:700;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.chip[aria-pressed="false"]{color:var(--faint)}
+.fsseg{padding:3px;gap:2px;margin:0}
+.fsseg button{min-width:32px;min-height:28px;font-size:calc(12.5px*var(--fs))}
+/* ---------- 浮動字 ---------- */
+#fxLayer{position:fixed;inset:0;z-index:70;overflow:hidden;pointer-events:none}
+.pop{position:absolute;font-weight:700;font-size:calc(21px*var(--fs));color:var(--accent);text-shadow:0 0 8px var(--card),0 0 16px var(--card);white-space:nowrap;animation:popUp 1s ease-out forwards}
+.pop.lose{color:var(--err)}
+@keyframes popUp{0%{opacity:0;transform:translate(-50%,-20%) scale(.7)}18%{opacity:1;transform:translate(-50%,-55%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-160%) scale(1)}}
+/* ---------- 通知 ---------- */
+#toastBox{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;width:min(92vw,430px);display:grid;gap:6px;justify-items:center;pointer-events:none}
+.toast{max-width:100%;padding:9px 15px;border-radius:999px;background:var(--accent);color:#fff;font-size:calc(14px*var(--fs));font-weight:700;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.24);animation:tIn .28s ease-out,tOut .45s ease-in 2.2s forwards}
+@keyframes tIn{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes tOut{to{opacity:0;transform:translateY(-8px)}}
+.shk{animation:shk .36s}
+@keyframes shk{0%,100%{transform:translateX(0)}15%{transform:translateX(-6px)}30%{transform:translateX(5px)}45%{transform:translateX(-4px)}60%{transform:translateX(3px)}80%{transform:translateX(-2px)}}
+/* ---------- 等級與成就 ---------- */
+.ovl{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.45)}
+.ovl-box{width:min(100%,430px);max-height:84vh;overflow:auto;padding:16px;border:1px solid var(--rule);border-radius:16px;background:var(--card)}
+.ovl-h{font-size:calc(18px*var(--fs));font-weight:700}
+.ovl-p{margin:6px 0 0;font-size:calc(14px*var(--fs));line-height:1.55;color:var(--muted)}
+.xpbar{height:10px;margin:10px 0 6px;border-radius:999px;background:var(--seg);overflow:hidden}
+.xpbar i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+.bd{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--rule)}
+.bd .ico{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--seg);font-size:calc(17px*var(--fs))}
+.bd.got .ico{background:var(--res);box-shadow:inset 0 0 0 1px var(--res-rule)}
+.bd .nm{font-size:calc(15px*var(--fs));font-weight:700}
+.bd .ds{font-size:calc(13px*var(--fs));line-height:1.45;color:var(--muted)}
+.bd:not(.got){opacity:.48}
+.ovl-box .wbtn{width:100%;margin-top:14px}
 </style>
 </head>
 <body>
+<div id="fxLayer" aria-hidden="true"></div>
+<div id="toastBox" role="status" aria-live="polite"></div>
+<div class="ovl" id="lvOvl" hidden role="dialog" aria-modal="true" aria-label="等級與成就">
+  <div class="ovl-box">
+    <div class="ovl-h" id="lvTitle">Lv.1</div>
+    <div class="xpbar"><i id="lvBar" style="width:0%"></i></div>
+    <p class="ovl-p" id="lvInfo"></p>
+    <div id="bdList"></div>
+    <button type="button" class="wbtn" id="lvClose">關閉</button>
+  </div>
+</div>
 <div class="app" lang="zh-Hant">
-  <h1>工具</h1>
+  <div class="top">
+    <h1>工具</h1>
+    <button type="button" class="chip" id="btnLv">Lv.1</button>
+    <button type="button" class="chip" id="btnSfx" aria-pressed="true" aria-label="音效開關">🔊 音效</button>
+    <div class="seg fsseg" id="fsSeg" role="group" aria-label="字體大小">
+      <button type="button" data-fs="md" aria-pressed="false">小</button><button type="button" data-fs="lg" aria-pressed="true">中</button><button type="button" data-fs="xl" aria-pressed="false">大</button>
+    </div>
+  </div>
   <div class="tabs" role="tablist" aria-label="功能切換">
     <button type="button" class="tab" role="tab" id="tabGeo" aria-controls="panelGeo" aria-selected="true">兩點距離<wbr>角度</button>
     <button type="button" class="tab" role="tab" id="tabFsl" aria-controls="panelFsl" aria-selected="false">自由空間<wbr>路徑損耗<wbr>(FSL)</button>
     <button type="button" class="tab" role="tab" id="tabLos" aria-controls="panelLos" aria-selected="false">射頻視距<wbr>(LOS)</button>
     <button type="button" class="tab" role="tab" id="tabPow" aria-controls="panelPow" aria-selected="false">dBm／W<wbr> 轉換</button>
     <button type="button" class="tab" role="tab" id="tabGame" aria-controls="panelGame" aria-selected="false">遊戲</button>
+    <button type="button" class="tab" role="tab" id="tabWord" aria-controls="panelWord" aria-selected="false">英文單字</button>
   </div>
 
   <div id="panelGeo" role="tabpanel" aria-labelledby="tabGeo">
@@ -365,6 +505,8 @@ h1{margin:0;font:700 22px/1.2 var(--ui);letter-spacing:.03em}
       <button type="button" id="selGSnake" aria-pressed="false">貪吃蛇</button>
       <button type="button" id="selGMatch" aria-pressed="false">消消樂</button>
       <button type="button" id="selGMine" aria-pressed="false">掃雷</button>
+      <button type="button" id="selGMole" aria-pressed="false">打地鼠</button>
+      <button type="button" id="selGBat" aria-pressed="false">棒球打擊</button>
     </div>
     <div class="card gcard">
       <div class="gbar">
@@ -381,6 +523,60 @@ h1{margin:0;font:700 22px/1.2 var(--ui);letter-spacing:.03em}
     </div>
     <p class="ghint" id="gHint"></p>
   </div>
+
+  <div id="panelWord" role="tabpanel" aria-labelledby="tabWord" hidden>
+    <p class="hint">多益常用單字 149 個，附 KK 音標。答對的字會隔久一點才再出現，答錯的馬上排回來。</p>
+    <div class="wgrp"><span class="wgl">不用聲音</span>
+      <div class="seg wsel" id="wsel1" role="group" aria-label="不用聲音的練習">
+        <button type="button" data-m="card" aria-pressed="true">閃卡</button>
+        <button type="button" data-m="en2zh" aria-pressed="false">英→中</button>
+        <button type="button" data-m="zh2en" aria-pressed="false">中→英</button>
+        <button type="button" data-m="cloze" aria-pressed="false">克漏字</button>
+        <button type="button" data-m="spell" aria-pressed="false">拼字</button>
+        <button type="button" data-m="match" aria-pressed="false">配對</button>
+      </div>
+    </div>
+    <div class="wgrp" id="wgrpHear"><span class="wgl">要聽聲音</span>
+      <div class="seg wsel s4" id="wsel2" role="group" aria-label="要聽聲音的練習">
+        <button type="button" data-m="lpick" aria-pressed="false">聽音選字</button>
+        <button type="button" data-m="dict" aria-pressed="false">聽寫</button>
+        <button type="button" data-m="play" aria-pressed="false">放著聽</button>
+        <button type="button" data-m="shadow" aria-pressed="false">跟讀</button>
+      </div>
+    </div>
+
+    <div class="card wcard">
+      <div class="gbar">
+        <div class="gstat" id="ws1"><span class="gk"></span><span class="gv"></span></div>
+        <div class="gstat" id="ws2"><span class="gk"></span><span class="gv"></span></div>
+        <div class="gstat" id="ws3" hidden><span class="gk"></span><span class="gv"></span></div>
+        <div class="gbtns"><button type="button" class="gbtn" id="wAuto" aria-pressed="false" aria-label="自動發音">自動</button></div>
+      </div>
+      <div id="wStage"></div>
+      <p class="gmsg" id="wMsg"></p>
+    </div>
+
+    <p class="wfoot" id="wFoot"></p>
+
+    <details class="sec wsec">
+      <summary>設定與進度</summary>
+      <div class="sec-body">
+        <div class="wrow"><span class="ax">語速</span>
+          <div class="seg" id="wRate" role="group" aria-label="語速">
+            <button type="button" data-r="0.6" aria-pressed="false">慢</button>
+            <button type="button" data-r="0.85" aria-pressed="true">普通</button>
+            <button type="button" data-r="1" aria-pressed="false">正常</button>
+          </div>
+        </div>
+        <div class="wrow"><label class="ax" for="wGoal">每日目標</label>
+          <div class="hw wgoal"><input class="in" id="wGoal" type="text" inputmode="numeric" autocomplete="off" placeholder="10"><span class="u">字</span></div>
+        </div>
+        <p class="sub" id="wProg"></p>
+        <div><button type="button" class="gbtn" id="wReset">重設進度</button></div>
+      </div>
+    </details>
+  </div>
+
 </div>
 
 <script>
@@ -1041,8 +1237,765 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
   }
   function refreshPow() { if (PW.last === 'dbm') powFromDbm(); else powFromW(); }
 
+  /* ---------- 英文單字 ---------- */
+  var WORDS = [
+    ['accommodate','v.','容納；提供住宿','The conference room can accommodate fifty people.','這間會議室可容納五十人。','əˈkɑməˌdet'],
+    ['acquire','v.','取得；收購','The company acquired a smaller rival last year.','公司去年收購了一家規模較小的對手。','əˈkwaɪɚ'],
+    ['adequate','adj.','足夠的','We need adequate time to review the contract.','我們需要足夠的時間審閱合約。','ˈædəkwət'],
+    ['adjust','v.','調整','Please adjust the schedule to fit the new deadline.','請調整時程以配合新的期限。','əˈdʒʌst'],
+    ['allocate','v.','分配','We allocated more budget to marketing.','我們分配了更多預算給行銷。','ˈæləˌket'],
+    ['agenda','n.','議程','The agenda for tomorrow’s meeting is attached.','明天會議的議程附在附件。','əˈdʒɛndə'],
+    ['anticipate','v.','預期','We anticipate strong demand next quarter.','我們預期下一季需求強勁。','ænˈtɪsəˌpet'],
+    ['applicant','n.','應徵者','Only three applicants were shortlisted.','只有三位應徵者進入複選。','ˈæplɪkənt'],
+    ['appoint','v.','任命','They appointed her as branch manager.','他們任命她為分公司經理。','əˈpɔɪnt'],
+    ['appreciate','v.','感謝；感激','We appreciate your prompt reply.','感謝您的迅速回覆。','əˈpriʃɪˌet'],
+    ['administration','n.','行政；管理','She works in the administration department.','她在行政部門工作。','ˌædmɪnəˈstreʃən'],
+    ['calculate','v.','計算','Please calculate the total shipping cost.','請計算總運費。','ˈkælkjəˌlet'],
+    ['issue','n./v.','問題；發行','We resolved the issue quickly.','我們很快解決了這個問題。','ˈɪʃu'],
+    ['figure','n.','數字；人物','Sales figures rose by eight percent.','銷售數字上升了百分之八。','ˈfɪgjɚ'],
+    ['order','n./v.','訂單；訂購','We placed an order for 100 units.','我們下了 100 台的訂單。','ˈɔrdɚ'],
+    ['occupy','v.','佔用；佔據','These files occupy too much space.','這些檔案佔用太多空間。','ˈɑkjəˌpaɪ'],
+    ['advance','n./v.','預先；進展','The supplier asked for payment in advance.','供應商要求預先付款。','ədˈvæns'],
+    ['approve','v.','批准','The manager approved the purchase order.','經理批准了這張採購單。','əˈpruv'],
+    ['assemble','v.','組裝；集合','Workers assemble the units by hand.','工人以手工組裝這些機組。','əˈsɛmbəl'],
+    ['assess','v.','評估','We need to assess the risk first.','我們需要先評估風險。','əˈsɛs'],
+    ['assign','v.','指派','Each task was assigned to a team member.','每項任務都指派給一位組員。','əˈsaɪn'],
+    ['attach','v.','附加','Please attach the invoice to your email.','請把發票附在電子郵件裡。','əˈtætʃ'],
+    ['attend','v.','出席','All staff must attend the safety training.','全體員工都必須出席安全訓練。','əˈtɛnd'],
+    ['attendance','n.','出席；出席率','Attendance at the seminar was high.','研討會的出席率很高。','əˈtɛndəns'],
+    ['authorize','v.','授權','Only the director can authorize refunds.','只有主管能授權退款。','ˈɔθɚˌaɪz'],
+    ['available','adj.','可取得的；有空的','The report will be available on Friday.','報告將在週五可供取用。','əˈveləbəl'],
+    ['balance','n.','餘額；平衡','Please check the account balance.','請查看帳戶餘額。','ˈbæləns'],
+    ['beneficial','adj.','有益的','The change was beneficial to both sides.','這項改變對雙方都有益。','ˌbɛnəˈfɪʃəl'],
+    ['bid','n./v.','投標','Three firms submitted a bid for the project.','三家公司為這個案子投標。','bɪd'],
+    ['branch','n.','分公司；分店','The bank opened a new branch downtown.','銀行在市中心開了新分行。','bræntʃ'],
+    ['budget','n.','預算','The project went over budget.','這個專案超出預算。','ˈbʌdʒɪt'],
+    ['candidate','n.','候選人；應徵者','The candidate has ten years of experience.','這位應徵者有十年經驗。','ˈkændədet'],
+    ['capacity','n.','容量；產能','The plant is running at full capacity.','工廠正以滿載產能運轉。','kəˈpæsətɪ'],
+    ['claim','n./v.','索賠；聲稱','He filed an insurance claim.','他提出保險索賠。','klem'],
+    ['clarify','v.','澄清','Could you clarify the second point?','可以澄清第二點嗎？','ˈklɛrəˌfaɪ'],
+    ['collaborate','v.','合作','The two teams collaborated on the design.','兩個團隊共同合作設計。','kəˈlæbɚˌet'],
+    ['colleague','n.','同事','I discussed it with a colleague.','我和一位同事討論過。','ˈkɑlɪg'],
+    ['commission','n.','佣金','Sales staff earn a commission on each deal.','業務人員每筆交易可抽佣金。','kəˈmɪʃən'],
+    ['compensate','v.','補償','The airline compensated passengers for the delay.','航空公司為誤點補償乘客。','ˈkɑmpənˌset'],
+    ['competitive','adj.','有競爭力的','Our prices are highly competitive.','我們的價格非常有競爭力。','kəmˈpɛtətɪv'],
+    ['complaint','n.','抱怨；投訴','We received a complaint about the delivery.','我們收到一則關於配送的投訴。','kəmˈplent'],
+    ['comply','v.','遵守','All products must comply with safety standards.','所有產品都必須符合安全標準。','kəmˈplaɪ'],
+    ['conduct','v.','進行；執行','We conducted a market survey.','我們進行了市場調查。','kənˈdʌkt'],
+    ['confirm','v.','確認','Please confirm your attendance by Monday.','請在週一前確認出席。','kənˈfɝm'],
+    ['consult','v.','諮詢；查閱','Consult the manual before installing.','安裝前請查閱手冊。','kənˈsʌlt'],
+    ['contract','n.','合約','Both parties signed the contract.','雙方都簽署了合約。','ˈkɑntrækt'],
+    ['contribute','v.','貢獻','Everyone contributed ideas to the plan.','每個人都為計畫貢獻了想法。','kənˈtrɪbjut'],
+    ['convenient','adj.','方便的','Let me know a convenient time to call.','請告訴我方便通話的時間。','kənˈvinjənt'],
+    ['convince','v.','說服','He convinced the board to invest.','他說服董事會投資。','kənˈvɪns'],
+    ['coordinate','v.','協調','She coordinates the shipping schedule.','她負責協調出貨時程。','koˈɔrdəˌnet'],
+    ['currency','n.','貨幣','Prices are listed in local currency.','價格以當地貨幣標示。','ˈkɝənsɪ'],
+    ['deadline','n.','截止期限','We missed the submission deadline.','我們錯過了提交期限。','ˈdɛdˌlaɪn'],
+    ['decline','v./n.','婉拒；下降','Sales declined in the third quarter.','第三季銷售下滑。','dɪˈklaɪn'],
+    ['deduct','v.','扣除','Tax is deducted from your salary.','稅金會從你的薪資中扣除。','dɪˈdʌkt'],
+    ['delay','n./v.','延遲','The flight was delayed by two hours.','班機延誤了兩小時。','dɪˈle'],
+    ['deliver','v.','遞送','The parts will be delivered tomorrow.','零件明天會送達。','dɪˈlɪvɚ'],
+    ['department','n.','部門','He transferred to the sales department.','他調到業務部門。','dɪˈpɑrtmənt'],
+    ['deposit','n.','訂金；存款','A deposit is required to reserve the room.','預訂房間需要訂金。','dəˈpɑzɪt'],
+    ['dispose','v.','處理；丟棄','Dispose of the packaging properly.','請妥善處理包裝材料。','dɪˈspoz'],
+    ['distribute','v.','分發；配銷','We distribute the product across Asia.','我們在亞洲各地配銷這項產品。','dɪˈstrɪbjut'],
+    ['document','n.','文件','Please sign the attached document.','請簽署附件文件。','ˈdɑkjəmənt'],
+    ['duplicate','n./v.','複本；複製','Keep a duplicate of the receipt.','請保留收據的副本。','ˈdupləkɪt'],
+    ['efficient','adj.','有效率的','The new system is more efficient.','新系統效率更高。','ɪˈfɪʃənt'],
+    ['eligible','adj.','符合資格的','Employees are eligible for the bonus after a year.','員工任職一年後即符合獎金資格。','ˈɛlədʒəbəl'],
+    ['employee','n.','員工','The company has 200 employees.','這家公司有兩百名員工。','ˌɛmplɔɪˈi'],
+    ['enclose','v.','隨函附上','Please find the invoice enclosed.','隨函附上發票。','ɪnˈkloz'],
+    ['endorse','v.','背書；支持','The board endorsed the proposal.','董事會支持這項提案。','ɛnˈdɔrs'],
+    ['ensure','v.','確保','Please ensure the door is locked.','請確保門已上鎖。','ɛnˈʃʊr'],
+    ['equipment','n.','設備','The lab installed new testing equipment.','實驗室安裝了新的測試設備。','ɪˈkwɪpmənt'],
+    ['estimate','n./v.','估計；估價','Can you give me a cost estimate?','你可以給我成本估價嗎？','ˈɛstəmɪt'],
+    ['evaluate','v.','評估','We evaluate suppliers once a year.','我們每年評估一次供應商。','ɪˈvæljuˌet'],
+    ['exceed','v.','超過','Costs must not exceed the budget.','成本不得超過預算。','ɪkˈsid'],
+    ['expand','v.','擴張','The firm plans to expand into Europe.','公司計畫擴展到歐洲。','ɪkˈspænd'],
+    ['expense','n.','費用','Travel expenses will be reimbursed.','差旅費用將會核銷。','ɪkˈspɛns'],
+    ['expire','v.','到期','Your membership expires next month.','你的會員資格下個月到期。','ɪkˈspaɪr'],
+    ['facility','n.','設施；廠房','The new facility opens in March.','新廠區在三月啟用。','fəˈsɪlɪtɪ'],
+    ['feature','n.','特色；功能','This model has several new features.','這個型號有幾項新功能。','ˈfitʃɚ'],
+    ['fee','n.','費用','There is a small service fee.','有一筆小額服務費。','fi'],
+    ['forecast','n./v.','預測','The forecast shows steady growth.','預測顯示穩定成長。','ˈfɔrˌkæst'],
+    ['implement','v.','實施','We implemented the new policy in May.','我們在五月實施了新政策。','ˈɪmpləmənt'],
+    ['inquiry','n.','詢問','We received an inquiry about pricing.','我們收到一則價格詢問。','ɪnˈkwaɪrɪ'],
+    ['inspect','v.','檢查','Inspect the goods before signing.','簽收前請檢查貨品。','ɪnˈspɛkt'],
+    ['install','v.','安裝','A technician will install the unit.','技師會來安裝這台機器。','ɪnˈstɔl'],
+    ['insurance','n.','保險','The shipment is covered by insurance.','這批貨有保險。','ɪnˈʃʊrəns'],
+    ['inventory','n.','庫存','We count inventory at month end.','我們在月底盤點庫存。','ˈɪnvənˌtɔrɪ'],
+    ['invoice','n.','發票；請款單','The invoice is due in 30 days.','這張請款單 30 天內到期。','ˈɪnvɔɪs'],
+    ['itinerary','n.','行程表','Your itinerary is attached.','你的行程表附在附件。','aɪˈtɪnəˌrɛrɪ'],
+    ['launch','v./n.','推出','The company will launch the product in June.','公司將在六月推出這項產品。','lɔntʃ'],
+    ['layout','n.','配置；版面','They changed the office layout.','他們更動了辦公室的配置。','ˈleˌaʊt'],
+    ['maintain','v.','維護；維持','We maintain the equipment monthly.','我們每月維護設備。','menˈten'],
+    ['mandatory','adj.','強制的','Safety training is mandatory.','安全訓練是強制的。','ˈmændəˌtɔrɪ'],
+    ['manufacture','v.','製造','The parts are manufactured in Taiwan.','這些零件在台灣製造。','ˌmænjəˈfæktʃɚ'],
+    ['merge','v.','合併','The two firms merged last year.','這兩家公司去年合併。','mɝdʒ'],
+    ['negotiate','v.','談判','We negotiated a better price.','我們談到了更好的價格。','nəˈgoʃɪˌet'],
+    ['notify','v.','通知','Please notify us of any change.','如有任何變動請通知我們。','ˈnotəˌfaɪ'],
+    ['obtain','v.','取得','You must obtain written approval.','你必須取得書面核准。','əbˈten'],
+    ['operate','v.','操作；營運','Only trained staff may operate the machine.','只有受訓人員可操作這台機器。','ˈɑpɚˌet'],
+    ['opportunity','n.','機會','This is a good opportunity to expand.','這是擴展的好機會。','ˌɑpɚˈtunətɪ'],
+    ['outstanding','adj.','未付的；傑出的','The invoice is still outstanding.','這張請款單仍未付款。','aʊtˈstændɪŋ'],
+    ['overtime','n.','加班','She worked overtime to meet the deadline.','她加班以趕上期限。','ˈovɚˌtaɪm'],
+    ['participate','v.','參與','All departments participated in the survey.','所有部門都參與了這項調查。','pɑrˈtɪsəˌpet'],
+    ['pending','adj.','待決的；未定的','The approval is still pending.','核准仍在等待中。','ˈpɛndɪŋ'],
+    ['performance','n.','績效；表現','Her performance exceeded expectations.','她的表現超出預期。','pɚˈfɔrməns'],
+    ['permit','n./v.','許可證；允許','You need a permit to enter the site.','進入工地需要許可證。','ˈpɝmɪt'],
+    ['policy','n.','政策；保單','The company updated its refund policy.','公司更新了退款政策。','ˈpɑləsɪ'],
+    ['postpone','v.','延期','The meeting was postponed to Friday.','會議延期到週五。','postˈpon'],
+    ['priority','n.','優先事項','Safety is our top priority.','安全是我們的首要事項。','praɪˈɔrətɪ'],
+    ['procedure','n.','程序','Follow the standard procedure.','請遵照標準程序。','prəˈsidʒɚ'],
+    ['productivity','n.','生產力','Automation raised productivity.','自動化提高了生產力。','ˌprɑdʌkˈtɪvətɪ'],
+    ['profit','n.','利潤','Profits grew for the third year.','利潤連續第三年成長。','ˈprɑfɪt'],
+    ['promote','v.','升遷；促銷','He was promoted to supervisor.','他升任主管。','prəˈmot'],
+    ['property','n.','財產；房地產','The company owns property downtown.','公司在市中心擁有房地產。','ˈprɑpɚtɪ'],
+    ['purchase','n./v.','購買','Keep the receipt for every purchase.','每筆購買請保留收據。','ˈpɝtʃəs'],
+    ['quote','n./v.','報價','Could you send us a quote?','可以寄報價給我們嗎？','kwot'],
+    ['recruit','v.','招募','We are recruiting two engineers.','我們正在招募兩名工程師。','rəˈkrut'],
+    ['refund','n./v.','退款','They offered a full refund.','他們提供全額退款。','ˈriˌfʌnd'],
+    ['register','v.','登記；註冊','Please register at the front desk.','請在櫃台登記。','ˈrɛdʒɪstɚ'],
+    ['reimburse','v.','核銷；償還','The company will reimburse your travel costs.','公司會核銷你的差旅費。','ˌriɪmˈbɝs'],
+    ['relevant','adj.','相關的','Please include all relevant documents.','請附上所有相關文件。','ˈrɛləvənt'],
+    ['reliable','adj.','可靠的','We need a reliable supplier.','我們需要可靠的供應商。','rɪˈlaɪəbəl'],
+    ['renew','v.','續約；更新','We renewed the lease for two years.','我們續租了兩年。','rɪˈnu'],
+    ['replace','v.','更換','Please replace the faulty part.','請更換有瑕疵的零件。','rɪˈples'],
+    ['request','n./v.','要求','Your request has been approved.','你的要求已獲核准。','rɪˈkwɛst'],
+    ['require','v.','需要；要求','This job requires fluent English.','這份工作需要流利的英文。','rɪˈkwaɪr'],
+    ['reserve','v.','預訂','I reserved a table for four.','我訂了四人的位子。','rɪˈzɝv'],
+    ['resign','v.','辭職','He resigned after five years.','他任職五年後辭職。','rɪˈzaɪn'],
+    ['responsible','adj.','負責的','She is responsible for quality control.','她負責品管。','rɪˈspɑnsəbəl'],
+    ['revenue','n.','營收','Annual revenue reached 50 million.','年營收達到五千萬。','ˈrɛvəˌnu'],
+    ['revise','v.','修訂','Please revise the draft by Thursday.','請在週四前修訂草稿。','rɪˈvaɪz'],
+    ['schedule','n./v.','時程表；安排','The meeting is scheduled for 3 p.m.','會議安排在下午三點。','ˈskɛdʒul'],
+    ['shift','n.','輪班','He works the night shift.','他上夜班。','ʃɪft'],
+    ['shipment','n.','貨運；裝運','The shipment arrived on time.','這批貨準時抵達。','ˈʃɪpmənt'],
+    ['staff','n.','員工（總稱）','The staff were informed this morning.','員工今天早上已獲通知。','stæf'],
+    ['submit','v.','提交','Submit your report by Friday.','請在週五前提交報告。','səbˈmɪt'],
+    ['subscribe','v.','訂閱','Subscribe to our newsletter.','訂閱我們的電子報。','səbˈskraɪb'],
+    ['supervise','v.','監督；管理','She supervises a team of eight.','她管理一個八人團隊。','ˈsupɚˌvaɪz'],
+    ['supplier','n.','供應商','We changed suppliers last year.','我們去年換了供應商。','səˈplaɪɚ'],
+    ['survey','n./v.','調查','The survey showed high satisfaction.','調查顯示滿意度很高。','ˈsɝve'],
+    ['temporary','adj.','暫時的','This is a temporary solution.','這是暫時的解決辦法。','ˈtɛmpəˌrɛrɪ'],
+    ['terminate','v.','終止','Either party may terminate the contract.','任一方皆可終止合約。','ˈtɝməˌnet'],
+    ['transfer','v./n.','轉帳；調動','Funds were transferred this morning.','款項今天早上已轉出。','trænsˈfɝ'],
+    ['urgent','adj.','緊急的','This is an urgent request.','這是緊急需求。','ˈɝdʒənt'],
+    ['vacancy','n.','職缺；空房','There is a vacancy in the IT team.','資訊部門有一個職缺。','ˈvekənsɪ'],
+    ['valid','adj.','有效的','The coupon is valid until June.','這張優惠券到六月有效。','ˈvælɪd'],
+    ['vendor','n.','廠商；供應商','We work with three vendors.','我們與三家廠商合作。','ˈvɛndɚ'],
+    ['verify','v.','核實','Please verify the figures.','請核實這些數字。','ˈvɛrəˌfaɪ'],
+    ['warehouse','n.','倉庫','The goods are stored in the warehouse.','貨品存放在倉庫。','ˈwɛrˌhaʊs'],
+    ['warranty','n.','保固','The product has a two-year warranty.','這項產品有兩年保固。','ˈwɔrəntɪ'],
+    ['withdraw','v.','提款；撤回','She withdrew the application.','她撤回了申請。','wɪðˈdrɔ']
+  ];
+
+  /* 語音 */
+  var SPEAK = { on: false, voice: null, zh: null };
+  function speechOK() {
+    try { return !!(window.speechSynthesis && window.SpeechSynthesisUtterance); } catch (e) { return false; }
+  }
+  function voiceFor(langs) {
+    if (!speechOK()) return null;
+    var vs = [];
+    try { vs = window.speechSynthesis.getVoices() || []; } catch (e) { return null; }
+    for (var p = 0; p < langs.length; p++) {
+      for (var i = 0; i < vs.length; i++) {
+        if ((vs[i].lang || '').replace('_', '-').toLowerCase().indexOf(langs[p]) === 0) return vs[i];
+      }
+    }
+    return null;
+  }
+  function loadVoices() {
+    SPEAK.voice = voiceFor(['en-us', 'en-gb', 'en']);
+    SPEAK.zh = voiceFor(['zh-tw', 'zh-hk', 'zh']);
+  }
+  // t：要唸的字；zh：true 用中文語音；done：唸完後的回呼
+  function speak(t, zh, done) {
+    if (!t || !speechOK()) { if (done) setTimeout(done, 0); return; }
+    try {
+      var sp = window.speechSynthesis;
+      sp.cancel();
+      if (!SPEAK.voice && !SPEAK.zh) loadVoices();
+      var v = zh ? SPEAK.zh : SPEAK.voice;
+      if (zh && !v) { if (done) setTimeout(done, 0); return; }
+      var u = new window.SpeechSynthesisUtterance(t);
+      u.lang = zh ? 'zh-TW' : 'en-US';
+      u.rate = zh ? Math.min(1, WD.rate + 0.1) : WD.rate;
+      if (v) u.voice = v;
+      if (done) { u.onend = done; u.onerror = done; }
+      sp.speak(u);
+      if (done) setTimeout(function () { if (!u.__d) { u.__d = 1; } }, 0);
+    } catch (e) { if (done) setTimeout(done, 0); }
+  }
+  function hush() {
+    try { if (speechOK()) window.speechSynthesis.cancel(); } catch (e) { /* 忽略 */ }
+    stopPlay();
+  }
+
+  /* 狀態 */
+  var ROUND = 10, SRS_DAYS = [0, 1, 2, 4, 8, 16, 32];
+  var WD = {
+    mode: 'card', srs: {}, goal: 10, rate: 0.85,
+    day: { d: '', n: 0, streak: 0, met: '' }, bestMatch: 0,
+    q: [], qi: 0, qright: 0, lock: false, at: 0, flip: false, t: 0
+  };
+  function dayNo() { var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); }
+  function dayStr(off) {
+    var d = new Date(Date.now() - (off || 0) * 86400000);
+    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+  function boxOf(i) { return WD.srs[i] ? WD.srs[i][0] : 0; }
+  function seen(i) { return !!WD.srs[i]; }
+  var CHEER = { 3: '不錯哦', 5: '手感來了', 8: '太強了', 10: '停不下來', 15: '神之手', 20: '無人能擋' };
+  function grade(i, ok) {
+    var b = ok ? Math.min(6, boxOf(i) + 1) : 0;
+    WD.srs[i] = [b, dayNo() + SRS_DAYS[b]];
+    if (ok) {
+      WD.run = (WD.run || 0) + 1;
+      if (WD.run > (WD.bestRun || 0)) WD.bestRun = WD.run;
+      bd('start');
+      addXp(6 + Math.min(12, WD.run * 2));
+      if (CHEER[WD.run]) { toast('🔥 連對 ×' + WD.run + '　' + CHEER[WD.run]); sfx('combo'); if (WD.run >= 8) burst(28); }
+      if (learnedCount() >= 50) bd('w50');
+    } else WD.run = 0;
+  }
+  function dueCount() {
+    var t = dayNo(), n = 0;
+    for (var i = 0; i < WORDS.length; i++) if (seen(i) && WD.srs[i][1] <= t) n++;
+    return n;
+  }
+  function learnedCount() {
+    var n = 0;
+    for (var i = 0; i < WORDS.length; i++) if (boxOf(i) >= 3) n++;
+    return n;
+  }
+  function shuffled(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  // 間隔重複：先排到期的，再排新字，不夠才補最快到期的
+  function queue(n) {
+    var t = dayNo(), due = [], fresh = [], later = [], i;
+    for (i = 0; i < WORDS.length; i++) {
+      if (!seen(i)) fresh.push(i);
+      else if (WD.srs[i][1] <= t) due.push(i);
+      else later.push(i);
+    }
+    var by = function (a, b) { return WD.srs[a][1] - WD.srs[b][1]; };
+    due.sort(by); later.sort(by);
+    var q = due.concat(shuffled(fresh));
+    if (q.length < n) q = q.concat(later);
+    return q.slice(0, Math.max(1, n));
+  }
+  function streakNow() {
+    return (WD.day.met === dayStr(0) || WD.day.met === dayStr(1)) ? WD.day.streak : 0;
+  }
+  function checkGoal(quiet) {
+    var ds = dayStr(0);
+    if (WD.day.n >= WD.goal && WD.day.met !== ds) {
+      WD.day.streak = (WD.day.met === dayStr(1)) ? WD.day.streak + 1 : 1;
+      WD.day.met = ds;
+      if (!quiet) wMsg('今日目標達成，連續 ' + WD.day.streak + ' 天', 'win');
+      bd('goal');
+      if (WD.day.streak >= 3) bd('streak3');
+      sfx('win'); burst(42); buzz([30, 50, 30]); addXp(60);
+      return true;
+    }
+    return false;
+  }
+  function bumpToday() {
+    var ds = dayStr(0);
+    if (WD.day.d !== ds) { WD.day.d = ds; WD.day.n = 0; }
+    WD.day.n++;
+    checkGoal();
+    foot();
+    save();
+  }
+  function wStats(list) {
+    [1, 2, 3].forEach(function (i) {
+      var e = $('ws' + i), d = list[i - 1];
+      if (!d) { e.hidden = true; return; }
+      e.hidden = false; e.children[0].textContent = d[0]; e.children[1].textContent = d[1];
+    });
+  }
+  function wMsg(t, cls) {
+    var e = $('wMsg');
+    e.textContent = t || '';
+    e.className = 'gmsg' + (cls ? ' ' + cls : '');
+    if (!t || !cls) return;
+    var st = $('wStage') || e;
+    if (cls === 'win') { sfx('good'); buzz(22); pop(t, st, ''); }
+    else if (cls === 'lose') { sfx('bad'); buzz([15, 45, 15]); shake(st); }
+  }
+  function foot() {
+    if (WD.day.d !== dayStr(0)) { WD.day.d = dayStr(0); WD.day.n = 0; }
+    $('wFoot').textContent = '今日 ' + WD.day.n + '／' + WD.goal + '　連續 ' + streakNow() + ' 天　待複習 ' +
+      dueCount() + '　已學會 ' + learnedCount() + '／' + WORDS.length;
+    var p = $('wProg');
+    if (p) p.textContent = '已學會（複習三次以上）' + learnedCount() + ' 個，尚未看過 ' +
+      (WORDS.length - Object.keys(WD.srs).length) + ' 個。';
+  }
+  function curWord() {
+    var i = WD.q && WD.q.length ? WD.q[Math.min(WD.qi, WD.q.length - 1)] : -1;
+    return i >= 0 && WORDS[i] ? WORDS[i][0] : '';
+  }
+
+  /* 畫面組件 */
+  var PLAY = { on: false, tok: 0, timers: [] };
+  function stopPlay() {
+    PLAY.on = false; PLAY.tok++;
+    PLAY.timers.forEach(clearTimeout); PLAY.timers = [];
+    var b = $('pToggle'); if (b) b.textContent = '播放';
+  }
+  function later(fn, ms) { var t = setTimeout(fn, ms); PLAY.timers.push(t); return t; }
+  function stage() { var s = $('wStage'); while (s.firstChild) s.removeChild(s.firstChild); return s; }
+  var SPK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/>' +
+    '<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+  function spkBtn(parent, big) {
+    var b = el('button', 'spk' + (big ? ' big' : ''), parent);
+    b.type = 'button';
+    b.setAttribute('aria-label', '唸出來');
+    b.innerHTML = SPK_SVG;
+    b.addEventListener('click', function (e) { e.stopPropagation(); speak(curWord()); });
+    return b;
+  }
+  function btn(parent, cls, text, fn) {
+    var b = el('button', cls, parent);
+    b.type = 'button'; b.textContent = text;
+    if (fn) b.addEventListener('click', fn);
+    return b;
+  }
+  function distract(i, zh) {
+    var out = [zh ? WORDS[i][2] : WORDS[i][0]], g = 0;
+    while (out.length < 4 && g++ < 500) {
+      var c = WORDS[Math.floor(Math.random() * WORDS.length)][zh ? 2 : 0];
+      if (out.indexOf(c) < 0) out.push(c);
+    }
+    return shuffled(out);
+  }
+  // 把例句裡的目標字（含變化形）換成底線
+  function blanked(i) {
+    var w = WORDS[i][0].toLowerCase(), sent = WORDS[i][3];
+    var stem = w.slice(0, Math.max(3, Math.min(5, w.length - 2)));
+    var toks = sent.split(/(\s+)/), hit = -1;
+    for (var k = 0; k < toks.length; k++) {
+      var core = toks[k].replace(/[^A-Za-z]/g, '').toLowerCase();
+      if (core && core.indexOf(stem) === 0) { hit = k; break; }
+    }
+    if (hit < 0) return null;
+    return { pre: toks.slice(0, hit).join(''), post: toks.slice(hit + 1).join(''), gap: toks[hit] };
+  }
+
+  /* 閃卡 */
+  function cardStart() {
+    WD.q = queue(40); WD.qi = 0; WD.flip = false;
+    var s = stage();
+    var f = el('div', 'flash', s);
+    f.id = 'wFlash';
+    el('div', 'fw', f).id = 'fWord';
+    el('div', 'fp', f).id = 'fPos';
+    el('div', 'fk', f).id = 'fKk';
+    var bk = el('div', '', f); bk.id = 'fBack'; bk.hidden = true;
+    el('div', 'fz', bk).id = 'fZh';
+    el('div', 'fe', bk).id = 'fEn';
+    el('div', 'fez', bk).id = 'fEz';
+    el('div', 'ftip', f).id = 'fTip';
+    spkBtn(f);
+    f.addEventListener('click', cardFlip);
+    var row = el('div', 'wbtns', s);
+    btn(row, 'wbtn', '再練', function () { cardNext(false); });
+    btn(row, 'wbtn ok', '會了', function () { cardNext(true); });
+    cardShow();
+  }
+  function cardShow() {
+    if (WD.qi >= WD.q.length) { WD.q = queue(40); WD.qi = 0; }
+    var w = WORDS[WD.q[WD.qi]];
+    WD.flip = false;
+    $('fWord').textContent = w[0];
+    $('fPos').textContent = w[1];
+    $('fKk').textContent = '[' + w[5] + ']';
+    $('fZh').textContent = w[2];
+    $('fEn').textContent = w[3];
+    $('fEz').textContent = w[4];
+    $('fBack').hidden = true;
+    $('fTip').textContent = '點卡片看解釋';
+    $('fTip').hidden = false;
+    wStats([['這疊', (WD.qi + 1) + '／' + WD.q.length], ['待複習', String(dueCount())], ['已學會', String(learnedCount())]]);
+    wMsg('');
+    if (SPEAK.on) speak(w[0]);
+  }
+  function cardFlip() {
+    WD.flip = !WD.flip;
+    $('fBack').hidden = !WD.flip;
+    $('fTip').hidden = WD.flip;
+  }
+  function cardNext(know) {
+    var i = WD.q[WD.qi];
+    if (know) WD.srs[i] = [Math.max(3, Math.min(6, boxOf(i) + 1)), dayNo() + SRS_DAYS[Math.max(3, Math.min(6, boxOf(i) + 1))]];
+    else grade(i, false);
+    if (know) {
+      bumpToday();
+      bd('start'); sfx('good'); buzz(18); addXp(8);
+      WD.run = (WD.run || 0) + 1;
+      if (CHEER[WD.run]) { toast('🔥 連對 ×' + WD.run + '　' + CHEER[WD.run]); sfx('combo'); }
+      if (learnedCount() >= 50) bd('w50');
+    } else WD.run = 0;
+    save();
+    WD.qi++;
+    cardShow();
+    if (know) wMsg('下次約 ' + SRS_DAYS[boxOf(i)] + ' 天後再出現');
+  }
+
+  /* 四選一：英→中、中→英、克漏字、聽音選字 */
+  function pickStart() {
+    WD.q = queue(ROUND); WD.qi = 0; WD.qright = 0; WD.lock = false;
+    var s = stage();
+    el('div', 'qhead', s).id = 'qHead';
+    el('div', 'qopts', s).id = 'qOpts';
+    $('qOpts').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.qopt') : null;
+      if (b && !b.disabled) pickAnswer(b.getAttribute('data-v'));
+    });
+    pickShow();
+  }
+  function pickShow() {
+    if (WD.qi >= WD.q.length) return roundEnd();
+    var i = WD.q[WD.qi], w = WORDS[i], m = WD.mode;
+    var h = $('qHead');
+    h.innerHTML = '';
+    if (m === 'en2zh') {
+      el('span', 'qw', h).textContent = w[0];
+      el('span', 'qp', h).textContent = w[1];
+      el('span', 'qk', h).textContent = '[' + w[5] + ']';
+      spkBtn(h);
+    } else if (m === 'zh2en') {
+      el('span', 'qzh', h).textContent = w[2];
+      el('span', 'qp', h).textContent = w[1];
+    } else if (m === 'cloze') {
+      var b = blanked(i), p = el('div', 'qsent', h);
+      if (b) { p.appendChild(document.createTextNode(b.pre)); el('b', '', p).textContent = '　　'; p.appendChild(document.createTextNode(b.post)); }
+      else p.textContent = w[3];
+    } else {
+      spkBtn(h, true);
+      speak(w[0]);
+    }
+    var zh = m === 'en2zh';
+    var box = $('qOpts');
+    box.innerHTML = '';
+    distract(i, zh).forEach(function (v, n) {
+      var b = el('button', 'qopt', box);
+      b.type = 'button';
+      b.setAttribute('data-v', v);
+      el('span', 'qn', b).textContent = (n + 1) + '.';
+      b.appendChild(document.createTextNode(' ' + v));
+    });
+    WD.lock = false;
+    wMsg('');
+    wStats([['第', (WD.qi + 1) + '／' + WD.q.length], ['答對', String(WD.qright)], ['今日', WD.day.n + '／' + WD.goal]]);
+  }
+  function pickAnswer(v) {
+    if (WD.lock) return;
+    WD.lock = true;
+    var i = WD.q[WD.qi], w = WORDS[i], want = WD.mode === 'en2zh' ? w[2] : w[0], ok = v === want;
+    Array.prototype.forEach.call($('qOpts').children, function (b) {
+      var x = b.getAttribute('data-v');
+      b.disabled = true;
+      if (x === want) b.className = 'qopt right';
+      else if (x === v) b.className = 'qopt wrong';
+    });
+    grade(i, ok);
+    if (ok) { WD.qright++; bumpToday(); wMsg('答對了', 'win'); }
+    else wMsg(w[0] + ' [' + w[5] + ']　' + w[2], 'lose');
+    save();
+    clearTimeout(WD.t);
+    WD.t = setTimeout(function () { WD.qi++; pickShow(); }, ok ? 650 : 1700);
+  }
+
+  /* 輸入作答：拼字、聽寫 */
+  function typeStart() {
+    WD.q = queue(ROUND); WD.qi = 0; WD.qright = 0; WD.lock = false;
+    var s = stage();
+    el('div', 'qhead', s).id = 'qHead';
+    el('div', 'tmask', s).id = 'tMask';
+    var inp = el('input', 'tin', s);
+    inp.id = 'tIn'; inp.type = 'text'; inp.autocomplete = 'off';
+    inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('spellcheck', 'false');
+    inp.setAttribute('enterkeyhint', 'done');
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); typeCheck(); } });
+    el('div', 'tans', s).id = 'tAns';
+    var row = el('div', 'wbtns', s);
+    btn(row, 'wbtn', '看答案', function () { typeCheck(true); });
+    btn(row, 'wbtn ok', '送出', function () { typeCheck(); });
+    typeShow();
+  }
+  function typeShow() {
+    if (WD.qi >= WD.q.length) return roundEnd();
+    var i = WD.q[WD.qi], w = WORDS[i], h = $('qHead');
+    h.innerHTML = '';
+    if (WD.mode === 'spell') {
+      el('span', 'qzh', h).textContent = w[2];
+      el('span', 'qp', h).textContent = w[1];
+      $('tMask').textContent = w[0].charAt(0) + ' ' + new Array(w[0].length).join('_ ');
+    } else {
+      spkBtn(h, true);
+      $('tMask').textContent = w[0].length + ' 個字母';
+      speak(w[0]);
+    }
+    var inp = $('tIn');
+    inp.value = ''; inp.className = 'tin'; inp.disabled = false;
+    $('tAns').textContent = '';
+    WD.lock = false;
+    wMsg('');
+    wStats([['第', (WD.qi + 1) + '／' + WD.q.length], ['答對', String(WD.qright)], ['今日', WD.day.n + '／' + WD.goal]]);
+  }
+  function typeCheck(giveUp) {
+    if (WD.lock) return;
+    var i = WD.q[WD.qi], w = WORDS[i], inp = $('tIn');
+    var got = (inp.value || '').trim().toLowerCase();
+    if (!got && !giveUp) { inp.focus(); return; }
+    var ok = !giveUp && got === w[0].toLowerCase();
+    WD.lock = true;
+    inp.disabled = true;
+    inp.className = 'tin ' + (ok ? 'right' : 'wrong');
+    if (!ok) inp.value = w[0];
+    var a = $('tAns');
+    a.innerHTML = '';
+    a.appendChild(document.createTextNode(w[0] + ' [' + w[5] + '] '));
+    el('b', '', a).textContent = w[2];
+    grade(i, ok);
+    if (ok) { WD.qright++; bumpToday(); wMsg('拼對了', 'win'); }
+    else wMsg(giveUp ? '答案是 ' + w[0] : '再記一次', 'lose');
+    save();
+    if (!ok) speak(w[0]);
+    clearTimeout(WD.t);
+    WD.t = setTimeout(function () { WD.qi++; typeShow(); if (WD.mode === 'spell') $('tIn') && $('tIn').focus(); }, ok ? 900 : 2200);
+  }
+
+  function roundEnd() {
+    var pct = Math.round(WD.qright / WD.q.length * 100), s = stage();
+    var h = el('div', 'qhead', s);
+    el('span', 'qw', h).textContent = WD.qright + '／' + WD.q.length;
+    el('span', 'qp', h).textContent = pct + '%';
+    var row = el('div', 'wbtns', s);
+    btn(row, 'wbtn', '換個方式', function () { wMode('card'); });
+    btn(row, 'wbtn ok', '再來一輪', function () { wMode(WD.mode); });
+    wStats([['答對', WD.qright + '／' + WD.q.length], ['正確率', pct + '%'], ['今日', WD.day.n + '／' + WD.goal]]);
+    wMsg(pct === 100 ? '這輪全對' : '答錯的字會排到最前面', pct === 100 ? 'win' : '');
+    if (pct === 100) { bd('perfect'); burst(40); sfx('win'); addXp(40); }
+    foot();
+  }
+
+  /* 配對消除 */
+  function matchStart() {
+    var ids = queue(6), s = stage(), i;
+    WD.mq = ids; WD.msel = null; WD.mleft = ids.length; WD.mt0 = 0; WD.msec = 0;
+    clearInterval(WD.mtimer); WD.mtimer = 0;
+    var box = el('div', 'bmt', s);
+    var tiles = [];
+    ids.forEach(function (id) {
+      tiles.push({ id: id, en: true, t: WORDS[id][0] });
+      tiles.push({ id: id, en: false, t: WORDS[id][2] });
+    });
+    shuffled(tiles).forEach(function (t) {
+      var b = el('button', 'mtile' + (t.en ? ' en' : ''), box);
+      b.type = 'button';
+      b.textContent = t.t;
+      b.setAttribute('data-id', String(t.id));
+      b.setAttribute('data-en', t.en ? '1' : '0');
+    });
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.mtile') : null;
+      if (b && !b.classList.contains('done')) matchTap(b);
+    });
+    var row = el('div', 'wbtns', s);
+    btn(row, 'wbtn', '換一組', matchStart);
+    btn(row, 'wbtn ok', '唸出選到的字', function () { speak(WD.mword || ''); });
+    matchStats();
+    wMsg('點一個英文，再點它的中文');
+  }
+  function matchStats() {
+    wStats([['剩餘', WD.mleft + ' 組'], ['時間', WD.msec + ' 秒'],
+      ['最快', WD.bestMatch ? WD.bestMatch + ' 秒' : '—']]);
+  }
+  function matchTick() { WD.msec++; matchStats(); }
+  function matchTap(b) {
+    if (!WD.mtimer) { WD.mtimer = setInterval(matchTick, 1000); }
+    var id = Number(b.getAttribute('data-id')), en = b.getAttribute('data-en') === '1';
+    if (en) WD.mword = WORDS[id][0];
+    if (!WD.msel) {
+      WD.msel = b; b.classList.add('sel');
+      if (en && SPEAK.on) speak(WORDS[id][0]);
+      return;
+    }
+    if (WD.msel === b) { b.classList.remove('sel'); WD.msel = null; return; }
+    var pid = Number(WD.msel.getAttribute('data-id')), pen = WD.msel.getAttribute('data-en') === '1';
+    if (pid === id && pen !== en) {
+      WD.msel.classList.remove('sel');
+      WD.msel.classList.add('done'); b.classList.add('done');
+      WD.msel = null; WD.mleft--;
+      grade(id, true); bumpToday(); save();
+      speak(WORDS[id][0]);
+      matchStats();
+      if (!WD.mleft) {
+        clearInterval(WD.mtimer); WD.mtimer = 0;
+        var rec = !WD.bestMatch || WD.msec < WD.bestMatch;
+        if (rec) { WD.bestMatch = WD.msec; save(); }
+        matchStats();
+        wMsg('全部配對完成，' + WD.msec + ' 秒' + (rec ? '，新紀錄' : ''), 'win');
+      } else wMsg('配對成功');
+      return;
+    }
+    var a = WD.msel;
+    a.classList.remove('sel'); a.classList.add('bad'); b.classList.add('bad');
+    WD.msel = null;
+    grade(id, false);
+    setTimeout(function () { a.classList.remove('bad'); b.classList.remove('bad'); }, 350);
+    wMsg('不是這一組', 'lose');
+  }
+
+  /* 放著聽 */
+  function playStart() {
+    WD.q = queue(40); WD.qi = 0;
+    var s = stage();
+    var p = el('div', 'pstage', s);
+    el('div', 'fw', p).id = 'pWord';
+    el('div', 'fk', p).id = 'pKk';
+    el('div', 'fz', p).id = 'pZh';
+    el('div', 'fe', p).id = 'pEn';
+    el('div', 'fez', p).id = 'pEz';
+    var row = el('div', 'pbar', s);
+    btn(row, 'wbtn', '上一個', function () { stopPlay(); WD.qi = Math.max(0, WD.qi - 1); playShow(); });
+    var t = btn(row, 'wbtn ok', '播放', playToggle); t.id = 'pToggle';
+    btn(row, 'wbtn', '下一個', function () { stopPlay(); playNext(); });
+    playShow();
+    wMsg('按播放就會一直唸下去，可以收起手機用聽的');
+  }
+  function playShow() {
+    if (WD.qi >= WD.q.length) { WD.q = queue(40); WD.qi = 0; }
+    var w = WORDS[WD.q[WD.qi]];
+    $('pWord').textContent = w[0];
+    $('pKk').textContent = '[' + w[5] + ']';
+    $('pZh').textContent = w[2];
+    $('pEn').textContent = w[3];
+    $('pEz').textContent = w[4];
+    wStats([['第', (WD.qi + 1) + '／' + WD.q.length], ['語速', WD.rate + '×'], ['待複習', String(dueCount())]]);
+  }
+  function playNext() { WD.qi++; playShow(); if (PLAY.on) playStep(); }
+  function playToggle() {
+    if (PLAY.on) { stopPlay(); wMsg('已暫停'); return; }
+    PLAY.on = true; $('pToggle').textContent = '暫停';
+    wMsg('');
+    playStep();
+  }
+  function playStep() {
+    if (!PLAY.on) return;
+    var tok = PLAY.tok, w = WORDS[WD.q[WD.qi]];
+    var go = function (fn) { return function () { if (PLAY.on && tok === PLAY.tok) fn(); }; };
+    speak(w[0]);
+    later(go(function () {
+      speak(w[2], true);
+      later(go(function () {
+        speak(w[3]);
+        later(go(function () {
+          grade(WD.q[WD.qi], true); save();
+          WD.qi++; playShow();
+          if (WD.qi >= WD.q.length) { WD.q = queue(40); WD.qi = 0; playShow(); }
+          playStep();
+        }), 3200);
+      }), 1400);
+    }), 1500);
+  }
+
+  /* 跟讀 */
+  var SRClass = (function () {
+    try { return window.SpeechRecognition || window.webkitSpeechRecognition || null; } catch (e) { return null; }
+  })();
+  function shadowStart() {
+    WD.q = queue(40); WD.qi = 0;
+    var s = stage();
+    var p = el('div', 'pstage', s);
+    el('div', 'fw', p).id = 'sWord';
+    el('div', 'fe', p).id = 'sEn';
+    el('div', 'fez', p).id = 'sEz';
+    el('div', 'tans', p).id = 'sScore';
+    var row = el('div', 'pbar', s);
+    btn(row, 'wbtn', '重聽', function () { speak(WORDS[WD.q[WD.qi]][3]); });
+    if (SRClass) { var m = btn(row, 'mic', '跟讀評分', shadowRec); m.id = 'sMic'; }
+    else btn(row, 'wbtn', '慢速', function () { var r = WD.rate; WD.rate = 0.6; speak(WORDS[WD.q[WD.qi]][3]); WD.rate = r; });
+    btn(row, 'wbtn ok', '下一句', function () { WD.qi++; shadowShow(); });
+    shadowShow();
+  }
+  function shadowShow() {
+    if (WD.qi >= WD.q.length) { WD.q = queue(40); WD.qi = 0; }
+    var w = WORDS[WD.q[WD.qi]];
+    $('sWord').textContent = w[0];
+    $('sEn').textContent = w[3];
+    $('sEz').textContent = w[4];
+    $('sScore').textContent = '';
+    wStats([['第', (WD.qi + 1) + '／' + WD.q.length], ['語速', WD.rate + '×'], ['今日', WD.day.n + '／' + WD.goal]]);
+    wMsg(SRClass ? '聽完跟著唸一次，可按「跟讀評分」錄音比對' : '聽完跟著唸一次');
+    speak(w[3]);
+  }
+  function words(t) { return (t || '').toLowerCase().replace(/[^a-z\s']/g, ' ').split(/\s+/).filter(Boolean); }
+  function shadowRec() {
+    if (!SRClass) return;
+    var m = $('sMic'), w = WORDS[WD.q[WD.qi]];
+    if (WD.rec) { try { WD.rec.stop(); } catch (e) { /* 忽略 */ } return; }
+    var r;
+    try { r = new SRClass(); } catch (e) { wMsg('這個瀏覽器不支援錄音比對', 'lose'); return; }
+    WD.rec = r;
+    r.lang = 'en-US'; r.interimResults = false; r.maxAlternatives = 1;
+    m.classList.add('rec'); m.textContent = '錄音中…';
+    wMsg('請唸出這句話');
+    r.onresult = function (e) {
+      var said = '';
+      try { said = e.results[0][0].transcript; } catch (x) { said = ''; }
+      var want = words(w[3]), got = words(said), hit = 0;
+      want.forEach(function (x) { var k = got.indexOf(x); if (k >= 0) { hit++; got.splice(k, 1); } });
+      var pct = want.length ? Math.round(hit / want.length * 100) : 0;
+      var sc = $('sScore');
+      sc.innerHTML = '';
+      el('b', '', sc).textContent = pct + '%';
+      sc.appendChild(document.createTextNode('　你唸的：' + (said || '（沒聽到）')));
+      wMsg(pct >= 80 ? '很接近了' : pct >= 50 ? '再唸一次試試' : '放慢一點再唸', pct >= 80 ? 'win' : '');
+      if (pct >= 80) { grade(WD.q[WD.qi], true); bumpToday(); save(); }
+    };
+    r.onerror = function (e) {
+      wMsg((e && e.error === 'not-allowed') ? '麥克風沒有權限' : '錄音失敗，再試一次', 'lose');
+    };
+    r.onend = function () {
+      WD.rec = null;
+      if (m) { m.classList.remove('rec'); m.textContent = '跟讀評分'; }
+    };
+    try { r.start(); } catch (e) { WD.rec = null; m.classList.remove('rec'); m.textContent = '跟讀評分'; }
+  }
+
+  /* 模式切換 */
+  var MODES = {
+    card: cardStart, en2zh: pickStart, zh2en: pickStart, cloze: pickStart,
+    spell: typeStart, match: matchStart, lpick: pickStart, dict: typeStart,
+    play: playStart, shadow: shadowStart
+  };
+  var HEAR = { lpick: 1, dict: 1, play: 1, shadow: 1 };
+  function wMode(m, keep) {
+    if (!MODES[m]) m = 'card';
+    hush();
+    clearTimeout(WD.t);
+    clearInterval(WD.mtimer); WD.mtimer = 0;
+    if (WD.rec) { try { WD.rec.stop(); } catch (e) { /* 忽略 */ } WD.rec = null; }
+    WD.mode = m;
+    Array.prototype.forEach.call(document.querySelectorAll('.wsel button'), function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-m') === m));
+    });
+    MODES[m]();
+    foot();
+    if (!keep) save();
+  }
+
   /* ---------- 分頁 ---------- */
-  var TABS = { geo: { tab: $('tabGeo'), panel: $('panelGeo') }, fsl: { tab: $('tabFsl'), panel: $('panelFsl') }, los: { tab: $('tabLos'), panel: $('panelLos') }, pow: { tab: $('tabPow'), panel: $('panelPow') }, game: { tab: $('tabGame'), panel: $('panelGame') } };
+  var TABS = { geo: { tab: $('tabGeo'), panel: $('panelGeo') }, fsl: { tab: $('tabFsl'), panel: $('panelFsl') }, los: { tab: $('tabLos'), panel: $('panelLos') }, pow: { tab: $('tabPow'), panel: $('panelPow') }, game: { tab: $('tabGame'), panel: $('panelGame') }, word: { tab: $('tabWord'), panel: $('panelWord') } };
   var curTab = 'geo';
   function showTab(name) {
     curTab = TABS[name] ? name : 'geo';
@@ -1051,13 +2004,205 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       TABS[k].panel.hidden = k !== curTab;
     });
     if (curTab === 'game') gResume(); else gStop();
+    if (curTab !== 'word') hush();
   }
 
 
+  /* ---------- 音效、特效、等級、成就 ---------- */
+  var FX = { sfx: true, fs: 'lg', xp: 0, bd: {}, played: {}, rec: null };
+  var BADGES = [
+    ['start', '🌱', '開張大吉', '玩完一局遊戲或答對一題單字'],
+    ['g2048', '🔢', '數字高手', '2048 湊出 2048'],
+    ['snake', '🐍', '長蛇陣', '貪吃蛇拿到 30 分以上'],
+    ['chain', '💥', '連鎖反應', '消消樂連鎖 ×3'],
+    ['mine', '🚩', '拆彈專家', '掃雷全部清完'],
+    ['mole', '🔨', '手速驚人', '打地鼠拿到 200 分以上'],
+    ['hr', '⚾', '全壘打', '棒球打擊擊出全壘打'],
+    ['all6', '🎮', '六款通吃', '六款遊戲都玩過'],
+    ['goal', '🎯', '今日達標', '達成當天的單字目標'],
+    ['streak3', '🔥', '三天不斷', '連續三天達成目標'],
+    ['perfect', '💯', '完美一輪', '單字測驗一輪全對'],
+    ['w50', '📚', '單字五十', '學會 50 個單字']
+  ];
+  var GNAME = { g2048: '2048', gsnake: '貪吃蛇', gmatch: '消消樂', gmine: '掃雷', gmole: '打地鼠', gbat: '棒球打擊' };
+
+  function slow() {
+    try { return window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches; } catch (e) { return false; }
+  }
+  var AC = null;
+  function actx() {
+    if (AC !== null) return AC;
+    try {
+      var C = window.AudioContext || window.webkitAudioContext;
+      AC = C ? new C() : false;
+    } catch (e) { AC = false; }
+    return AC;
+  }
+  function beep(freq, at, dur, type, vol, slide) {
+    var a = actx();
+    if (!a) return;
+    try {
+      var o = a.createOscillator(), g = a.createGain(), t = a.currentTime + at;
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(freq, t);
+      if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(50, slide), t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.14, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(a.destination);
+      o.start(t); o.stop(t + dur + 0.03);
+    } catch (e) { /* 忽略 */ }
+  }
+  function sfx(k) {
+    if (!FX.sfx) return;
+    var a = actx();
+    if (!a) return;
+    try { if (a.state === 'suspended') a.resume(); } catch (e) { /* 忽略 */ }
+    var i;
+    if (k === 'tap') beep(640, 0, 0.055, 'triangle', 0.07);
+    else if (k === 'good') { beep(784, 0, 0.09, 'triangle', 0.12); beep(1175, 0.07, 0.13, 'triangle', 0.1); }
+    else if (k === 'bad') beep(220, 0, 0.2, 'sawtooth', 0.085, 110);
+    else if (k === 'win') for (i = 0; i < 4; i++) beep([523, 659, 784, 1046][i], i * 0.08, 0.17, 'triangle', 0.12);
+    else if (k === 'lose') { beep(392, 0, 0.16, 'square', 0.09); beep(262, 0.14, 0.28, 'square', 0.085, 170); }
+    else if (k === 'combo') { beep(988, 0, 0.07, 'triangle', 0.1); beep(1319, 0.06, 0.11, 'triangle', 0.1); }
+    else if (k === 'level') for (i = 0; i < 4; i++) beep([659, 880, 1046, 1319][i], i * 0.09, 0.22, 'sine', 0.12);
+  }
+  function buzz(p) {
+    try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) { /* 忽略 */ }
+  }
+  function pop(txt, node, cls) {
+    if (!txt || !node || slow()) return;
+    var box = $('fxLayer');
+    if (!box) return;
+    var r = node.getBoundingClientRect();
+    if (!r.width) return;
+    var t = String(txt);
+    if (t.length > 13) t = t.slice(0, 13);
+    var e = document.createElement('div');
+    e.className = 'pop' + (cls ? ' ' + cls : '');
+    e.textContent = t;
+    e.style.left = Math.round(r.left + r.width / 2) + 'px';
+    e.style.top = Math.round(r.top + r.height * 0.45) + 'px';
+    box.appendChild(e);
+    setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); }, 1100);
+  }
+  function toast(txt) {
+    var box = $('toastBox');
+    if (!box) return;
+    var e = document.createElement('div');
+    e.className = 'toast';
+    e.textContent = txt;
+    box.appendChild(e);
+    setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); }, 2700);
+  }
+  function shake(node) {
+    if (!node || slow()) return;
+    node.classList.remove('shk');
+    void node.offsetWidth;
+    node.classList.add('shk');
+    setTimeout(function () { node.classList.remove('shk'); }, 420);
+  }
+  function burst(n) {
+    if (slow()) return;
+    var W = window.innerWidth, H = window.innerHeight;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var cv = document.createElement('canvas');
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cv.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;z-index:75;pointer-events:none';
+    document.body.appendChild(cv);
+    var x = cv.getContext('2d');
+    x.scale(dpr, dpr);
+    var cols = ['#0B6B4E', '#3DBB8B', '#F3BC55', '#FF935F', '#2455C8', '#E8577A'], ps = [], i;
+    for (i = 0; i < (n || 30); i++) {
+      ps.push({
+        x: W / 2 + (Math.random() - 0.5) * W * 0.5, y: H * 0.42,
+        vx: (Math.random() - 0.5) * 7.5, vy: -(4 + Math.random() * 7),
+        g: 0.22 + Math.random() * 0.12, s: 4 + Math.random() * 5,
+        r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.32, c: cols[i % cols.length]
+      });
+    }
+    var t0 = Date.now();
+    (function frame() {
+      var ms = Date.now() - t0, k, p, a = Math.max(0, 1 - ms / 1500);
+      x.clearRect(0, 0, W, H);
+      for (k = 0; k < ps.length; k++) {
+        p = ps[k];
+        p.vy += p.g; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        x.save(); x.globalAlpha = a; x.translate(p.x, p.y); x.rotate(p.r);
+        x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.62); x.restore();
+      }
+      if (ms < 1500) requestAnimationFrame(frame);
+      else if (cv.parentNode) cv.parentNode.removeChild(cv);
+    })();
+  }
+  function lvOf(xp) {
+    var L = 1, need = 120, left = xp;
+    while (left >= need) { left -= need; L++; need = Math.round(need * 1.32); }
+    return { L: L, cur: left, need: need };
+  }
+  function lvShow() {
+    var v = lvOf(FX.xp), b = $('btnLv');
+    if (b) b.textContent = 'Lv.' + v.L + '　' + bdCount() + '/' + BADGES.length + ' 🏅';
+    if (!$('lvOvl').hidden) lvFill();
+  }
+  function addXp(n) {
+    if (!n) return;
+    var was = lvOf(FX.xp).L;
+    FX.xp += n;
+    var now = lvOf(FX.xp).L;
+    if (now > was) { sfx('level'); burst(34); toast('⬆️ 升到 Lv.' + now); buzz([20, 40, 20, 40, 20]); }
+    lvShow();
+    save();
+  }
+  function bdCount() {
+    var n = 0, i;
+    for (i = 0; i < BADGES.length; i++) if (FX.bd[BADGES[i][0]]) n++;
+    return n;
+  }
+  function bdOf(id) {
+    for (var i = 0; i < BADGES.length; i++) if (BADGES[i][0] === id) return BADGES[i];
+    return null;
+  }
+  function bd(id) {
+    if (FX.bd[id]) return;
+    var b = bdOf(id);
+    if (!b) return;
+    FX.bd[id] = 1;
+    sfx('level'); burst(30); buzz([25, 50, 25]);
+    toast('🏅 成就解鎖　' + b[1] + ' ' + b[2]);
+    addXp(50);
+  }
+  function lvFill() {
+    var v = lvOf(FX.xp);
+    $('lvTitle').textContent = 'Lv.' + v.L + '　經驗 ' + v.cur + '／' + v.need;
+    $('lvBar').style.width = Math.round(v.cur / v.need * 100) + '%';
+    $('lvInfo').textContent = '成就 ' + bdCount() + '／' + BADGES.length +
+      '　玩遊戲、答對單字、破紀錄都會加經驗。';
+    var box = $('bdList');
+    box.innerHTML = '';
+    BADGES.forEach(function (b) {
+      var got = !!FX.bd[b[0]];
+      var row = el('div', 'bd' + (got ? ' got' : ''), box);
+      el('div', 'ico', row).textContent = got ? b[1] : '🔒';
+      var tx = el('div', '', row);
+      el('div', 'nm', tx).textContent = b[2];
+      el('div', 'ds', tx).textContent = b[3];
+    });
+  }
+  function setFs(v, quiet) {
+    if (['md', 'lg', 'xl'].indexOf(v) < 0) v = 'lg';
+    FX.fs = v;
+    document.documentElement.setAttribute('data-fs', v);
+    Array.prototype.forEach.call($('fsSeg').children, function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-fs') === v));
+    });
+    if (!quiet) { sfx('tap'); save(); }
+  }
+
   /* ---------- 遊戲 ---------- */
   var GB = $('gBoard'), GMSGEL = $('gMsg'), GHINT = $('gHint'), GFLAG = $('gFlag');
-  var GSEL = { g2048: $('selG2048'), gsnake: $('selGSnake'), gmatch: $('selGMatch'), gmine: $('selGMine') };
-  var GAME = { sel: 'g2048', best: { g2048: 0, gsnake: 0, gmatch: 0, gmine: 0 } };
+  var GSEL = { g2048: $('selG2048'), gsnake: $('selGSnake'), gmatch: $('selGMatch'), gmine: $('selGMine'), gmole: $('selGMole'), gbat: $('selGBat') };
+  var GAME = { sel: 'g2048', best: { g2048: 0, gsnake: 0, gmatch: 0, gmine: 0, gmole: 0, gbat: 0 } };
 
   function gStats(list) {
     [1, 2, 3].forEach(function (i) {
@@ -1068,10 +2213,22 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       el.children[1].textContent = d[1];
     });
   }
-  function gMsg(t, cls) { GMSGEL.textContent = t || ''; GMSGEL.className = 'gmsg' + (cls ? ' ' + cls : ''); }
+  function gMsg(t, cls) {
+    GMSGEL.textContent = t || '';
+    GMSGEL.className = 'gmsg' + (cls ? ' ' + cls : '');
+    if (!t || !cls) return;
+    if (cls === 'win') { sfx('good'); buzz(25); pop(t, GB, ''); bd('start'); addXp(12); }
+    else if (cls === 'lose') { sfx('lose'); buzz([18, 50, 18]); pop(t, GB, 'lose'); shake(GB); bd('start'); addXp(5); }
+    if (FX.rec) { toast(FX.rec); FX.rec = null; sfx('win'); burst(40); buzz([30, 60, 30]); addXp(40); }
+  }
   function gBest(id, v, lower) {
     var b = GAME.best[id];
-    if (!b || (lower ? v < b : v > b)) { GAME.best[id] = v; save(); return true; }
+    if (!b || (lower ? v < b : v > b)) {
+      GAME.best[id] = v;
+      save();
+      if (b) FX.rec = '🎉 ' + (GNAME[id] || '') + ' 新紀錄 ' + v + (lower ? ' 秒' : ' 分');
+      return true;
+    }
     return false;
   }
   function gClear() { while (GB.firstChild) GB.removeChild(GB.firstChild); }
@@ -1165,7 +2322,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       mount: function () {
         root = el('div', 'b2048', GB);
         for (var i = 0; i < N * N; i++) el('div', 'tl', root);
-        onSwipe(GB, this.dir);
+        onSwipe(root, this.dir);
       },
       reset: function () {
         g = []; for (var i = 0; i < N * N; i++) g.push(0);
@@ -1178,7 +2335,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
         var hit2048 = false, i;
         for (i = 0; i < N * N; i++) if (g[i] >= 2048) hit2048 = true;
         draw();
-        if (hit2048 && !won) { won = true; gMsg('湊到 2048 了，可以繼續玩', 'win'); }
+        if (hit2048 && !won) { won = true; gMsg('湊到 2048 了，可以繼續玩', 'win'); bd('g2048'); burst(46); }
         if (stuck()) {
           dead = true;
           gBest('g2048', score);
@@ -1246,6 +2403,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
         gBest('gsnake', score);
         paint();
         gMsg('撞到了，' + score + ' 分', 'lose');
+        if (score >= 30) bd('snake');
       }
     }
     function go() {
@@ -1267,7 +2425,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       mount: function () {
         cv = el('canvas', 'bsnake', GB);
         ctx = cv.getContext('2d');
-        onSwipe(GB, this.dir);
+        onSwipe(cv, this.dir);
         window.addEventListener('resize', fit);
       },
       reset: function () {
@@ -1338,7 +2496,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       }
       score += hit.length * 10 * chain;
       draw(hit);
-      if (chain > 1) gMsg('連鎖 ×' + chain, 'win');
+      if (chain > 1) { gMsg('連鎖 ×' + chain, 'win'); sfx('combo'); if (chain >= 3) bd('chain'); }
       setTimeout(function () {
         hit.forEach(function (i) { g[i] = -1; });
         fall();
@@ -1471,6 +2629,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       for (i = 0; i < N * N; i++) if (mine[i]) flag[i] = 1;
       draw();
       gMsg('全部清完，' + t + ' 秒' + (rec ? '，新紀錄' : ''), 'win');
+      bd('mine'); burst(40);
     }
     function tap(i, asFlag) {
       if (dead || won) return;
@@ -1539,13 +2698,235 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     };
   })();
 
-  var GAMES = { g2048: G2048, gsnake: GSnake, gmatch: GMatch, gmine: GMine };
+  /* ----- 打地鼠 ----- */
+  var GMole = (function () {
+    var N = 9, SECS = 30, root, st, score, left, combo, tick, nextAt, over, elapsed;
+    function empty() { return { kind: 0, until: 0 }; }
+    function draw() {
+      for (var i = 0; i < N; i++) {
+        var m = root.children[i].firstChild, s = st[i];
+        m.className = 'mole' + (s.kind ? ' up' : '') + (s.kind === 2 ? ' bomb' : '') + (s.hit ? ' hit' : '');
+      }
+      var mult = 1 + Math.min(2, Math.floor(combo / 5));
+      if (score > GAME.best.gmole) gBest('gmole', score);
+      gStats([['分數', String(score)], ['剩餘', Math.ceil(left) + ' 秒'],
+        ['最高', String(GAME.best.gmole)]]);
+      if (!over) gMsg(combo >= 3 ? '連擊 ×' + combo + '（' + mult + ' 倍分）' : '');
+    }
+    function step() {
+      var dt = 0.1, i;
+      left -= dt; elapsed += dt;
+      var prog = Math.min(1, elapsed / SECS);
+      for (i = 0; i < N; i++) {
+        if (st[i].kind) { st[i].until -= dt; if (st[i].until <= 0) st[i] = empty(); }
+      }
+      nextAt -= dt;
+      if (nextAt <= 0) {
+        var free = [];
+        for (i = 0; i < N; i++) if (!st[i].kind) free.push(i);
+        if (free.length) {
+          var k = free[Math.floor(Math.random() * free.length)];
+          st[k] = { kind: Math.random() < 0.8 ? 1 : 2, until: 0.95 - 0.43 * prog, hit: false };
+        }
+        nextAt = 0.72 - 0.4 * prog;
+      }
+      if (left <= 0) {
+        left = 0; over = true;
+        clearInterval(tick); tick = 0;
+        for (i = 0; i < N; i++) st[i] = empty();
+        gBest('gmole', score);
+        draw();
+        gMsg('時間到，' + score + ' 分', 'lose');
+        if (score >= 200) bd('mole');
+        return;
+      }
+      draw();
+    }
+    function run() { if (!tick && !over) tick = setInterval(step, 100); }
+    function hit(i) {
+      if (over) return;
+      run();
+      var s = st[i];
+      if (s.kind === 1) {
+        combo++;
+        score += 10 * (1 + Math.min(2, Math.floor(combo / 5)));
+        st[i] = { kind: 1, until: 0.12, hit: true };
+      } else if (s.kind === 2) {
+        combo = 0; score = Math.max(0, score - 20);
+        st[i] = empty();
+        gMsg('打到炸彈，−20', 'lose');
+        draw();
+        return;
+      } else combo = 0;
+      draw();
+    }
+    return {
+      hint: '地鼠冒出來就點它，連續打中有加成。深色的是炸彈，打到倒扣 20 分。限時 30 秒。',
+      mount: function () {
+        root = el('div', 'bmole', GB);
+        for (var i = 0; i < N; i++) {
+          var b = el('button', 'hole', root);
+          b.type = 'button';
+          b.setAttribute('data-i', String(i));
+          el('span', 'mole', b);
+        }
+        root.addEventListener('click', function (e) {
+          var b = e.target.closest ? e.target.closest('.hole') : null;
+          if (b) hit(Number(b.getAttribute('data-i')));
+        });
+      },
+      reset: function () {
+        st = []; for (var i = 0; i < N; i++) st.push(empty());
+        score = 0; left = SECS; combo = 0; over = false; elapsed = 0; nextAt = 0.4;
+        clearInterval(tick); tick = 0;
+        draw();
+        gMsg('點任一格開始');
+      },
+      stop: function () { if (tick) { clearInterval(tick); tick = 0; if (!over) gMsg('已暫停，點一下繼續'); } },
+      kill: function () { clearInterval(tick); tick = 0; }
+    };
+  })();
+
+  /* ----- 棒球打擊 ----- */
+  var GBat = (function () {
+    var PITCHES = 10, HIT = 0.86;
+    var cv, ctx, raf, last, t, dur, live, judged, pitch, score, hr, over, swingAt, waitT;
+    function fit() {
+      if (!cv) return;
+      var w = Math.round(GB.clientWidth || 300), dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.max(100, Math.round(w * dpr));
+      cv.height = cv.width;
+      paint();
+    }
+    function paint() {
+      if (!ctx) return;
+      var w = cv.width, h = cv.height, cx = w / 2;
+      ctx.clearRect(0, 0, w, h);
+      // 打擊道
+      ctx.fillStyle = cssVar('--field') || '#fff';
+      ctx.globalAlpha = 0.5;
+      ctx.fillRect(w * 0.3, 0, w * 0.4, h);
+      ctx.globalAlpha = 1;
+      // 好球帶
+      var hy = h * HIT, acc = cssVar('--accent') || '#0B6B4E';
+      ctx.fillStyle = acc;
+      ctx.globalAlpha = 0.16;
+      ctx.fillRect(w * 0.18, hy - h * 0.045, w * 0.64, h * 0.09);
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = acc;
+      ctx.lineWidth = Math.max(2, w * 0.006);
+      ctx.beginPath(); ctx.moveTo(w * 0.18, hy); ctx.lineTo(w * 0.82, hy); ctx.stroke();
+      // 本壘板
+      ctx.fillStyle = cssVar('--card') || '#fff';
+      ctx.beginPath();
+      ctx.moveTo(cx - w * 0.11, h * 0.945); ctx.lineTo(cx + w * 0.11, h * 0.945);
+      ctx.lineTo(cx + w * 0.11, h * 0.975); ctx.lineTo(cx, h * 0.995); ctx.lineTo(cx - w * 0.11, h * 0.975);
+      ctx.closePath(); ctx.fill();
+      // 球棒
+      if (swingAt != null) {
+        var p = Math.min(1, (performance.now() - swingAt) / 150);
+        var ang = (-1.15 + 1.9 * p);
+        ctx.save();
+        ctx.translate(cx + w * 0.26, hy + h * 0.02);
+        ctx.rotate(ang);
+        ctx.strokeStyle = cssVar('--ink') || '#222';
+        ctx.lineWidth = w * 0.035;
+        ctx.lineCap = 'round';
+        ctx.globalAlpha = 1 - p * 0.45;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-w * 0.34, 0); ctx.stroke();
+        ctx.restore();
+        ctx.globalAlpha = 1;
+        if (p >= 1) swingAt = null;
+      }
+      // 球
+      if (t != null && t <= 1.001) {
+        var r = w * (0.018 + 0.042 * t), by = h * (0.03 + 0.9 * t);
+        ctx.fillStyle = cssVar('--b') || '#BF4516';
+        ctx.beginPath(); ctx.arc(cx, by, r, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.55)';
+        ctx.beginPath(); ctx.arc(cx - r * 0.3, by - r * 0.3, r * 0.26, 0, 6.2832); ctx.fill();
+      }
+      gStats([['分數', String(score)], ['球數', pitch + '／' + PITCHES], ['最高', String(GAME.best.gbat)]]);
+    }
+    function loop(ts) {
+      raf = requestAnimationFrame(loop);
+      if (!last) last = ts;
+      var dt = Math.min(120, ts - last);
+      last = ts;
+      if (live && !judged) {
+        t += dt / dur;
+        if (t >= 1) { t = 1; judge(true); }
+      }
+      paint();
+    }
+    function start() { if (!raf) { last = 0; raf = requestAnimationFrame(loop); } }
+    function halt() { if (raf) { cancelAnimationFrame(raf); raf = 0; } clearTimeout(waitT); waitT = 0; last = 0; }
+    function nextPitch() {
+      if (pitch >= PITCHES) {
+        over = true; live = false; judged = true;
+        gBest('gbat', score);
+        paint();
+        gMsg('打完 ' + PITCHES + ' 球，' + score + ' 分（全壘打 ' + hr + '）', 'win');
+        return;
+      }
+      pitch++;
+      t = 0; dur = Math.max(700, 1250 - (pitch - 1) * 58);
+      live = true; judged = false;
+      gMsg('');
+    }
+    function judge(passed) {
+      judged = true; live = false;
+      var err = Math.abs(t - HIT), txt, cls = '', pts = 0;
+      if (passed) { txt = '沒揮棒'; }
+      else if (err <= 0.022) { pts = 100; hr++; txt = '全壘打！＋100'; cls = 'win'; }
+      else if (err <= 0.055) { pts = 40; txt = '安打 ＋40'; cls = 'win'; }
+      else if (err <= 0.095) { pts = 5; txt = '界外球 ＋5'; }
+      else txt = t < HIT ? '揮太早' : '揮太慢';
+      score += pts;
+      if (score > GAME.best.gbat) gBest('gbat', score);
+      gMsg(txt, cls);
+      if (pts === 100) { bd('hr'); burst(44); sfx('win'); }
+      paint();
+      clearTimeout(waitT);
+      waitT = setTimeout(nextPitch, passed ? 650 : 900);
+    }
+    return {
+      hint: '球往下飛，進到綠色好球帶時點畫面（或按空白鍵）揮棒。越接近中線打得越遠，一局 10 球。',
+      mount: function () {
+        cv = el('canvas', 'bbat', GB);
+        ctx = cv.getContext('2d');
+        cv.addEventListener('pointerdown', function (e) { e.preventDefault(); GBat.swing(); });
+        window.addEventListener('resize', fit);
+      },
+      reset: function () {
+        halt();
+        pitch = 0; score = 0; hr = 0; over = false; live = false; judged = true;
+        t = null; swingAt = null; dur = 1250;
+        fit(); start();
+        gMsg('準備…');
+        clearTimeout(waitT);
+        waitT = setTimeout(nextPitch, 850);
+      },
+      swing: function () {
+        if (over || judged || !live) return;
+        swingAt = performance.now();
+        judge(false);
+      },
+      stop: function () { halt(); if (!over) gMsg('已暫停，回到這頁會繼續'); },
+      resume: function () { if (!over && cv) { start(); if (judged && !live) { clearTimeout(waitT); waitT = setTimeout(nextPitch, 700); } } },
+      kill: function () { halt(); window.removeEventListener('resize', fit); }
+    };
+  })();
+
+  var GAMES = { g2048: G2048, gsnake: GSnake, gmatch: GMatch, gmine: GMine, gmole: GMole, gbat: GBat };
 
   function gSelect(id, keep) {
     if (!GAMES[id]) id = 'g2048';
     var old = GAMES[GAME.sel];
     if (old && old.kill) old.kill();
     GAME.sel = id;
+    FX.played[id] = 1;
+    if (Object.keys(GNAME).every(function (k) { return FX.played[k]; })) bd('all6');
     Object.keys(GSEL).forEach(function (k) { GSEL[k].setAttribute('aria-pressed', String(k === id)); });
     gClear();
     var G = GAMES[id];
@@ -1580,14 +2961,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     else if (k === 'ArrowRight' || k === 'd' || k === 'D') d = 1;
     else if (k === 'ArrowDown' || k === 's' || k === 'S') d = 2;
     else if (k === 'ArrowLeft' || k === 'a' || k === 'A') d = 3;
-    if (d < 0) return;
     var G = GAMES[GAME.sel];
+    if (d < 0) {
+      if ((k === ' ' || k === 'Spacebar' || k === 'Enter') && G.swing) { e.preventDefault(); G.swing(); }
+      return;
+    }
     if (!G.dir) return;
     e.preventDefault();
     G.dir(d);
   });
   document.addEventListener('visibilitychange', function () {
-    if (document.hidden) gStop(); else if (curTab === 'game') gResume();
+    if (document.hidden) { gStop(); hush(); } else if (curTab === 'game') gResume();
   });
 
   /* ---------- 保存 ---------- */
@@ -1604,7 +2988,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       var los = { hA: LS.hA.value, hB: LS.hB.value, man: LS.man };
       var pow = { dbm: PW.dbm.value, w: PW.w.value, unit: PW.unit, last: PW.last };
       var game = { sel: GAME.sel, best: GAME.best };
-      try { localStorage.setItem(KEY, JSON.stringify({ A: dump(P.A), B: dump(P.B), fsl: fsl, los: los, pow: pow, game: game, tab: curTab })); } catch (e) { /* 無痕模式等 */ }
+      var fx = { sfx: FX.sfx, fs: FX.fs, xp: FX.xp, bd: FX.bd, played: FX.played };
+    var word = { mode: WD.mode, srs: WD.srs, day: WD.day, goal: WD.goal, rate: WD.rate, auto: SPEAK.on, bm: WD.bestMatch };
+      try { localStorage.setItem(KEY, JSON.stringify({ A: dump(P.A), B: dump(P.B), fsl: fsl, los: los, pow: pow, game: game, word: word, fx: fx, tab: curTab })); } catch (e) { /* 無痕模式等 */ }
     }, 250);
   }
   function load(key) { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; } }
@@ -1715,6 +3101,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     PW.dbm.value = saved.pow.dbm || ''; PW.w.value = saved.pow.w || '';
   } else { PW.dbm.value = '30'; setPowUnit('W'); }
   refreshPow();
+  if (saved && saved.fx) {
+    FX.sfx = saved.fx.sfx !== false;
+    if (saved.fx.bd && typeof saved.fx.bd === 'object') BADGES.forEach(function (b) { if (saved.fx.bd[b[0]]) FX.bd[b[0]] = 1; });
+    if (saved.fx.played && typeof saved.fx.played === 'object') Object.keys(GNAME).forEach(function (k) { if (saved.fx.played[k]) FX.played[k] = 1; });
+    var xp = Number(saved.fx.xp);
+    if (isFinite(xp) && xp > 0) FX.xp = Math.min(999999, Math.round(xp));
+    if (['md', 'lg', 'xl'].indexOf(saved.fx.fs) >= 0) FX.fs = saved.fx.fs;
+  }
+  setFs(FX.fs, true);
+  $('btnSfx').setAttribute('aria-pressed', String(FX.sfx));
+  $('btnSfx').textContent = (FX.sfx ? '🔊' : '🔇') + ' 音效';
+  lvShow();
   if (saved && saved.game) {
     if (saved.game.best) Object.keys(GAME.best).forEach(function (k) {
       var v = Number(saved.game.best[k]);
@@ -1723,6 +3121,39 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     if (GAMES[saved.game.sel]) GAME.sel = saved.game.sel;
   }
   gSelect(GAME.sel, true);
+  if (saved && saved.word) {
+    var sw = saved.word, t0 = dayNo();
+    if (sw.srs && typeof sw.srs === 'object') {
+      Object.keys(sw.srs).forEach(function (k) {
+        var v = sw.srs[k], i = Number(k);
+        if (WORDS[i] && v && v.length === 2 && isFinite(v[0]) && isFinite(v[1])) {
+          WD.srs[i] = [Math.max(0, Math.min(6, v[0] | 0)), v[1] | 0];
+        }
+      });
+    } else {   // 舊版的「會了／錯題」轉成間隔重複
+      (sw.learned || []).forEach(function (i) { if (WORDS[i]) WD.srs[i] = [6, t0 + 32]; });
+      (sw.wrong || []).forEach(function (i) { if (WORDS[i]) WD.srs[i] = [0, t0]; });
+    }
+    if (sw.day && sw.day.d !== undefined) {
+      WD.day = { d: String(sw.day.d || ''), n: Math.max(0, sw.day.n | 0),
+        streak: Math.max(0, sw.day.streak | 0), met: String(sw.day.met || '') };
+    }
+    var g = Number(sw.goal); if (isFinite(g) && g > 0 && g <= 200) WD.goal = g;
+    var r = Number(sw.rate); if ([0.6, 0.85, 1].indexOf(r) >= 0) WD.rate = r;
+    var bm = Number(sw.bm); if (isFinite(bm) && bm > 0) WD.bestMatch = bm;
+    if (MODES[sw.mode]) WD.mode = sw.mode;
+    if (sw.auto && speechOK()) {
+      SPEAK.on = true;
+      $('wAuto').setAttribute('aria-pressed', 'true');
+      $('wAuto').classList.add('on');
+    }
+  }
+  if (!speechOK() && HEAR[WD.mode]) WD.mode = 'card';
+  $('wGoal').value = String(WD.goal);
+  Array.prototype.forEach.call($('wRate').children, function (x) {
+    x.setAttribute('aria-pressed', String(parseFloat(x.getAttribute('data-r')) === WD.rate));
+  });
+  wMode(WD.mode, true);
   showTab(saved && saved.tab);
 
   TABS.geo.tab.addEventListener('click', function () { showTab('geo'); save(); });
@@ -1730,6 +3161,65 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
   TABS.los.tab.addEventListener('click', function () { showTab('los'); save(); });
   TABS.pow.tab.addEventListener('click', function () { showTab('pow'); save(); });
   TABS.game.tab.addEventListener('click', function () { showTab('game'); save(); });
+  TABS.word.tab.addEventListener('click', function () { showTab('word'); save(); });
+  Array.prototype.forEach.call(document.querySelectorAll('.wsel button'), function (b) {
+    b.addEventListener('click', function () { wMode(b.getAttribute('data-m')); });
+  });
+  $('wAuto').addEventListener('click', function () {
+    SPEAK.on = !SPEAK.on;
+    $('wAuto').setAttribute('aria-pressed', String(SPEAK.on));
+    $('wAuto').classList.toggle('on', SPEAK.on);
+    if (SPEAK.on) speak(curWord()); else hush();
+    save();
+  });
+  Array.prototype.forEach.call($('wRate').children, function (b) {
+    b.addEventListener('click', function () {
+      WD.rate = parseFloat(b.getAttribute('data-r')) || 0.85;
+      Array.prototype.forEach.call($('wRate').children, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      speak(curWord());
+      save();
+    });
+  });
+  $('wGoal').addEventListener('input', function () {
+    var v = parseInt((this.value || '').replace(/[^0-9]/g, ''), 10);
+    WD.goal = (isFinite(v) && v > 0 && v <= 200) ? v : 10;
+    checkGoal(true); foot(); save();
+  });
+  $('wReset').addEventListener('click', function () {
+    if (!WD.armed) {
+      WD.armed = true;
+      $('wReset').textContent = '再按一次清除';
+      wMsg('會清掉所有複習進度與連續天數', 'lose');
+      clearTimeout(WD.rt);
+      WD.rt = setTimeout(function () { WD.armed = false; $('wReset').textContent = '重設進度'; wMsg(''); }, 4000);
+      return;
+    }
+    clearTimeout(WD.rt);
+    WD.armed = false;
+    WD.srs = {}; WD.bestMatch = 0;
+    WD.day = { d: '', n: 0, streak: 0, met: '' };
+    $('wReset').textContent = '重設進度';
+    save();
+    wMode(WD.mode, true);
+    wMsg('進度已清除');
+  });
+  if (!speechOK()) {
+    $('wAuto').hidden = true;
+    $('wgrpHear').hidden = true;
+  } else {
+    loadVoices();
+    if (window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
+  }
+  document.addEventListener('keydown', function (e) {
+    if (curTab !== 'word' || e.ctrlKey || e.metaKey || e.altKey) return;
+    var a = document.activeElement;
+    if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) return;
+    var opts = $('qOpts');
+    if (opts && e.key >= '1' && e.key <= '4') {
+      var b = opts.children[Number(e.key) - 1];
+      if (b && b.className.indexOf('qopt') === 0 && !b.disabled) { e.preventDefault(); pickAnswer(b.getAttribute('data-v')); }
+    } else if (e.key === ' ' && $('wFlash')) { e.preventDefault(); cardFlip(); }
+  });
   PW.dbm.addEventListener('input', function () { PW.last = 'dbm'; powFromDbm(); save(); });
   PW.w.addEventListener('input', function () { PW.last = 'w'; powFromW(); save(); });
   [['W', PW.bW], ['mW', PW.bMW]].forEach(function (u) {
@@ -1772,6 +3262,23 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       e.preventDefault();
       if (el === FS.f) FS.d.focus(); else el.blur();
     });
+  });
+
+  Array.prototype.forEach.call($('fsSeg').children, function (b) {
+    b.addEventListener('click', function () { setFs(b.getAttribute('data-fs')); });
+  });
+  $('btnSfx').addEventListener('click', function () {
+    FX.sfx = !FX.sfx;
+    $('btnSfx').setAttribute('aria-pressed', String(FX.sfx));
+    $('btnSfx').textContent = (FX.sfx ? '🔊' : '🔇') + ' 音效';
+    if (FX.sfx) sfx('good');
+    save();
+  });
+  $('btnLv').addEventListener('click', function () { lvFill(); $('lvOvl').hidden = false; sfx('tap'); });
+  $('lvClose').addEventListener('click', function () { $('lvOvl').hidden = true; });
+  $('lvOvl').addEventListener('click', function (e) { if (e.target === $('lvOvl')) $('lvOvl').hidden = true; });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !$('lvOvl').hidden) $('lvOvl').hidden = true;
   });
 
   init();
