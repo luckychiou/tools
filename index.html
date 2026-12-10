@@ -9,13 +9,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="工具及GAME">
-<meta name="description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附七款小遊戲與多益單字練習。">
+<meta name="description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附八款小遊戲與多益單字練習。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="工具及GAME">
-<meta property="og:description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附七款小遊戲與多益單字練習。">
+<meta property="og:description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附八款小遊戲與多益單字練習。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2218%22%20fill%3D%22%230B6B4E%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2210.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22/%3E%3Cpath%20d%3D%22M20%205.5v8M20%2026.5v8M5.5%2020h8M26.5%2020h8%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%222%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
 <title>工具及GAME</title>
-<meta name="claude:search" content="無線電工程小工具，含四個計算分頁與七款小遊戲。輸入兩點的度分秒座標與高度，算出水平距離、水平角與仰角；另有自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm 與瓦特互換，每頁都附公式與代入過程。遊戲分頁有 2048、貪吃蛇、消消樂、掃雷、打地鼠、棒球打擊、數獨，另有多益常用單字練習，十種模式：閃卡、英中互選、克漏字、拼字、配對、聽音選字、聽寫、放著聽、跟讀，附 KK 音標、發音、間隔重複與每日目標。綠色卡片式版面，手機與電腦皆可用，支援深色模式，離線也能跑。">
+<meta name="claude:search" content="無線電工程小工具，含四個計算分頁與八款小遊戲。輸入兩點的度分秒座標與高度，算出水平距離、水平角與仰角；另有自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm 與瓦特互換，每頁都附公式與代入過程。遊戲分頁有 2048、貪吃蛇、消消樂、掃雷、打地鼠、棒球打擊、數獨、俄羅斯方塊，另有多益常用單字練習，十種模式：閃卡、英中互選、克漏字、拼字、配對、聽音選字、聽寫、放著聽、跟讀，附 KK 音標、發音、間隔重複與每日目標。綠色卡片式版面，手機與電腦皆可用，支援深色模式，離線也能跑。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -253,6 +253,15 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
   .ln-h{grid-template-columns:30px minmax(0,170px)}
   .in{padding:8px 3px}
 }
+
+
+/* 俄羅斯方塊 */
+.gboard.tet{aspect-ratio:auto;max-width:350px}
+.btet{display:block;width:100%;border-radius:12px;background:var(--seg);touch-action:none}
+.tpad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.tpad button{min-height:48px;border:1px solid var(--field-rule);border-radius:10px;background:var(--field);color:var(--accent);font-size:calc(19px*var(--fs));font-weight:700;line-height:1;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tpad button:active{background:var(--res)}
+.tpad button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* ---------- 數獨 ---------- */
 .gboard.sud{aspect-ratio:auto}
@@ -529,6 +538,7 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
       <button type="button" id="selGMole" aria-pressed="false">打地鼠</button>
       <button type="button" id="selGBat" aria-pressed="false">棒球打擊</button>
       <button type="button" id="selGSud" aria-pressed="false">數獨</button>
+      <button type="button" id="selGTetris" aria-pressed="false">俄羅斯方塊</button>
     </div>
     <div class="card gcard">
       <div class="gbar">
@@ -2040,7 +2050,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     ['mine', '🚩', '拆彈專家', '掃雷全部清完'],
     ['mole', '🔨', '手速驚人', '打地鼠拿到 200 分以上'],
     ['hr', '⚾', '全壘打', '棒球打擊擊出全壘打'],
-    ['all6', '🎮', '七款通吃', '七款遊戲都玩過'],
+    ['all6', '🎮', '八款通吃', '八款遊戲都玩過'],
+    ['tet', '🧱', '方塊大師', '俄羅斯方塊一次消四行'],
     ['sud', '🧩', '數獨達人', '解開一盤數獨'],
     ['goal', '🎯', '今日達標', '達成當天的單字目標'],
     ['streak3', '🔥', '三天不斷', '連續三天達成目標'],
@@ -2048,7 +2059,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     ['w50', '📚', '單字五十', '學會 50 個單字']
   ];
   var GNAME = { g2048: '2048', gsnake: '貪吃蛇', gmatch: '消消樂', gmine: '掃雷', gmole: '打地鼠', gbat: '棒球打擊',
-    gsud: '數獨', gsud0: '數獨（簡單）', gsud1: '數獨（普通）', gsud2: '數獨（難）' };
+    gsud: '數獨', gtetris: '俄羅斯方塊', gsud0: '數獨（簡單）', gsud1: '數獨（普通）', gsud2: '數獨（難）' };
 
   function slow() {
     try { return window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches; } catch (e) { return false; }
@@ -2225,8 +2236,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
 
   /* ---------- 遊戲 ---------- */
   var GB = $('gBoard'), GMSGEL = $('gMsg'), GHINT = $('gHint'), GFLAG = $('gFlag');
-  var GSEL = { g2048: $('selG2048'), gsnake: $('selGSnake'), gmatch: $('selGMatch'), gmine: $('selGMine'), gmole: $('selGMole'), gbat: $('selGBat'), gsud: $('selGSud') };
-  var GAME = { sel: 'g2048', sudLv: 1, best: { g2048: 0, gsnake: 0, gmatch: 0, gmine: 0, gmole: 0, gbat: 0, gsud0: 0, gsud1: 0, gsud2: 0 } };
+  var GSEL = { g2048: $('selG2048'), gsnake: $('selGSnake'), gmatch: $('selGMatch'), gmine: $('selGMine'), gmole: $('selGMole'), gbat: $('selGBat'), gsud: $('selGSud'), gtetris: $('selGTetris') };
+  var GAME = { sel: 'g2048', sudLv: 1, best: { g2048: 0, gsnake: 0, gmatch: 0, gmine: 0, gmole: 0, gbat: 0, gtetris: 0, gsud0: 0, gsud1: 0, gsud2: 0 } };
 
   function gStats(list) {
     [1, 2, 3].forEach(function (i) {
@@ -3186,7 +3197,238 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     return API;
   })();
 
-  var GAMES = { g2048: G2048, gsnake: GSnake, gmatch: GMatch, gmine: GMine, gmole: GMole, gbat: GBat, gsud: GSudoku };
+
+  /* ----- 俄羅斯方塊 ----- */
+  var GTetris = (function () {
+    var COLS = 10, ROWS = 20;
+    var SHAPES = [
+      [[1, 1, 1, 1]],
+      [[1, 1], [1, 1]],
+      [[0, 1, 0], [1, 1, 1]],
+      [[0, 1, 1], [1, 1, 0]],
+      [[1, 1, 0], [0, 1, 1]],
+      [[1, 0, 0], [1, 1, 1]],
+      [[0, 0, 1], [1, 1, 1]]
+    ];
+    var HUE = [190, 45, 265, 125, 0, 220, 25];
+    var grid, cur, nxt, bag, score, lines, level, dead, run, timer, cv, ctx;
+    function drawBag() {
+      if (!bag.length) {
+        bag = [0, 1, 2, 3, 4, 5, 6];
+        for (var i = bag.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1)), t = bag[i]; bag[i] = bag[j]; bag[j] = t;
+        }
+      }
+      return bag.pop();
+    }
+    function hit(shape, x, y) {
+      for (var r = 0; r < shape.length; r++) for (var c = 0; c < shape[r].length; c++) {
+        if (!shape[r][c]) continue;
+        var gx = x + c, gy = y + r;
+        if (gx < 0 || gx >= COLS || gy >= ROWS) return true;
+        if (gy >= 0 && grid[gy][gx] >= 0) return true;
+      }
+      return false;
+    }
+    function spawn() {
+      cur = { k: nxt, shape: SHAPES[nxt], x: 0, y: 0 };
+      cur.x = Math.floor((COLS - cur.shape[0].length) / 2);
+      nxt = drawBag();
+      if (hit(cur.shape, cur.x, cur.y)) {
+        cur.y = -1;
+        if (hit(cur.shape, cur.x, cur.y)) { over(); return; }
+      }
+    }
+    function speed() { return Math.max(90, 720 - (level - 1) * 65); }
+    function arm() {
+      clearInterval(timer); timer = 0;
+      if (run && !dead) timer = setInterval(tick, speed());
+    }
+    function tick() {
+      if (!cur || dead) return;
+      if (!hit(cur.shape, cur.x, cur.y + 1)) { cur.y++; paint(); }
+      else lock();
+    }
+    function lock() {
+      var r, c;
+      for (r = 0; r < cur.shape.length; r++) for (c = 0; c < cur.shape[r].length; c++) {
+        if (!cur.shape[r][c]) continue;
+        var gy = cur.y + r, gx = cur.x + c;
+        if (gy < 0) { over(); return; }
+        grid[gy][gx] = cur.k;
+      }
+      var cleared = 0;
+      for (r = ROWS - 1; r >= 0; r--) {
+        var full = true;
+        for (c = 0; c < COLS; c++) if (grid[r][c] < 0) { full = false; break; }
+        if (full) {
+          grid.splice(r, 1);
+          var row = []; for (c = 0; c < COLS; c++) row.push(-1);
+          grid.unshift(row);
+          cleared++; r++;
+        }
+      }
+      if (cleared) {
+        score += [0, 100, 300, 500, 800][cleared] * level;
+        lines += cleared;
+        var nl = 1 + Math.floor(lines / 10);
+        if (cleared === 4) { bd('tet'); gMsg('Tetris！一次消四行', 'win'); }
+        else if (nl > level) { sfx('level'); gMsg('升到等級 ' + nl, 'win'); }
+        else { sfx('combo'); gMsg('消了 ' + cleared + ' 行', 'win'); }
+        level = nl;
+      }
+      spawn();
+      arm();
+      paint();
+    }
+    function over() {
+      dead = true; run = false;
+      clearInterval(timer); timer = 0;
+      gBest('gtetris', score);
+      paint();
+      gMsg('堆滿了，' + score + ' 分', 'lose');
+    }
+    function move(dx) {
+      if (!cur || dead) return;
+      if (!hit(cur.shape, cur.x + dx, cur.y)) { cur.x += dx; paint(); }
+    }
+    function rotate() {
+      if (!cur || dead) return;
+      var s = cur.shape, h = s.length, w = s[0].length, out = [], r, c;
+      for (c = 0; c < w; c++) { var row = []; for (r = h - 1; r >= 0; r--) row.push(s[r][c]); out.push(row); }
+      var kicks = [0, -1, 1, -2, 2];
+      for (var i = 0; i < kicks.length; i++) {
+        if (!hit(out, cur.x + kicks[i], cur.y)) {
+          cur.shape = out; cur.x += kicks[i]; sfx('tap'); paint(); return;
+        }
+      }
+    }
+    function soft() {
+      if (!cur || dead) return;
+      if (!hit(cur.shape, cur.x, cur.y + 1)) { cur.y++; score += 1; paint(); }
+      else lock();
+    }
+    function hard() {
+      if (!cur || dead) return;
+      var d = 0;
+      while (!hit(cur.shape, cur.x, cur.y + 1)) { cur.y++; d++; }
+      score += d * 2;
+      buzz(15);
+      lock();
+    }
+    function cell(x, y, size, k, ghost) {
+      var lt = cssVar('--tlt') || '72%';
+      ctx.beginPath();
+      var r = Math.max(2, size * 0.16);
+      if (ctx.roundRect) ctx.roundRect(x + 1, y + 1, size - 2, size - 2, r);
+      else ctx.rect(x + 1, y + 1, size - 2, size - 2);
+      if (ghost) {
+        ctx.strokeStyle = 'hsl(' + HUE[k] + ',58%,' + lt + ')';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = 'hsl(' + HUE[k] + ',58%,' + lt + ')';
+        ctx.fill();
+      }
+    }
+    function paint() {
+      if (!ctx || !cv.width) return;
+      var W = cv.width, unit = W / 15, wellW = unit * COLS;
+      ctx.clearRect(0, 0, W, cv.height);
+      ctx.fillStyle = cssVar('--field') || '#fff';
+      ctx.fillRect(0, 0, wellW, cv.height);
+      var r, c;
+      ctx.strokeStyle = cssVar('--rule') || '#ddd';
+      ctx.lineWidth = 1;
+      for (c = 1; c < COLS; c++) { ctx.beginPath(); ctx.moveTo(c * unit, 0); ctx.lineTo(c * unit, cv.height); ctx.stroke(); }
+      for (r = 1; r < ROWS; r++) { ctx.beginPath(); ctx.moveTo(0, r * unit); ctx.lineTo(wellW, r * unit); ctx.stroke(); }
+      for (r = 0; r < ROWS; r++) for (c = 0; c < COLS; c++)
+        if (grid[r][c] >= 0) cell(c * unit, r * unit, unit, grid[r][c], false);
+      if (cur && !dead) {
+        var gy = cur.y;
+        while (!hit(cur.shape, cur.x, gy + 1)) gy++;
+        for (r = 0; r < cur.shape.length; r++) for (c = 0; c < cur.shape[r].length; c++) {
+          if (!cur.shape[r][c]) continue;
+          if (gy !== cur.y && gy + r >= 0) cell((cur.x + c) * unit, (gy + r) * unit, unit, cur.k, true);
+          if (cur.y + r >= 0) cell((cur.x + c) * unit, (cur.y + r) * unit, unit, cur.k, false);
+        }
+      }
+      var sx = wellW + unit * 0.5;
+      ctx.fillStyle = cssVar('--muted') || '#666';
+      ctx.font = '600 ' + Math.round(unit * 0.52) + 'px ' + (cssVar('--ui') || 'sans-serif');
+      ctx.fillText('下一個', sx, unit * 0.9);
+      var ns = SHAPES[nxt], nsize = unit * 0.82;
+      var nx = sx + (unit * 4 - ns[0].length * nsize) / 2;
+      for (r = 0; r < ns.length; r++) for (c = 0; c < ns[r].length; c++)
+        if (ns[r][c]) cell(nx + c * nsize, unit * 1.3 + r * nsize, nsize, nxt, false);
+      ctx.fillStyle = cssVar('--muted') || '#666';
+      ctx.fillText('等級', sx, unit * 4.4);
+      ctx.fillStyle = cssVar('--ink') || '#111';
+      ctx.font = '700 ' + Math.round(unit * 0.95) + 'px ' + (cssVar('--mono') || 'monospace');
+      ctx.fillText(String(level), sx, unit * 5.5);
+      if (score > GAME.best.gtetris) gBest('gtetris', score);
+      gStats([['分數', String(score)], ['行數', String(lines)], ['最高', String(GAME.best.gtetris)]]);
+    }
+    function fit() {
+      if (!cv) return;
+      var w = Math.round(GB.clientWidth || 320), dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(cv.width * ROWS / 15);
+      cv.style.height = Math.round(w * ROWS / 15) + 'px';
+      paint();
+    }
+    function padBtn(label, fn, aria) {
+      var b = el('button', '', null);
+      b.type = 'button'; b.textContent = label; b.setAttribute('aria-label', aria);
+      b.addEventListener('pointerdown', function (e) { e.preventDefault(); fn(); });
+      return b;
+    }
+    return {
+      hint: '方向鍵或滑動移動，↑ 或點一下畫面旋轉，空白鍵直接落下。湊滿一整行就會消除，等級越高掉得越快。',
+      mount: function () {
+        GB.classList.add('tet');
+        cv = el('canvas', 'btet', GB);
+        ctx = cv.getContext('2d');
+        onSwipe(cv, this.dir);
+        cv.addEventListener('click', function () { rotate(); });
+        var pad = el('div', 'tpad', GB);
+        pad.appendChild(padBtn('◀', function () { move(-1); }, '左移'));
+        pad.appendChild(padBtn('▶', function () { move(1); }, '右移'));
+        pad.appendChild(padBtn('⟳', rotate, '旋轉'));
+        pad.appendChild(padBtn('▼', soft, '加速下落'));
+        pad.appendChild(padBtn('⤓', hard, '直接落下'));
+        window.addEventListener('resize', fit);
+      },
+      reset: function () {
+        grid = [];
+        for (var r = 0; r < ROWS; r++) { var row = []; for (var c = 0; c < COLS; c++) row.push(-1); grid.push(row); }
+        bag = []; score = 0; lines = 0; level = 1; dead = false; run = true;
+        nxt = drawBag();
+        spawn();
+        fit();
+        arm();
+        gMsg('');
+      },
+      dir: function (d) {
+        if (dead || !cv) return;
+        if (!run) { run = true; arm(); gMsg(''); }
+        if (d === 3) move(-1); else if (d === 1) move(1);
+        else if (d === 2) soft(); else if (d === 0) rotate();
+      },
+      swing: function () { if (!dead && cv) hard(); },
+      stop: function () {
+        if (run && !dead) { run = false; clearInterval(timer); timer = 0; gMsg('已暫停，按方向鍵繼續'); }
+      },
+      resume: function () { if (!dead && cv && !run) { run = true; arm(); gMsg(''); } },
+      kill: function () {
+        clearInterval(timer); timer = 0; run = false;
+        window.removeEventListener('resize', fit);
+        GB.classList.remove('tet');
+      }
+    };
+  })();
+
+  var GAMES = { g2048: G2048, gsnake: GSnake, gmatch: GMatch, gmine: GMine, gmole: GMole, gbat: GBat, gsud: GSudoku, gtetris: GTetris };
 
   function gSelect(id, keep) {
     if (!GAMES[id]) id = 'g2048';
