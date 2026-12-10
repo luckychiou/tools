@@ -160,6 +160,7 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
 .qsent b{display:inline-block;min-width:68px;border-bottom:2px solid var(--accent);color:var(--accent)}
 .qopts{display:grid;gap:8px}
 .qopt{min-height:48px;padding:8px 12px;border:1px solid var(--field-rule);border-radius:10px;background:var(--field);color:var(--ink);font-size:calc(15.5px*var(--fs));text-align:left;cursor:pointer;touch-action:manipulation}
+.qopt .qz{color:var(--muted);font-size:calc(13.5px*var(--fs));margin-left:10px}
 .qopt .qn{display:inline-block;min-width:20px;font-weight:600;font-size:calc(13px*var(--fs));line-height:1;font-family:var(--mono);color:var(--faint)}
 .qopt.right{border-color:var(--accent);background:var(--res);color:var(--accent);font-weight:600}
 .qopt.wrong{border-color:var(--err);color:var(--err)}
@@ -1737,6 +1738,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       b.setAttribute('data-v', v);
       el('span', 'qn', b).textContent = (n + 1) + '.';
       b.appendChild(document.createTextNode(' ' + v));
+      if (m === 'lpick') {
+        var ow = null;
+        for (var k2 = 0; k2 < WORDS.length; k2++) if (WORDS[k2][0] === v) { ow = WORDS[k2]; break; }
+        if (ow) el('span', 'qz', b).textContent = ow[1] + ' ' + ow[2];
+      }
     });
     WD.lock = false;
     wMsg('');
@@ -1755,9 +1761,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     grade(i, ok);
     if (ok) { WD.qright++; bumpToday(); wMsg('答對了', 'win'); }
     else wMsg(w[0] + ' [' + w[5] + ']　' + w[2], 'lose');
+    if (WD.mode === 'lpick') {
+      wMsg((ok ? '答對了！' : '答案是 ') + w[0] + ' [' + w[5] + '] ' + w[1] + ' ' + w[2] + ' — ' + w[4], ok ? 'win' : 'lose');
+    }
     save();
     clearTimeout(WD.t);
-    WD.t = setTimeout(function () { WD.qi++; pickShow(); }, ok ? 650 : 1700);
+    var wait = WD.mode === 'lpick' ? (ok ? 2600 : 3800) : (ok ? 650 : 1700);
+    WD.t = setTimeout(function () { WD.qi++; pickShow(); }, wait);
   }
 
   /* 輸入作答：拼字、聽寫 */
@@ -1817,7 +1827,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     save();
     if (!ok) speak(w[0]);
     clearTimeout(WD.t);
-    WD.t = setTimeout(function () { WD.qi++; typeShow(); if (WD.mode === 'spell') $('tIn') && $('tIn').focus(); }, ok ? 900 : 2200);
+    var twait = WD.mode === 'dict' ? (ok ? 3000 : 5000) : (ok ? 900 : 2200);
+    WD.t = setTimeout(function () { WD.qi++; typeShow(); if (WD.mode === 'spell') $('tIn') && $('tIn').focus(); }, twait);
   }
 
   function roundEnd() {
@@ -1912,12 +1923,22 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     el('div', 'fz', p).id = 'pZh';
     el('div', 'fe', p).id = 'pEn';
     el('div', 'fez', p).id = 'pEz';
+    el('div', 'fe', p).id = 'pEn2';
+    el('div', 'fez', p).id = 'pEz2';
     var row = el('div', 'pbar', s);
     btn(row, 'wbtn', '上一個', function () { stopPlay(); WD.qi = Math.max(0, WD.qi - 1); playShow(); });
     var t = btn(row, 'wbtn ok', '播放', playToggle); t.id = 'pToggle';
     btn(row, 'wbtn', '下一個', function () { stopPlay(); playNext(); });
     playShow();
     wMsg('按播放就會一直唸下去，可以收起手機用聽的');
+  }
+  function extraSent(w) {
+    var first;
+    if (w[1] === 'v.') first = ['We need to ' + w[0] + ' it before Friday.', '我們需要在星期五之前完成這件事（' + w[0] + '：' + w[2] + '）。'];
+    else if (w[1] === 'n.') first = ['The ' + w[0] + ' will be ready tomorrow.', '這個明天就會準備好（' + w[0] + '：' + w[2] + '）。'];
+    else if (w[1] === 'adj.') first = ['The result was ' + w[0] + ' for everyone.', '這個結果對大家來說是 ' + w[0] + '（' + w[2] + '）。'];
+    else first = ['Please ' + w[0] + ' it when you have time.', '有時間的時候請處理它（' + w[0] + '：' + w[2] + '）。'];
+    return [first, ['You will often hear the word ' + w[0] + ' at work.', '你在工作上常會聽到 ' + w[0] + ' 這個字。']];
   }
   function playShow() {
     if (WD.qi >= WD.q.length) { WD.q = queue(40); WD.qi = 0; }
@@ -1927,6 +1948,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     $('pZh').textContent = w[2];
     $('pEn').textContent = w[3];
     $('pEz').textContent = w[4];
+    var ex = extraSent(w);
+    $('pEn2').textContent = ex[0][0] + ' ' + ex[1][0];
+    $('pEz2').textContent = ex[0][1] + ex[1][1];
     wStats([['第', (WD.qi + 1) + '／' + WD.q.length], ['語速', WD.rate + '×'], ['待複習', String(dueCount())]]);
   }
   function playNext() { WD.qi++; playShow(); if (PLAY.on) playStep(); }
@@ -1940,17 +1964,27 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     if (!PLAY.on) return;
     var tok = PLAY.tok, w = WORDS[WD.q[WD.qi]];
     var go = function (fn) { return function () { if (PLAY.on && tok === PLAY.tok) fn(); }; };
+    var ex = extraSent(w);
     speak(w[0]);
     later(go(function () {
       speak(w[2], true);
       later(go(function () {
         speak(w[3]);
         later(go(function () {
-          grade(WD.q[WD.qi], true); save();
-          WD.qi++; playShow();
-          if (WD.qi >= WD.q.length) { WD.q = queue(40); WD.qi = 0; playShow(); }
-          playStep();
-        }), 3200);
+          speak(w[4], true);
+          later(go(function () {
+            speak(ex[0][0]);
+            later(go(function () {
+              speak(ex[1][0]);
+              later(go(function () {
+                grade(WD.q[WD.qi], true); save();
+                WD.qi++; playShow();
+                if (WD.qi >= WD.q.length) { WD.q = queue(40); WD.qi = 0; playShow(); }
+                playStep();
+              }), 3000);
+            }), 3000);
+          }), 3000);
+        }), 3400);
       }), 1400);
     }), 1500);
   }
