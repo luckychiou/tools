@@ -258,9 +258,10 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
 
 /* 遊戲全螢幕 */
 .gcard:fullscreen{padding:10px;overflow:auto;background:var(--card)}
-.gcard:fullscreen .gboard{max-width:min(97vw,calc(100dvh - 150px))}
-.gcard:fullscreen .gboard.tet{max-width:min(97vw,calc((100dvh - 190px)*0.75))}
-.gcard:fullscreen .gboard.sud{max-width:min(97vw,calc(100dvh - 150px))}
+.gcard.fs-on{position:fixed;inset:0;z-index:95;padding:10px;padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));overflow:auto;border-radius:0;background:var(--card)}
+.gcard:fullscreen .gboard,.gcard.fs-on .gboard{max-width:min(97vw,calc(100dvh - 150px))}
+.gcard:fullscreen .gboard.tet,.gcard.fs-on .gboard.tet{max-width:min(97vw,calc((100dvh - 190px)*0.75))}
+.gcard:fullscreen .gboard.sud,.gcard.fs-on .gboard.sud{max-width:min(97vw,calc(100dvh - 150px))}
 /* 俄羅斯方塊 */
 .gboard.tet{aspect-ratio:auto;max-width:min(100%,54dvh)}
 .btet{display:block;width:100%;border-radius:12px;background:var(--seg);touch-action:none}
@@ -3460,17 +3461,35 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
   function gResume() { var G = GAMES && GAMES[GAME.sel]; if (G && G.resume) G.resume(); }
 
   var GNEWBTN = $('gNew');
+  function fsLabel() {
+    var card = document.querySelector('.gcard');
+    var on = !!document.fullscreenElement || (card && card.classList.contains('fs-on'));
+    $('gFull').textContent = on ? '離開全螢幕' : '全螢幕';
+    setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 60);
+  }
   $('gFull').addEventListener('click', function () {
     var card = document.querySelector('.gcard');
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    if (card.classList.contains('fs-on')) {
+      card.classList.remove('fs-on');
+      document.body.style.overflow = '';
+      fsLabel();
+      return;
+    }
+    function fallback() {
+      card.classList.add('fs-on');
+      document.body.style.overflow = 'hidden';
+      fsLabel();
+    }
+    // iPhone Safari 不支援元素全螢幕，直接用 CSS 滿版
+    var isiOS = /iPhone|iPad|iPod/.test(navigator.userAgent || '');
+    if (isiOS || !card.requestFullscreen) { fallback(); return; }
     try {
-      if (document.fullscreenElement) document.exitFullscreen();
-      else if (card.requestFullscreen) card.requestFullscreen();
-    } catch (e) { /* 不支援全螢幕就維持原樣 */ }
+      var pr = card.requestFullscreen();
+      if (pr && pr.catch) pr.catch(fallback);
+    } catch (e) { fallback(); }
   });
-  document.addEventListener('fullscreenchange', function () {
-    $('gFull').textContent = document.fullscreenElement ? '離開全螢幕' : '全螢幕';
-    setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 60);
-  });
+  document.addEventListener('fullscreenchange', fsLabel);
   GNEWBTN.addEventListener('click', function () { GAMES[GAME.sel].reset(); });
   GFLAG.addEventListener('click', function () {
     var on = GFLAG.getAttribute('aria-pressed') !== 'true';
