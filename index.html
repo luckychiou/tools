@@ -91,7 +91,7 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
 .big{font-weight:600;font-size:calc(25px*var(--fs));line-height:1.15;font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
 .big small{margin-left:5px;font-weight:500;font-size:calc(13px*var(--fs));line-height:1;font-family:var(--ui);letter-spacing:0;color:var(--muted)}
 
-.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;padding:4px;margin:12px 0;border-radius:12px;background:var(--seg)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin:12px 0;border-radius:12px;background:var(--seg)}
 .tab{min-height:40px;padding:6px 4px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:calc(14px*var(--fs));font-weight:600;line-height:1.25;word-break:keep-all;overflow-wrap:break-word;cursor:pointer}
 .tab[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .tab:focus-visible,.seg button:focus-visible,.sync:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
@@ -187,7 +187,8 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
 
 /* 遊戲 */
 .gsel{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-bottom:12px}
-.gsel button{flex:1;min-width:0;padding:0 4px}
+.tsel{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;margin-bottom:12px}
+.gsel button,.tsel button{flex:1;min-width:0;padding:0 4px}
 .gcard{padding:12px}
 .gbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:10px}
 .gstat{display:flex;align-items:baseline;gap:5px}
@@ -352,15 +353,19 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
     </div>
   </div>
   <div class="tabs" role="tablist" aria-label="功能切換">
-    <button type="button" class="tab" role="tab" id="tabGeo" aria-controls="panelGeo" aria-selected="true">兩點距離<wbr>角度</button>
-    <button type="button" class="tab" role="tab" id="tabFsl" aria-controls="panelFsl" aria-selected="false">自由空間<wbr>路徑損耗<wbr>(FSL)</button>
-    <button type="button" class="tab" role="tab" id="tabLos" aria-controls="panelLos" aria-selected="false">射頻視距<wbr>(LOS)</button>
-    <button type="button" class="tab" role="tab" id="tabPow" aria-controls="panelPow" aria-selected="false">dBm／W<wbr> 轉換</button>
+    <button type="button" class="tab" role="tab" id="tabTool" aria-controls="panelTool" aria-selected="true">工具</button>
     <button type="button" class="tab" role="tab" id="tabGame" aria-controls="panelGame" aria-selected="false">遊戲</button>
     <button type="button" class="tab" role="tab" id="tabWord" aria-controls="panelWord" aria-selected="false">英文單字</button>
   </div>
 
-  <div id="panelGeo" role="tabpanel" aria-labelledby="tabGeo">
+  <div id="panelTool" role="tabpanel" aria-labelledby="tabTool">
+    <div class="seg tsel" role="group" aria-label="工具選擇">
+      <button type="button" id="selTGeo" aria-pressed="true">兩點距離角度</button>
+      <button type="button" id="selTFsl" aria-pressed="false">自由空間路徑損耗 (FSL)</button>
+      <button type="button" id="selTLos" aria-pressed="false">射頻視距 (LOS)</button>
+      <button type="button" id="selTPow" aria-pressed="false">dBm／W 轉換</button>
+    </div>
+  <div id="panelGeo">
   <p class="hint">可在任一格直接貼上 Google 地圖座標，會自動換算成度分秒；高度填海拔公尺。</p>
 
   <div class="card">
@@ -459,7 +464,7 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
   </div>
   </div>
 
-  <div id="panelFsl" role="tabpanel" aria-labelledby="tabFsl" hidden>
+  <div id="panelFsl" hidden>
     <p class="hint">自由空間路徑損耗（Free Space Path Loss）。距離會自動帶入 A–B 直線距離，也可自行輸入。</p>
     <div class="card">
       <section class="pt">
@@ -488,7 +493,7 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
     </div>
   </div>
 
-  <div id="panelLos" role="tabpanel" aria-labelledby="tabLos" hidden>
+  <div id="panelLos" hidden>
     <p class="hint">以 k = 4/3（無線電標準大氣）計算兩點間的最大視距。高度自動帶入「兩點距離角度」，也可自行修改。</p>
     <div class="card">
       <section class="pt">
@@ -508,7 +513,7 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
     </div>
   </div>
 
-  <div id="panelPow" role="tabpanel" aria-labelledby="tabPow" hidden>
+  <div id="panelPow" hidden>
     <p class="hint">dBm 與功率互相換算，在任一格輸入，另一格會自動算出。</p>
     <div class="card">
       <section class="pt">
@@ -534,6 +539,8 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
       <div class="fx-i"><p>P(W) = 10^((dBm − 30) ÷ 10)</p><p class="fx-n">每加 3 dB 功率約變 2 倍，每加 10 dB 變 10 倍</p></div>
       <div class="fx-w" id="wPow" hidden></div>
     </div>
+  </div>
+
   </div>
 
   <div id="panelGame" role="tabpanel" aria-labelledby="tabGame" hidden>
@@ -2035,14 +2042,24 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
   }
 
   /* ---------- 分頁 ---------- */
-  var TABS = { geo: { tab: $('tabGeo'), panel: $('panelGeo') }, fsl: { tab: $('tabFsl'), panel: $('panelFsl') }, los: { tab: $('tabLos'), panel: $('panelLos') }, pow: { tab: $('tabPow'), panel: $('panelPow') }, game: { tab: $('tabGame'), panel: $('panelGame') }, word: { tab: $('tabWord'), panel: $('panelWord') } };
-  var curTab = 'geo';
+  var TABS = { tool: { tab: $('tabTool'), panel: $('panelTool') }, game: { tab: $('tabGame'), panel: $('panelGame') }, word: { tab: $('tabWord'), panel: $('panelWord') } };
+  var TOOLS = { geo: { btn: $('selTGeo'), panel: $('panelGeo') }, fsl: { btn: $('selTFsl'), panel: $('panelFsl') }, los: { btn: $('selTLos'), panel: $('panelLos') }, pow: { btn: $('selTPow'), panel: $('panelPow') } };
+  var curTab = 'tool', curTool = 'geo';
+  function showTool(name) {
+    curTool = TOOLS[name] ? name : 'geo';
+    Object.keys(TOOLS).forEach(function (k) {
+      TOOLS[k].btn.setAttribute('aria-pressed', String(k === curTool));
+      TOOLS[k].panel.hidden = k !== curTool;
+    });
+  }
   function showTab(name) {
-    curTab = TABS[name] ? name : 'geo';
+    if (TOOLS[name]) { curTool = name; name = 'tool'; }
+    curTab = TABS[name] ? name : 'tool';
     Object.keys(TABS).forEach(function (k) {
       TABS[k].tab.setAttribute('aria-selected', String(k === curTab));
       TABS[k].panel.hidden = k !== curTab;
     });
+    showTool(curTool);
     if (curTab === 'game') gResume(); else gStop();
     if (curTab !== 'word') hush();
   }
@@ -3568,7 +3585,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       var game = { sel: GAME.sel, best: GAME.best, sudLv: GAME.sudLv };
       var fx = { sfx: FX.sfx, fs: FX.fs, xp: FX.xp, bd: FX.bd, played: FX.played };
     var word = { mode: WD.mode, srs: WD.srs, day: WD.day, goal: WD.goal, rate: WD.rate, auto: SPEAK.on, bm: WD.bestMatch };
-      try { localStorage.setItem(KEY, JSON.stringify({ A: dump(P.A), B: dump(P.B), fsl: fsl, los: los, pow: pow, game: game, word: word, fx: fx, tab: curTab })); } catch (e) { /* 無痕模式等 */ }
+      try { localStorage.setItem(KEY, JSON.stringify({ A: dump(P.A), B: dump(P.B), fsl: fsl, los: los, pow: pow, game: game, word: word, fx: fx, tab: curTab, tool: curTool })); } catch (e) { /* 無痕模式等 */ }
     }, 250);
   }
   function load(key) { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; } }
@@ -3734,12 +3751,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     x.setAttribute('aria-pressed', String(parseFloat(x.getAttribute('data-r')) === WD.rate));
   });
   wMode(WD.mode, true);
+  if (saved && saved.tool) curTool = saved.tool;
   showTab(saved && saved.tab);
 
-  TABS.geo.tab.addEventListener('click', function () { showTab('geo'); save(); });
-  TABS.fsl.tab.addEventListener('click', function () { showTab('fsl'); save(); });
-  TABS.los.tab.addEventListener('click', function () { showTab('los'); save(); });
-  TABS.pow.tab.addEventListener('click', function () { showTab('pow'); save(); });
+  TABS.tool.tab.addEventListener('click', function () { showTab('tool'); save(); });
+  Object.keys(TOOLS).forEach(function (k) {
+    TOOLS[k].btn.addEventListener('click', function () { showTool(k); save(); });
+  });
   TABS.game.tab.addEventListener('click', function () { showTab('game'); save(); });
   TABS.word.tab.addEventListener('click', function () { showTab('word'); save(); });
   Array.prototype.forEach.call(document.querySelectorAll('.wsel button'), function (b) {
