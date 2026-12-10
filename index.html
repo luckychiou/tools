@@ -2109,6 +2109,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     else if (k === 'lose') { beep(392, 0, 0.16, 'square', 0.09); beep(262, 0.14, 0.28, 'square', 0.085, 170); }
     else if (k === 'combo') { beep(988, 0, 0.07, 'triangle', 0.1); beep(1319, 0.06, 0.11, 'triangle', 0.1); }
     else if (k === 'level') for (i = 0; i < 4; i++) beep([659, 880, 1046, 1319][i], i * 0.09, 0.22, 'sine', 0.12);
+    else if (k === 'move') beep(330, 0, 0.045, 'triangle', 0.05);
+    else if (k === 'merge') { beep(523, 0, 0.07, 'triangle', 0.11); beep(784, 0.05, 0.1, 'triangle', 0.11); }
+    else if (k === 'eat') beep(660, 0, 0.06, 'square', 0.07, 990);
+    else if (k === 'pop') beep(880, 0, 0.06, 'sine', 0.1, 1320);
+    else if (k === 'clear') for (i = 0; i < 3; i++) beep([784, 988, 1319][i], i * 0.05, 0.12, 'triangle', 0.11);
+    else if (k === 'flag') beep(1046, 0, 0.07, 'triangle', 0.09);
+    else if (k === 'boom') { beep(160, 0, 0.35, 'sawtooth', 0.16, 45); beep(90, 0.02, 0.4, 'square', 0.12, 40); }
+    else if (k === 'hit') beep(1500, 0, 0.05, 'square', 0.08, 700);
+    else if (k === 'swing') beep(900, 0, 0.14, 'sine', 0.07, 300);
+    else if (k === 'crack') { beep(1800, 0, 0.05, 'square', 0.12, 900); beep(1200, 0.03, 0.09, 'triangle', 0.1); }
+    else if (k === 'place') beep(440, 0, 0.06, 'triangle', 0.09);
+    else if (k === 'drop') beep(220, 0, 0.1, 'triangle', 0.13, 110);
+    else if (k === 'rotate') beep(587, 0, 0.05, 'triangle', 0.07, 880);
   }
   function buzz(p) {
     try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) { /* 忽略 */ }
@@ -2374,7 +2387,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       },
       dir: function (d) {
         if (dead || !root) return;
+        var before = score;
         if (!move(d)) return;
+        sfx(score > before ? 'merge' : 'move');
         var hit2048 = false, i;
         for (i = 0; i < N * N; i++) if (g[i] >= 2048) hit2048 = true;
         draw();
@@ -2433,6 +2448,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       body.unshift(nh);
       if (nh === food) {
         score += 10;
+        sfx('eat'); buzz(12);
         speed = Math.max(70, speed - 4);
         clearInterval(timer); timer = setInterval(step, speed);
         drop();
@@ -2538,6 +2554,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
         return;
       }
       score += hit.length * 10 * chain;
+      sfx(chain > 1 ? 'combo' : 'clear');
       draw(hit);
       if (chain > 1) { gMsg('連鎖 ×' + chain, 'win'); sfx('combo'); if (chain >= 3) bd('chain'); }
       setTimeout(function () {
@@ -2574,6 +2591,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       if (Math.abs(r1 - r2) + Math.abs(c1 - c2) !== 1) { sel = i; draw(); return; }
       sel = -1;
       if (!wouldMatch(a, i)) {
+        sfx('bad');
         draw();
         root.children[a].classList.add('nope');
         root.children[i].classList.add('nope');
@@ -2679,6 +2697,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       if (asFlag) {
         if (open[i]) return;
         flag[i] = flag[i] ? 0 : 1;
+        sfx('flag');
         draw();
         return;
       }
@@ -2686,12 +2705,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       if (!started) { started = true; plant(i); begin(); }
       if (mine[i]) {
         dead = true; halt();
+        sfx('boom'); buzz([40, 60, 80]);
         for (var k = 0; k < N * N; k++) if (mine[k]) open[k] = 1;
         draw();
         gMsg('踩到地雷了', 'lose');
         return;
       }
       flood(i);
+      sfx('pop');
       draw();
       check();
     }
@@ -2791,10 +2812,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       run();
       var s = st[i];
       if (s.kind === 1) {
+        sfx('hit'); buzz(10);
         combo++;
         score += 10 * (1 + Math.min(2, Math.floor(combo / 5)));
         st[i] = { kind: 1, until: 0.12, hit: true };
       } else if (s.kind === 2) {
+        sfx('boom'); buzz([30, 50, 30]);
         combo = 0; score = Math.max(0, score - 20);
         st[i] = empty();
         gMsg('打到炸彈，−20', 'lose');
@@ -2928,7 +2951,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       score += pts;
       if (score > GAME.best.gbat) gBest('gbat', score);
       gMsg(txt, cls);
-      if (pts === 100) { bd('hr'); burst(44); sfx('win'); }
+      if (pts === 100) { bd('hr'); burst(44); sfx('crack'); setTimeout(function () { sfx('win'); }, 90); }
+      else if (pts > 0) sfx('crack');
       paint();
       clearTimeout(waitT);
       waitT = setTimeout(nextPitch, passed ? 650 : 900);
@@ -2952,6 +2976,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       },
       swing: function () {
         if (over || judged || !live) return;
+        sfx('swing');
         swingAt = performance.now();
         judge(false);
       },
@@ -3088,10 +3113,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
         if (!note[sel]) note[sel] = [0, 0, 0, 0, 0, 0, 0, 0, 0];
         note[sel][v - 1] = note[sel][v - 1] ? 0 : 1;
         val[sel] = 0;
+        sfx('move');
       } else if (v) {
         val[sel] = val[sel] === v ? 0 : v;
         note[sel] = null;
-        sfx('tap');
+        sfx(val[sel] && bad(sel) ? 'bad' : 'place');
       } else {
         val[sel] = 0; note[sel] = null;
       }
@@ -3276,13 +3302,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
           cleared++; r++;
         }
       }
+      if (!cleared) sfx('place');
       if (cleared) {
         score += [0, 100, 300, 500, 800][cleared] * level;
         lines += cleared;
         var nl = 1 + Math.floor(lines / 10);
         if (cleared === 4) { bd('tet'); gMsg('Tetris！一次消四行', 'win'); }
         else if (nl > level) { sfx('level'); gMsg('升到等級 ' + nl, 'win'); }
-        else { sfx('combo'); gMsg('消了 ' + cleared + ' 行', 'win'); }
+        else { sfx('clear'); gMsg('消了 ' + cleared + ' 行', 'win'); }
         level = nl;
       }
       spawn();
@@ -3298,7 +3325,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     }
     function move(dx) {
       if (!cur || dead) return;
-      if (!hit(cur.shape, cur.x + dx, cur.y)) { cur.x += dx; paint(); }
+      if (!hit(cur.shape, cur.x + dx, cur.y)) { cur.x += dx; sfx('move'); paint(); }
     }
     function rotate() {
       if (!cur || dead) return;
@@ -3307,7 +3334,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       var kicks = [0, -1, 1, -2, 2];
       for (var i = 0; i < kicks.length; i++) {
         if (!hit(out, cur.x + kicks[i], cur.y)) {
-          cur.shape = out; cur.x += kicks[i]; sfx('tap'); paint(); return;
+          cur.shape = out; cur.x += kicks[i]; sfx('rotate'); paint(); return;
         }
       }
     }
@@ -3321,6 +3348,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       var d = 0;
       while (!hit(cur.shape, cur.x, cur.y + 1)) { cur.y++; d++; }
       score += d * 2;
+      sfx('drop');
       buzz(15);
       lock();
     }
