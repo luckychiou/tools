@@ -197,7 +197,7 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
 .gbtn{min-height:34px;padding:0 12px;border:1px solid var(--field-rule);border-radius:9px;background:var(--field);color:var(--accent);font-size:calc(13px*var(--fs));font-weight:600;cursor:pointer;touch-action:manipulation}
 .gbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--card)}
 .gbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.gboard{position:relative;width:100%;max-width:400px;margin:0 auto;aspect-ratio:1;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.gboard{position:relative;width:100%;max-width:min(100%,72dvh);margin:0 auto;aspect-ratio:1;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .gmsg{margin:10px 0 0;min-height:20px;text-align:center;font-size:calc(14px*var(--fs));font-weight:600;color:var(--muted)}
 .gmsg.win{color:var(--accent)} .gmsg.lose{color:var(--err)}
 .ghint{margin:12px 2px 0;font-size:calc(13px*var(--fs));line-height:1.5;color:var(--muted)}
@@ -255,8 +255,14 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
 }
 
 
+
+/* 遊戲全螢幕 */
+.gcard:fullscreen{padding:10px;overflow:auto;background:var(--card)}
+.gcard:fullscreen .gboard{max-width:min(97vw,calc(100dvh - 150px))}
+.gcard:fullscreen .gboard.tet{max-width:min(97vw,calc((100dvh - 190px)*0.75))}
+.gcard:fullscreen .gboard.sud{max-width:min(97vw,calc(100dvh - 150px))}
 /* 俄羅斯方塊 */
-.gboard.tet{aspect-ratio:auto;max-width:350px}
+.gboard.tet{aspect-ratio:auto;max-width:min(100%,54dvh)}
 .btet{display:block;width:100%;border-radius:12px;background:var(--seg);touch-action:none}
 .tpad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
 .tpad button{min-height:48px;border:1px solid var(--field-rule);border-radius:10px;background:var(--field);color:var(--accent);font-size:calc(19px*var(--fs));font-weight:700;line-height:1;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -547,6 +553,7 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
         <div class="gstat" id="gs3" hidden><span class="gk"></span><span class="gv"></span></div>
         <div class="gbtns">
           <button type="button" class="gbtn" id="gFlag" aria-pressed="false" hidden>插旗</button>
+          <button type="button" class="gbtn" id="gFull">全螢幕</button>
           <button type="button" class="gbtn" id="gNew">新遊戲</button>
         </div>
       </div>
@@ -3453,6 +3460,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
   function gResume() { var G = GAMES && GAMES[GAME.sel]; if (G && G.resume) G.resume(); }
 
   var GNEWBTN = $('gNew');
+  $('gFull').addEventListener('click', function () {
+    var card = document.querySelector('.gcard');
+    try {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (card.requestFullscreen) card.requestFullscreen();
+    } catch (e) { /* 不支援全螢幕就維持原樣 */ }
+  });
+  document.addEventListener('fullscreenchange', function () {
+    $('gFull').textContent = document.fullscreenElement ? '離開全螢幕' : '全螢幕';
+    setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 60);
+  });
   GNEWBTN.addEventListener('click', function () { GAMES[GAME.sel].reset(); });
   GFLAG.addEventListener('click', function () {
     var on = GFLAG.getAttribute('aria-pressed') !== 'true';
