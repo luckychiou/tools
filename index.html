@@ -2118,7 +2118,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     ['w50', '📚', '單字五十', '學會 50 個單字']
   ];
   var GNAME = { g2048: '2048', gsnake: '貪吃蛇', gmatch: '消消樂', gmine: '掃雷', gmole: '打地鼠', gbat: '棒球打擊',
-    gsud: '數獨', gtetris: '俄羅斯方塊', gsud0: '數獨（簡單）', gsud1: '數獨（普通）', gsud2: '數獨（難）' };
+    gsud: '數獨', gtetris: '俄羅斯方塊', gsud0: '數獨（入門）', gsud1: '數獨（超簡單）', gsud2: '數獨（簡單）', gsud3: '數獨（普通）', gsud4: '數獨（難）' };
 
   function slow() {
     try { return window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches; } catch (e) { return false; }
@@ -2309,7 +2309,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
   /* ---------- 遊戲 ---------- */
   var GB = $('gBoard'), GMSGEL = $('gMsg'), GHINT = $('gHint'), GFLAG = $('gFlag');
   var GSEL = { g2048: $('selG2048'), gsnake: $('selGSnake'), gmatch: $('selGMatch'), gmine: $('selGMine'), gmole: $('selGMole'), gbat: $('selGBat'), gsud: $('selGSud'), gtetris: $('selGTetris') };
-  var GAME = { sel: 'g2048', sudLv: 1, best: { g2048: 0, gsnake: 0, gmatch: 0, gmine: 0, gmole: 0, gbat: 0, gtetris: 0, gsud0: 0, gsud1: 0, gsud2: 0 } };
+  var GAME = { sel: 'g2048', sudLv: 3, best: { g2048: 0, gsnake: 0, gmatch: 0, gmine: 0, gmole: 0, gbat: 0, gtetris: 0, gsud0: 0, gsud1: 0, gsud2: 0, gsud3: 0, gsud4: 0 } };
 
   function gStats(list) {
     [1, 2, 3].forEach(function (i) {
@@ -3039,7 +3039,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
 
   /* ----- 數獨 ----- */
   var GSudoku = (function () {
-    var LV = [['簡單', 42], ['普通', 34], ['難', 28]];
+    var LV = [['入門', 58], ['超簡單', 50], ['簡單', 42], ['普通', 34], ['難', 28]];
     var sol = [], puz = [], val = [], note = [], cells = [], diffBtns = [], padBtns = [];
     var sel = -1, secs = 0, timer = 0, started = false, done = false, noteMode = false, ready = false;
 
@@ -3156,7 +3156,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       sel = -1; draw();
       gMsg('解開了，' + t + ' 秒' + (rec ? '，新紀錄' : ''), 'win');
       bd('sud'); burst(44);
-      addXp(40 + GAME.sudLv * 30);
+      addXp(10 + GAME.sudLv * 25);
     }
     function put(v) {
       if (done || sel < 0 || puz[sel]) return;
@@ -3616,7 +3616,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       var fsl = { f: FS.f.value, unit: FS.unit, d: FS.d.value, manual: FS.manual };
       var los = { hA: LS.hA.value, hB: LS.hB.value, man: LS.man };
       var pow = { dbm: PW.dbm.value, w: PW.w.value, unit: PW.unit, last: PW.last };
-      var game = { sel: GAME.sel, best: GAME.best, sudLv: GAME.sudLv };
+      var game = { sel: GAME.sel, best: GAME.best, sudLv: GAME.sudLv, sudV: 2 };
       var fx = { sfx: FX.sfx, fs: FX.fs, xp: FX.xp, bd: FX.bd, played: FX.played };
     var word = { mode: WD.mode, srs: WD.srs, day: WD.day, goal: WD.goal, rate: WD.rate, auto: SPEAK.on, bm: WD.bestMatch };
       try { localStorage.setItem(KEY, JSON.stringify({ A: dump(P.A), B: dump(P.B), fsl: fsl, los: los, pow: pow, game: game, word: word, fx: fx, tab: curTab, tool: curTool })); } catch (e) { /* 無痕模式等 */ }
@@ -3749,7 +3749,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     });
     if (GAMES[saved.game.sel]) GAME.sel = saved.game.sel;
     var sl = Number(saved.game.sudLv);
-    if (sl === 0 || sl === 1 || sl === 2) GAME.sudLv = sl;
+    if (saved.game.sudV === 2) {
+      if (sl >= 0 && sl <= 4) GAME.sudLv = sl;
+    } else if (sl === 0 || sl === 1 || sl === 2) {
+      // 舊版只有簡單／普通／難三級，加入入門與超簡單後往後移兩級，紀錄一併搬移
+      GAME.sudLv = sl + 2;
+      GAME.best.gsud4 = GAME.best.gsud2; GAME.best.gsud3 = GAME.best.gsud1;
+      GAME.best.gsud2 = GAME.best.gsud0; GAME.best.gsud1 = 0; GAME.best.gsud0 = 0;
+    }
   }
   gSelect(GAME.sel, true);
   if (saved && saved.word) {
