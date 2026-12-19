@@ -6313,7 +6313,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       }
       phase = 'ai';
       render();
-      later(function () { aiTurn(i); }, 700);
+      later(function () { aiTurn(i); }, 1600);
     }
     function aiDiscardChoice(hand) {
       var c = counts(hand), best = hand[0], bestScore = 1e9;
@@ -6345,7 +6345,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       lastTile = t; lastFrom = i;
       sfx('tap');
       render();
-      later(function () { if (!over) afterDiscard(i); }, 450);
+      later(function () { if (!over) afterDiscard(i); }, 1000);
     }
     function playerDiscard(t) {
       if (phase !== 'discard' || over) return;
@@ -6356,7 +6356,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       actions([]);
       sfx('tap');
       render();
-      later(function () { if (!over) afterDiscard(0); }, 400);
+      later(function () { if (!over) afterDiscard(0); }, 700);
     }
     function reset() {
       clearTimers();
