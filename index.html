@@ -363,6 +363,9 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
 .wdef-chip.boom{opacity:0;transition:opacity .18s,transform .18s;transform:translateX(-50%) scale(1.5)}
 .wdef-start{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.35);z-index:3}
 .wdef-start button{min-height:52px;padding:0 26px;border:0;border-radius:14px;background:var(--accent);color:var(--card);font-size:calc(18px*var(--fs));font-weight:800;cursor:pointer}
+.wdef-lvs{display:flex;gap:6px;margin-bottom:8px}
+.wdef-lv{flex:1;min-height:38px;border:1.5px solid var(--field-rule);border-radius:10px;background:var(--field);color:var(--muted);font-size:calc(14px*var(--fs));font-weight:700;cursor:pointer}
+.wdef-lv[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--card)}
 .wdef-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .wdef-opt{min-height:52px;padding:8px 10px;border:1.5px solid var(--field-rule);border-radius:12px;background:var(--field);color:var(--ink);font-size:calc(15px*var(--fs));font-weight:600;cursor:pointer;touch-action:manipulation}
 .wdef-opt:active{border-color:var(--accent)}
@@ -662,7 +665,7 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
   </div>
 
   <div id="panelWord" role="tabpanel" aria-labelledby="tabWord" hidden>
-    <p class="hint">多益常用單字 149 個，附 KK 音標。答對的字會隔久一點才再出現，答錯的馬上排回來。</p>
+    <p class="hint">多益常用單字 200 個，附 KK 音標。答對的字會隔久一點才再出現，答錯的馬上排回來。</p>
     <div class="wgrp"><span class="wgl">不用聲音</span>
       <div class="seg wsel" id="wsel1" role="group" aria-label="不用聲音的練習">
         <button type="button" data-m="card" aria-pressed="true">閃卡</button>
@@ -1524,7 +1527,58 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     ['verify','v.','核實','Please verify the figures.','請核實這些數字。','ˈvɛrəˌfaɪ'],
     ['warehouse','n.','倉庫','The goods are stored in the warehouse.','貨品存放在倉庫。','ˈwɛrˌhaʊs'],
     ['warranty','n.','保固','The product has a two-year warranty.','這項產品有兩年保固。','ˈwɔrəntɪ'],
-    ['withdraw','v.','提款；撤回','She withdrew the application.','她撤回了申請。','wɪðˈdrɔ']
+    ['withdraw','v.','提款；撤回','She withdrew the application.','她撤回了申請。','wɪðˈdrɔ'],
+    ['absence','n.','缺席；不在','Please explain your absence from the meeting.','請說明你缺席會議的原因。','ˈæbsəns'],
+    ['access','n./v.','存取；進入','You need a password to access the system.','你需要密碼才能存取這個系統。','ˈæksɛs'],
+    ['account','n.','帳戶；帳目','She opened a new bank account yesterday.','她昨天開了一個新的銀行帳戶。','əˈkaʊnt'],
+    ['accurate','adj.','準確的','The report provides accurate sales data.','這份報告提供準確的銷售數據。','ˈækjərət'],
+    ['achievement','n.','成就','Winning the award was a great achievement.','贏得這個獎是一項很大的成就。','əˈtʃivmənt'],
+    ['acknowledge','v.','承認；確認收到','Please acknowledge receipt of this email.','請確認收到這封電子郵件。','əkˈnɑlɪdʒ'],
+    ['additional','adj.','額外的','We need additional time to finish the project.','我們需要額外的時間完成這個專案。','əˈdɪʃənl'],
+    ['advertise','v.','廣告；宣傳','The company advertises its products online.','這家公司在網路上宣傳它的產品。','ˈædvɚˌtaɪz'],
+    ['affect','v.','影響','The weather may affect our travel plans.','天氣可能影響我們的旅行計畫。','əˈfɛkt'],
+    ['agreement','n.','協議；同意','Both sides signed the agreement today.','雙方今天簽署了協議。','əˈɡrimənt'],
+    ['amount','n.','金額；數量','The total amount is five hundred dollars.','總金額是五百美元。','əˈmaʊnt'],
+    ['announce','v.','宣布','The manager announced the new policy.','經理宣布了新政策。','əˈnaʊns'],
+    ['annual','adj.','每年的','The annual meeting will be held in June.','年度會議將在六月舉行。','ˈænjuəl'],
+    ['application','n.','申請；應用程式','Please submit your application by Friday.','請在星期五前提交你的申請。','ˌæpləˈkeʃən'],
+    ['appointment','n.','預約；約會','I have an appointment with the dentist.','我和牙醫有約。','əˈpɔɪntmənt'],
+    ['arrangement','n.','安排','Travel arrangements have been completed.','旅行安排已經完成。','əˈrendʒmənt'],
+    ['arrival','n.','抵達','Please confirm your arrival time.','請確認你的抵達時間。','əˈraɪvl'],
+    ['article','n.','文章；物品','She wrote an article about marketing.','她寫了一篇關於行銷的文章。','ˈɑrtɪkl'],
+    ['assistance','n.','協助','Thank you for your assistance.','謝謝你的協助。','əˈsɪstəns'],
+    ['association','n.','協會；關聯','He joined a trade association last year.','他去年加入了一個貿易協會。','əˌsoʃiˈeʃən'],
+    ['attempt','v./n.','嘗試','We will attempt to finish by noon.','我們會嘗試在中午前完成。','əˈtɛmpt'],
+    ['audience','n.','觀眾；聽眾','The audience applauded at the end.','觀眾在最後鼓掌。','ˈɔdiəns'],
+    ['authority','n.','權威；當局','The local authority approved the plan.','地方當局批准了這項計畫。','əˈθɔrəti'],
+    ['award','n./v.','獎項；頒獎','She received an award for her work.','她因工作表現獲得獎項。','əˈwɔrd'],
+    ['benefit','n./v.','好處；受益','Exercise benefits your health.','運動有益健康。','ˈbɛnəfɪt'],
+    ['borrow','v.','借入','Can I borrow your pen for a moment?','我可以借一下你的筆嗎？','ˈbɑro'],
+    ['brief','adj./n.','簡短的；簡報','Please give a brief summary.','請做簡短的摘要。','brif'],
+    ['brochure','n.','小冊子','The brochure describes our services.','這本小冊子介紹我們的服務。','broˈʃʊr'],
+    ['campaign','n.','活動；宣傳活動','The advertising campaign was successful.','這次廣告活動很成功。','kæmˈpen'],
+    ['career','n.','職業；生涯','She has a successful career in finance.','她在金融業有成功的職業生涯。','kəˈrɪr'],
+    ['catalog','n.','目錄','Please check the product catalog.','請查看產品目錄。','ˈkætəˌlɔɡ'],
+    ['category','n.','類別','This item belongs to a different category.','這個項目屬於不同的類別。','ˈkætəˌɡɔri'],
+    ['charge','n./v.','費用；收費','There is no charge for delivery.','免運費。','tʃɑrdʒ'],
+    ['client','n.','客戶','We meet with the client every week.','我們每週和客戶開會。','ˈklaɪənt'],
+    ['collect','v.','收集','Please collect the documents from the office.','請到辦公室領取文件。','kəˈlɛkt'],
+    ['commercial','adj.','商業的','The building is for commercial use.','這棟建築是商業用途。','kəˈmɝʃəl'],
+    ['community','n.','社區','The center serves the local community.','這個中心服務當地社區。','kəˈmjunəti'],
+    ['compare','v.','比較','Compare the prices before you buy.','購買前先比較價格。','kəmˈpɛr'],
+    ['compete','v.','競爭','Small firms compete with large companies.','小公司與大公司競爭。','kəmˈpit'],
+    ['complete','v./adj.','完成；完整的','Please complete the form today.','請今天填完這份表格。','kəmˈplit'],
+    ['component','n.','零件；組成部分','This component is made in Taiwan.','這個零件是台灣製造的。','kəmˈponənt'],
+    ['conference','n.','會議；研討會','The conference starts on Monday.','研討會星期一開始。','ˈkɑnfərəns'],
+    ['confidence','n.','信心','She spoke with confidence.','她很有信心地說話。','ˈkɑnfədəns'],
+    ['consider','v.','考慮','We will consider your suggestion.','我們會考慮你的建議。','kənˈsɪdɚ'],
+    ['construction','n.','建設；施工','The construction will finish next year.','施工將在明年完成。','kənˈstrʌkʃən'],
+    ['consumer','n.','消費者','Consumer demand is increasing.','消費者需求正在增加。','kənˈsumɚ'],
+    ['contact','v./n.','聯絡','Please contact us by email.','請用電子郵件聯絡我們。','ˈkɑntækt'],
+    ['contain','v.','包含','The box contains ten books.','箱子裡有十本書。','kənˈten'],
+    ['continue','v.','繼續','Please continue with your work.','請繼續你的工作。','kənˈtɪnju'],
+    ['course','n.','課程；過程','She is taking an English course.','她正在上英文課程。','kɔrs'],
+    ['create','v.','創造；建立','We created a new account for you.','我們為你建立了一個新帳戶。','kriˈet'],
   ];
 
   /* 語音 */
@@ -5849,14 +5903,21 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     function stats() {
       gStats([['分數', String(score)], ['連對', '×' + combo], ['生命', '♥×' + Math.max(0, lives)]]);
     }
+    var GRADES = [['初級', 0.7], ['中級', 1], ['高級', 1.35]];
+    function wordGrade(i) {
+      var n = WORDS[i][0].length;
+      return n <= 6 ? 0 : n <= 9 ? 1 : 2;
+    }
+    function grade() { return GAME.wordLv || 0; }
     function pickWord() {
-      // 優先出到期複習與沒學過的字，其次隨機；避免短時間重複
-      var pool = [], i;
+      // 依分級篩選單字，優先出到期複習與沒學過的字；避免短時間重複
+      var pool = [], i, g = grade();
       for (i = 0; i < WORDS.length; i++) {
-        if (usedRecent.indexOf(i) >= 0) continue;
+        if (usedRecent.indexOf(i) >= 0 || wordGrade(i) > g) continue;
         if (!seen(i) || WD.srs[i][1] <= dayNo()) pool.push(i);
       }
-      if (!pool.length) for (i = 0; i < WORDS.length; i++) if (usedRecent.indexOf(i) < 0) pool.push(i);
+      if (!pool.length) for (i = 0; i < WORDS.length; i++)
+        if (usedRecent.indexOf(i) < 0 && wordGrade(i) <= g) pool.push(i);
       var idx = pool[Math.floor(Math.random() * pool.length)];
       usedRecent.push(idx);
       if (usedRecent.length > 24) usedRecent.shift();
@@ -5870,7 +5931,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       var small = el('small', null, chip);
       small.textContent = en2zh ? w[1] + ' ' + w[5] : '選出英文';
       var c = { i: i, en2zh: en2zh, x: 18 + Math.random() * 64, y: -34,
-        speed: 20 + level * 3 + Math.random() * 6, el: chip };
+        speed: (20 + level * 3 + Math.random() * 6) * GRADES[grade()][1], el: chip };
       chip.style.left = c.x + '%';
       chip.style.top = c.y + 'px';
       chips.push(c);
@@ -5959,7 +6020,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     function update(dt) {
       if (state !== 'play') return;
       spawnT -= dt;
-      var interval = Math.max(1.2, 2.6 - level * 0.16);
+      var interval = Math.max(1.0, (2.6 - level * 0.16) / GRADES[grade()][1]);
       if (spawnT <= 0 && chips.length < 4) { spawn(); spawnT = interval; }
       var H = field.clientHeight || 360, line = H - 30;
       for (var k = chips.length - 1; k >= 0; k--) {
@@ -5989,6 +6050,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       hint: '英文單字會從上方掉下來，點下方正確的中文意思（或英文）擊落它，別讓它碰到基地。答對會唸出發音，答對／答錯都會記進單字複習排程。鍵盤按 1～4 也可以作答。',
       mount: function () {
         GB.classList.add('word');
+        var lvs = el('div', 'wdef-lvs', GB);
+        GRADES.forEach(function (gr, gi) {
+          var b = el('button', 'wdef-lv', lvs);
+          b.type = 'button'; b.textContent = gr[0];
+          b.setAttribute('aria-pressed', String(grade() === gi));
+          b.addEventListener('click', function () {
+            GAME.wordLv = gi; save();
+            Array.prototype.forEach.call(lvs.children, function (x, xi) {
+              x.setAttribute('aria-pressed', String(xi === gi));
+            });
+            sfx('tap');
+            gMsg('已切換到' + gr[0] + '，按「新遊戲」重新開始');
+          });
+        });
         field = el('div', 'wdef-field', GB);
         el('div', 'wdef-base', field).textContent = '🏰';
         startBox = el('div', 'wdef-start', field);
@@ -6132,7 +6207,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     gword: [
       ['目標', '英文單字會從上方掉下來，在它碰到基地（紅色虛線）之前選出正確答案擊落它。共 3 條命，活得越久、答對越多分數越高。'],
       ['操作', '按「開始防衛」開始。最下面、被框起來的單字是目前目標，點下方四個選項中正確的一個；鍵盤按 1～4 也可以作答。'],
-      ['規則與計分', '題目有兩種：看到英文選中文意思、看到中文選英文，單字來自多益 149 字，優先出到期複習和還沒學過的字。答對得 10 分，連對每 5 題分數倍率 +1 倍，最高 3 倍；答對會唸出英文發音。每答對 10 題升一級，單字掉得更快、出現更密。答錯連對歸零，單字掉到基地少一條命並顯示正確答案。答對／答錯都會記進單字複習排程，邊玩邊複習。'],
+      ['規則與計分', '題目有兩種：看到英文選中文意思、看到中文選英文，單字來自多益 200 字，依長度分初級（6 字母內）／中級（7～9）／高級（10 以上），上方按鈕切換分級，級別越高單字越難、掉得越快；出題優先到期複習和還沒學過的字。答對得 10 分，連對每 5 題分數倍率 +1 倍，最高 3 倍；答對會唸出英文發音。每答對 10 題升一級，單字掉得更快、出現更密。答錯連對歸零，單字掉到基地少一條命並顯示正確答案。答對／答錯都會記進單字複習排程，邊玩邊複習。'],
       ['小技巧', '先處理最下面的單字；不確定時用詞性（v.／n.／adj.）和音標縮小範圍。聽答對後的發音跟著唸一次，記得更牢。']
     ]
   };
@@ -6242,7 +6317,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       var fsl = { f: FS.f.value, unit: FS.unit, d: FS.d.value, manual: FS.manual };
       var los = { hA: LS.hA.value, hB: LS.hB.value, man: LS.man };
       var pow = { dbm: PW.dbm.value, w: PW.w.value, unit: PW.unit, last: PW.last };
-      var game = { sel: GAME.sel, best: GAME.best, sudLv: GAME.sudLv, sudV: 2, solDraw: GAME.solDraw };
+      var game = { sel: GAME.sel, best: GAME.best, sudLv: GAME.sudLv, sudV: 2, solDraw: GAME.solDraw, wordLv: GAME.wordLv || 0 };
       var fx = { sfx: FX.sfx, sfxGames: FX.sfxGames, fs: FX.fs, xp: FX.xp, bd: FX.bd, played: FX.played };
     var word = { mode: WD.mode, srs: WD.srs, day: WD.day, goal: WD.goal, rate: WD.rate, auto: SPEAK.on, bm: WD.bestMatch };
       try { localStorage.setItem(KEY, JSON.stringify({ A: dump(P.A), B: dump(P.B), fsl: fsl, los: los, pow: pow, game: game, word: word, fx: fx, tab: curTab, tool: curTool })); } catch (e) { /* 無痕模式等 */ }
@@ -6375,6 +6450,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     });
     if (GAMES[saved.game.sel]) GAME.sel = saved.game.sel;
     if (saved.game.solDraw === 3 || saved.game.solDraw === 1) GAME.solDraw = saved.game.solDraw;
+    if (saved.game.wordLv >= 0 && saved.game.wordLv <= 2) GAME.wordLv = saved.game.wordLv;
     var sl = Number(saved.game.sudLv);
     if (saved.game.sudV === 2) {
       if (sl >= 0 && sl <= 4) GAME.sudLv = sl;
