@@ -2171,7 +2171,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
 
 
   /* ---------- 音效、特效、等級、成就 ---------- */
-  var FX = { sfx: true, fs: 'lg', xp: 0, bd: {}, played: {}, rec: null };
+  var FX = { sfx: true, sfxGames: {}, fs: 'lg', xp: 0, bd: {}, played: {}, rec: null };
   var BADGES = [
     ['start', '🌱', '開張大吉', '玩完一局遊戲或答對一題單字'],
     ['g2048', '🔢', '數字高手', '2048 湊出 2048'],
@@ -2222,8 +2222,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       o.start(t); o.stop(t + dur + 0.03);
     } catch (e) { /* 忽略 */ }
   }
+  function gameSfxOn(id) { return FX.sfxGames[id] !== false; }
   function sfx(k) {
     if (!FX.sfx) return;
+    if (typeof curTab !== 'undefined' && curTab === 'game' && GAME.sel && !gameSfxOn(GAME.sel)) return;
     var a = actx();
     if (!a) return;
     try { if (a.state === 'suspended') a.resume(); } catch (e) { /* 忽略 */ }
@@ -2264,10 +2266,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
   document.addEventListener('touchend', unlockAudio, true);
   document.addEventListener('click', unlockAudio, true);
   function syncSfxBtn() {
-    var label = (FX.sfx ? '🔊' : '🔇') + ' 音效';
     var b1 = $('btnSfx'), b2 = $('gSfx');
-    if (b1) { b1.setAttribute('aria-pressed', String(FX.sfx)); b1.textContent = label; }
-    if (b2) { b2.setAttribute('aria-pressed', String(FX.sfx)); b2.textContent = label; }
+    if (b1) { b1.setAttribute('aria-pressed', String(FX.sfx)); b1.textContent = (FX.sfx ? '🔊' : '🔇') + ' 音效'; }
+    if (b2) {
+      var on = gameSfxOn(GAME.sel);
+      b2.setAttribute('aria-pressed', String(on));
+      b2.textContent = (on ? '🔊' : '🔇') + ' 音效';
+      b2.title = (GNAME[GAME.sel] || '') + '的音效開關（每款遊戲獨立）';
+    }
   }
   function buzz(p) {
     try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) { /* 忽略 */ }
@@ -5832,6 +5838,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     GFLAG.setAttribute('aria-pressed', 'false');
     if (G.setFlag) G.setFlag(false);
     GHINT.textContent = G.hint;
+    syncSfxBtn();
     G.mount();
     G.reset();
     if (!keep) save();
@@ -5931,9 +5938,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     if (curTab === 'game') gResume();
   }
   $('gSfx').addEventListener('click', function () {
-    FX.sfx = !FX.sfx;
+    var id = GAME.sel, on = !gameSfxOn(id);
+    FX.sfxGames[id] = on;
+    if (on) FX.sfx = true;
     syncSfxBtn();
-    if (FX.sfx) { unlockAudio(); sfx('good'); }
+    if (on) { unlockAudio(); sfx('good'); }
     save();
   });
   $('gHelp').addEventListener('click', gHelpShow);
@@ -6018,7 +6027,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       var los = { hA: LS.hA.value, hB: LS.hB.value, man: LS.man };
       var pow = { dbm: PW.dbm.value, w: PW.w.value, unit: PW.unit, last: PW.last };
       var game = { sel: GAME.sel, best: GAME.best, sudLv: GAME.sudLv, sudV: 2, solDraw: GAME.solDraw };
-      var fx = { sfx: FX.sfx, fs: FX.fs, xp: FX.xp, bd: FX.bd, played: FX.played };
+      var fx = { sfx: FX.sfx, sfxGames: FX.sfxGames, fs: FX.fs, xp: FX.xp, bd: FX.bd, played: FX.played };
     var word = { mode: WD.mode, srs: WD.srs, day: WD.day, goal: WD.goal, rate: WD.rate, auto: SPEAK.on, bm: WD.bestMatch };
       try { localStorage.setItem(KEY, JSON.stringify({ A: dump(P.A), B: dump(P.B), fsl: fsl, los: los, pow: pow, game: game, word: word, fx: fx, tab: curTab, tool: curTool })); } catch (e) { /* 無痕模式等 */ }
     }, 250);
@@ -6133,6 +6142,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
   refreshPow();
   if (saved && saved.fx) {
     FX.sfx = saved.fx.sfx !== false;
+    if (saved.fx.sfxGames && typeof saved.fx.sfxGames === 'object') FX.sfxGames = saved.fx.sfxGames;
     if (saved.fx.bd && typeof saved.fx.bd === 'object') BADGES.forEach(function (b) { if (saved.fx.bd[b[0]]) FX.bd[b[0]] = 1; });
     if (saved.fx.played && typeof saved.fx.played === 'object') Object.keys(GSEL).forEach(function (k) { if (saved.fx.played[k]) FX.played[k] = 1; });
     var xp = Number(saved.fx.xp);
