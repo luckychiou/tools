@@ -9,13 +9,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="工具及GAME">
-<meta name="description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附十二款小遊戲與多益單字練習。">
+<meta name="description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附十三款小遊戲與多益單字練習。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="工具及GAME">
-<meta property="og:description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附十二款小遊戲與多益單字練習。">
+<meta property="og:description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附十三款小遊戲與多益單字練習。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2218%22%20fill%3D%22%230B6B4E%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2210.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22/%3E%3Cpath%20d%3D%22M20%205.5v8M20%2026.5v8M5.5%2020h8M26.5%2020h8%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%222%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
 <title>工具及GAME</title>
-<meta name="claude:search" content="無線電工程小工具，含四個計算分頁與十二款小遊戲。輸入兩點的度分秒座標與高度，算出水平距離、水平角與仰角；另有自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm 與瓦特互換，每頁都附公式與代入過程。遊戲分頁有 2048、貪吃蛇、消消樂、掃雷、打地鼠、棒球打擊、數獨、俄羅斯方塊、接龍、坦克大決戰、小精靈、Lode Runner，另有多益常用單字練習，十種模式：閃卡、英中互選、克漏字、拼字、配對、聽音選字、聽寫、放著聽、跟讀，附 KK 音標、發音、間隔重複與每日目標。綠色卡片式版面，手機與電腦皆可用，支援深色模式，離線也能跑。">
+<meta name="claude:search" content="無線電工程小工具，含四個計算分頁與十三款小遊戲。輸入兩點的度分秒座標與高度，算出水平距離、水平角與仰角；另有自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm 與瓦特互換，每頁都附公式與代入過程。遊戲分頁有 2048、貪吃蛇、消消樂、掃雷、打地鼠、棒球打擊、數獨、俄羅斯方塊、接龍、坦克大決戰、小精靈、Lode Runner、英文防衛戰，另有多益常用單字練習，十種模式：閃卡、英中互選、克漏字、拼字、配對、聽音選字、聽寫、放著聽、跟讀，附 KK 音標、發音、間隔重複與每日目標。綠色卡片式版面，手機與電腦皆可用，支援深色模式，離線也能跑。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -352,6 +352,23 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
 .digbtns{display:grid;gap:8px}
 .digbtn{width:92px;height:66px;border-radius:16px;border:1px solid var(--field-rule);background:var(--field);color:var(--accent);font-size:16px;font-weight:700;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .digbtn.on{background:var(--res);border-color:var(--accent)}
+/* 英文防衛戰 */
+.gboard.word{aspect-ratio:auto;max-width:100%}
+.wdef-field{position:relative;height:min(48dvh,430px);min-height:300px;border-radius:12px;background:var(--field);border:1px solid var(--field-rule);overflow:hidden}
+.wdef-field::after{content:'';position:absolute;left:0;right:0;bottom:26px;border-top:2px dashed var(--err);opacity:.55}
+.wdef-base{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:18px;line-height:1}
+.wdef-chip{position:absolute;transform:translateX(-50%);padding:5px 10px;border-radius:999px;background:var(--card);border:1.5px solid var(--rule);color:var(--ink);font-weight:700;font-size:calc(15px*var(--fs));white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.wdef-chip small{display:block;text-align:center;font-weight:500;font-size:calc(10.5px*var(--fs));color:var(--muted)}
+.wdef-chip.target{border-color:var(--accent);background:var(--res);color:var(--accent)}
+.wdef-chip.boom{opacity:0;transition:opacity .18s,transform .18s;transform:translateX(-50%) scale(1.5)}
+.wdef-start{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.35);z-index:3}
+.wdef-start button{min-height:52px;padding:0 26px;border:0;border-radius:14px;background:var(--accent);color:var(--card);font-size:calc(18px*var(--fs));font-weight:800;cursor:pointer}
+.wdef-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.wdef-opt{min-height:52px;padding:8px 10px;border:1.5px solid var(--field-rule);border-radius:12px;background:var(--field);color:var(--ink);font-size:calc(15px*var(--fs));font-weight:600;cursor:pointer;touch-action:manipulation}
+.wdef-opt:active{border-color:var(--accent)}
+.wdef-opt.wrong{border-color:var(--err);color:var(--err);animation:gshake .3s}
+.wdef-opt.right{border-color:var(--accent);background:var(--res);color:var(--accent)}
+.gcard:fullscreen .wdef-field,.gcard.fs-on .wdef-field{height:calc(100dvh - 300px)}
 /* ---------- 字體大小 ---------- */
 :root[data-fs="md"]{--fs:1}
 :root[data-fs="lg"]{--fs:1.14}
@@ -617,6 +634,7 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
       <button type="button" id="selGTank" aria-pressed="false">坦克大決戰</button>
       <button type="button" id="selGPac" aria-pressed="false">小精靈</button>
       <button type="button" id="selGLode" aria-pressed="false">Lode Runner</button>
+      <button type="button" id="selGWord" aria-pressed="false">英文防衛戰</button>
     </div>
     <div class="card gcard">
       <div class="gbar">
@@ -2180,7 +2198,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     ['mine', '🚩', '拆彈專家', '掃雷全部清完'],
     ['mole', '🔨', '手速驚人', '打地鼠拿到 200 分以上'],
     ['hr', '⚾', '全壘打', '棒球打擊擊出全壘打'],
-    ['all6', '🎮', '十二款通吃', '十二款遊戲都玩過'],
+    ['all6', '🎮', '十三款通吃', '十三款遊戲都玩過'],
+    ['word', '🔤', '英文防衛員', '英文防衛戰得 300 分'],
     ['pac', '🟡', '小精靈高手', '小精靈過一關'],
     ['lode', '⛏️', '挖洞大師', 'Lode Runner 過一關'],
     ['tank', '🎖️', '坦克王牌', '坦克大決戰過一關'],
@@ -2193,7 +2212,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     ['w50', '📚', '單字五十', '學會 50 個單字']
   ];
   var GNAME = { g2048: '2048', gsnake: '貪吃蛇', gmatch: '消消樂', gmine: '掃雷', gmole: '打地鼠', gbat: '棒球打擊',
-    gsud: '數獨', gtetris: '俄羅斯方塊', gsol: '接龍', gtank: '坦克大決戰', gpac: '小精靈', glode: 'Lode Runner', gsud0: '數獨（入門）', gsud1: '數獨（超簡單）', gsud2: '數獨（簡單）', gsud3: '數獨（普通）', gsud4: '數獨（難）' };
+    gsud: '數獨', gtetris: '俄羅斯方塊', gsol: '接龍', gtank: '坦克大決戰', gpac: '小精靈', glode: 'Lode Runner', gword: '英文防衛戰', gsud0: '數獨（入門）', gsud1: '數獨（超簡單）', gsud2: '數獨（簡單）', gsud3: '數獨（普通）', gsud4: '數獨（難）' };
 
   function slow() {
     try { return window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches; } catch (e) { return false; }
@@ -2409,8 +2428,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
 
   /* ---------- 遊戲 ---------- */
   var GB = $('gBoard'), GMSGEL = $('gMsg'), GHINT = $('gHint'), GFLAG = $('gFlag');
-  var GSEL = { g2048: $('selG2048'), gsnake: $('selGSnake'), gmatch: $('selGMatch'), gmine: $('selGMine'), gmole: $('selGMole'), gbat: $('selGBat'), gsud: $('selGSud'), gtetris: $('selGTetris'), gsol: $('selGSol'), gtank: $('selGTank'), gpac: $('selGPac'), glode: $('selGLode') };
-  var GAME = { sel: 'g2048', sudLv: 3, solDraw: 1, best: { g2048: 0, gsnake: 0, gmatch: 0, gmine: 0, gmole: 0, gbat: 0, gtetris: 0, gsol: 0, gtank: 0, gpac: 0, glode: 0, gsud0: 0, gsud1: 0, gsud2: 0, gsud3: 0, gsud4: 0 } };
+  var GSEL = { g2048: $('selG2048'), gsnake: $('selGSnake'), gmatch: $('selGMatch'), gmine: $('selGMine'), gmole: $('selGMole'), gbat: $('selGBat'), gsud: $('selGSud'), gtetris: $('selGTetris'), gsol: $('selGSol'), gtank: $('selGTank'), gpac: $('selGPac'), glode: $('selGLode'), gword: $('selGWord') };
+  var GAME = { sel: 'g2048', sudLv: 3, solDraw: 1, best: { g2048: 0, gsnake: 0, gmatch: 0, gmine: 0, gmole: 0, gbat: 0, gtetris: 0, gsol: 0, gtank: 0, gpac: 0, glode: 0, gword: 0, gsud0: 0, gsud1: 0, gsud2: 0, gsud3: 0, gsud4: 0 } };
 
   function gStats(list) {
     [1, 2, 3].forEach(function (i) {
@@ -5821,7 +5840,198 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     };
   })();
 
-  var GAMES = { g2048: G2048, gsnake: GSnake, gmatch: GMatch, gmine: GMine, gmole: GMole, gbat: GBat, gsud: GSudoku, gtetris: GTetris, gsol: GSolitaire, gtank: GTank, gpac: GPac, glode: GLode };
+  /* ----- 英文防衛戰 ----- */
+  var GWord = (function () {
+    var field = null, optsBox = null, startBox = null;
+    var chips = [], raf = 0, lastT = 0, active = false, paused = false;
+    var state = 'ready', score = 0, lives = 3, combo = 0, correct = 0, level = 1;
+    var spawnT = 0, target = null, graded = {}, usedRecent = [];
+    function stats() {
+      gStats([['分數', String(score)], ['連對', '×' + combo], ['生命', '♥×' + Math.max(0, lives)]]);
+    }
+    function pickWord() {
+      // 優先出到期複習與沒學過的字，其次隨機；避免短時間重複
+      var pool = [], i;
+      for (i = 0; i < WORDS.length; i++) {
+        if (usedRecent.indexOf(i) >= 0) continue;
+        if (!seen(i) || WD.srs[i][1] <= dayNo()) pool.push(i);
+      }
+      if (!pool.length) for (i = 0; i < WORDS.length; i++) if (usedRecent.indexOf(i) < 0) pool.push(i);
+      var idx = pool[Math.floor(Math.random() * pool.length)];
+      usedRecent.push(idx);
+      if (usedRecent.length > 24) usedRecent.shift();
+      return idx;
+    }
+    function spawn() {
+      var i = pickWord(), w = WORDS[i];
+      var en2zh = Math.random() < 0.55;
+      var chip = el('div', 'wdef-chip', field);
+      chip.textContent = en2zh ? w[0] : w[2];
+      var small = el('small', null, chip);
+      small.textContent = en2zh ? w[1] + ' ' + w[5] : '選出英文';
+      var c = { i: i, en2zh: en2zh, x: 18 + Math.random() * 64, y: -34,
+        speed: 34 + level * 5 + Math.random() * 10, el: chip };
+      chip.style.left = c.x + '%';
+      chip.style.top = c.y + 'px';
+      chips.push(c);
+    }
+    function setOptions() {
+      optsBox.innerHTML = '';
+      if (!target) return;
+      var w = WORDS[target.i], choices = [target.i], guard = 0;
+      while (choices.length < 4 && guard++ < 200) {
+        var j = Math.floor(Math.random() * WORDS.length);
+        if (choices.indexOf(j) < 0) choices.push(j);
+      }
+      choices.sort(function () { return Math.random() - 0.5; });
+      choices.forEach(function (j, n) {
+        var b = el('button', 'wdef-opt', optsBox);
+        b.type = 'button';
+        b.textContent = (n + 1) + '. ' + (target.en2zh ? WORDS[j][2] : WORDS[j][0]);
+        b.setAttribute('data-j', String(j));
+        b.addEventListener('click', function () { answer(j, b); });
+      });
+      gMsg(target.en2zh ? '「' + w[0] + '」是什麼意思？' : '「' + w[2] + '」的英文是？');
+    }
+    function refreshTarget() {
+      var best = null;
+      chips.forEach(function (c) { if (!best || c.y > best.y) best = c; });
+      if (best !== target) {
+        target = best;
+        chips.forEach(function (c) { c.el.classList.toggle('target', c === target); });
+        setOptions();
+      }
+    }
+    function removeChip(c, boom) {
+      var k = chips.indexOf(c);
+      if (k >= 0) chips.splice(k, 1);
+      if (boom) {
+        c.el.classList.add('boom');
+        setTimeout(function () { if (c.el.parentNode) c.el.parentNode.removeChild(c.el); }, 200);
+      } else if (c.el.parentNode) c.el.parentNode.removeChild(c.el);
+      if (target === c) target = null;
+    }
+    function answer(j, btn) {
+      if (state !== 'play' || !target || paused) return;
+      var c = target, w = WORDS[c.i];
+      if (j === c.i) {
+        combo++; correct++;
+        var pts = 10 * (1 + Math.min(2, Math.floor(combo / 5)));
+        score += pts;
+        if (score > GAME.best.gword) gBest('gword', score);
+        if (!graded[c.i]) { graded[c.i] = 1; grade(c.i, true); save(); }
+        sfx(combo % 5 === 0 ? 'combo' : 'crack'); buzz(10);
+        speak(w[0]);
+        gMsg('✅ ' + w[0] + ' ' + w[1] + ' ' + w[2] + '　+' + pts, 'win');
+        if (btn) btn.classList.add('right');
+        removeChip(c, true);
+        if (correct % 10 === 0) { level++; sfx('level'); gMsg('⬆️ 第 ' + level + ' 級，單字掉得更快了', 'win'); }
+        if (score >= 300) bd('word');
+        stats();
+        refreshTarget();
+      } else {
+        combo = 0;
+        if (!graded[c.i]) { graded[c.i] = 1; grade(c.i, false); save(); }
+        sfx('bad'); buzz([15, 40, 15]);
+        if (btn) { btn.classList.add('wrong'); setTimeout(function () { btn.classList.remove('wrong'); }, 350); }
+        gMsg('❌ 再想想，「' + (c.en2zh ? w[0] : w[2]) + '」…', 'lose');
+        stats();
+      }
+    }
+    function miss(c) {
+      var w = WORDS[c.i];
+      lives--; combo = 0;
+      if (!graded[c.i]) { graded[c.i] = 1; grade(c.i, false); save(); }
+      sfx('boom'); buzz([40, 60, 40]);
+      removeChip(c, false);
+      stats();
+      if (lives <= 0) {
+        state = 'over';
+        gBest('gword', score);
+        optsBox.innerHTML = '';
+        gMsg('基地被攻陷，' + score + ' 分、答對 ' + correct + ' 字。按「新遊戲」再來', 'lose');
+        addXp(8 + correct);
+      } else {
+        gMsg('💥 ' + w[0] + ' ' + w[1] + ' ' + w[2] + '，剩 ' + lives + ' 條命', 'lose');
+        refreshTarget();
+      }
+    }
+    function update(dt) {
+      if (state !== 'play') return;
+      spawnT -= dt;
+      var interval = Math.max(0.85, 1.9 - level * 0.14);
+      if (spawnT <= 0 && chips.length < 4) { spawn(); spawnT = interval; }
+      var H = field.clientHeight || 360, line = H - 30;
+      for (var k = chips.length - 1; k >= 0; k--) {
+        var c = chips[k];
+        c.y += c.speed * dt;
+        c.el.style.top = c.y + 'px';
+        if (c.y >= line) { miss(c); if (state !== 'play') return; }
+      }
+      refreshTarget();
+    }
+    function loop(ts) {
+      if (!active) return;
+      raf = requestAnimationFrame(loop);
+      var dt = Math.min(0.05, lastT ? (ts - lastT) / 1000 : 0.016);
+      lastT = ts;
+      if (!paused) update(dt);
+    }
+    function start() {
+      if (state !== 'ready') return;
+      state = 'play';
+      startBox.hidden = true;
+      spawnT = 0;
+      sfx('good');
+      gMsg('單字掉下來了，選正確答案擊落它！');
+    }
+    return {
+      hint: '英文單字會從上方掉下來，點下方正確的中文意思（或英文）擊落它，別讓它碰到基地。答對會唸出發音，答對／答錯都會記進單字複習排程。鍵盤按 1～4 也可以作答。',
+      mount: function () {
+        GB.classList.add('word');
+        field = el('div', 'wdef-field', GB);
+        el('div', 'wdef-base', field).textContent = '🏰';
+        startBox = el('div', 'wdef-start', field);
+        var sb = el('button', null, startBox);
+        sb.type = 'button'; sb.textContent = '▶ 開始防衛';
+        sb.addEventListener('click', start);
+        optsBox = el('div', 'wdef-opts', GB);
+        active = true; paused = false;
+      },
+      reset: function () {
+        chips.forEach(function (c) { if (c.el.parentNode) c.el.parentNode.removeChild(c.el); });
+        chips = []; target = null; graded = {}; usedRecent = [];
+        score = 0; lives = 3; combo = 0; correct = 0; level = 1; spawnT = 0;
+        state = 'ready';
+        if (startBox) startBox.hidden = false;
+        if (optsBox) optsBox.innerHTML = '';
+        stats();
+        gMsg('按「開始防衛」，用正確答案擊落掉下來的單字');
+        cancelAnimationFrame(raf);
+        lastT = 0;
+        raf = requestAnimationFrame(loop);
+      },
+      typeKey: function (k) {
+        var n = parseInt(k, 10);
+        if (state === 'ready' && (k === ' ' || k === 'Enter')) { start(); return true; }
+        if (n >= 1 && n <= 4 && optsBox && optsBox.children[n - 1]) {
+          optsBox.children[n - 1].click();
+          return true;
+        }
+        return false;
+      },
+      stop: function () { paused = true; },
+      resume: function () { paused = false; lastT = 0; },
+      kill: function () {
+        active = false;
+        cancelAnimationFrame(raf);
+        GB.classList.remove('word');
+        field = null; optsBox = null; startBox = null; chips = []; target = null;
+      }
+    };
+  })();
+
+  var GAMES = { g2048: G2048, gsnake: GSnake, gmatch: GMatch, gmine: GMine, gmole: GMole, gbat: GBat, gsud: GSudoku, gtetris: GTetris, gsol: GSolitaire, gtank: GTank, gpac: GPac, glode: GLode, gword: GWord };
 
   function gSelect(id, keep) {
     if (!GAMES[id]) id = 'g2048';
@@ -5918,6 +6128,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       ['操作', '方向鍵／WASD 或左下方向鍵移動、爬梯、吊繩；右下「挖左／挖右」按鈕（鍵盤 Z／X）挖掉腳邊下方的磚。按方向開始。'],
       ['規則與計分', '共 4 張地圖輪替。金塊每塊 250 分，過關 +1000 分並獎勵一條命（共 5 條命起跳）。挖出的洞過幾秒會回復：守衛掉進洞會被困住並掉出金塊，洞回復時還在裡面會被埋（守衛被埋 +75 分，你被埋就少一條命）。守衛會找路追你、也會撿金塊，頭上有金點就是帶著金塊；被守衛抓到少一條命並重來這一關。站在守衛頭上不會被抓。鋼牆和石頭挖不動，只有磚牆能挖。'],
       ['小技巧', '挖洞要留退路，別把自己困在洞裡；把守衛引到同一層再挖洞困住，趁機去拿金塊。金塊收齊後出口在頂端，先確認梯子路線再衝。']
+    ],
+    gword: [
+      ['目標', '英文單字會從上方掉下來，在它碰到基地（紅色虛線）之前選出正確答案擊落它。共 3 條命，活得越久、答對越多分數越高。'],
+      ['操作', '按「開始防衛」開始。最下面、被框起來的單字是目前目標，點下方四個選項中正確的一個；鍵盤按 1～4 也可以作答。'],
+      ['規則與計分', '題目有兩種：看到英文選中文意思、看到中文選英文，單字來自多益 149 字，優先出到期複習和還沒學過的字。答對得 10 分，連對每 5 題分數倍率 +1 倍，最高 3 倍；答對會唸出英文發音。每答對 10 題升一級，單字掉得更快、出現更密。答錯連對歸零，單字掉到基地少一條命並顯示正確答案。答對／答錯都會記進單字複習排程，邊玩邊複習。'],
+      ['小技巧', '先處理最下面的單字；不確定時用詞性（v.／n.／adj.）和音標縮小範圍。聽答對後的發音跟著唸一次，記得更牢。']
     ]
   };
   function gHelpShow() {
