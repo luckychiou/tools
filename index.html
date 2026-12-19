@@ -2236,7 +2236,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     else if (k === 'level') for (i = 0; i < 4; i++) beep([659, 880, 1046, 1319][i], i * 0.09, 0.22, 'sine', 0.12);
     else if (k === 'move') beep(330, 0, 0.045, 'triangle', 0.05);
     else if (k === 'merge') { beep(523, 0, 0.07, 'triangle', 0.11); beep(784, 0.05, 0.1, 'triangle', 0.11); }
-    else if (k === 'eat') beep(660, 0, 0.06, 'square', 0.07, 990);
+    else if (k === 'eat') beep(660, 0, 0.09, 'square', 0.13, 990);
+    else if (k === 'waka1') beep(520, 0, 0.09, 'square', 0.15, 780);
+    else if (k === 'waka2') beep(780, 0, 0.09, 'square', 0.15, 520);
     else if (k === 'pop') beep(880, 0, 0.06, 'sine', 0.1, 1320);
     else if (k === 'clear') for (i = 0; i < 3; i++) beep([784, 988, 1319][i], i * 0.05, 0.12, 'triangle', 0.11);
     else if (k === 'flag') beep(1046, 0, 0.07, 'triangle', 0.09);
@@ -4895,7 +4897,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
           sfx('combo'); buzz(15);
         } else {
           addScore(10);
-          if (dotsEaten % 2 === 0) sfx('eat');
+          sfx(dotsEaten % 2 === 0 ? 'waka1' : 'waka2');
         }
         if ((dotsEaten === 60 || dotsEaten === 130) && !fruit)
           fruit = { x: 9.5, y: 12.5, t: 9, pts: 300 + (stage - 1) * 200 };
