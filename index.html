@@ -9,13 +9,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="工具及GAME">
-<meta name="description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附十三款小遊戲與多益單字練習。">
+<meta name="description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附十四款小遊戲與多益單字練習。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="工具及GAME">
-<meta property="og:description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附十三款小遊戲與多益單字練習。">
+<meta property="og:description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附十四款小遊戲與多益單字練習。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2218%22%20fill%3D%22%230B6B4E%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2210.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22/%3E%3Cpath%20d%3D%22M20%205.5v8M20%2026.5v8M5.5%2020h8M26.5%2020h8%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%222%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
 <title>工具及GAME</title>
-<meta name="claude:search" content="無線電工程小工具，含四個計算分頁與十三款小遊戲。輸入兩點的度分秒座標與高度，算出水平距離、水平角與仰角；另有自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm 與瓦特互換，每頁都附公式與代入過程。遊戲分頁有 2048、貪吃蛇、消消樂、掃雷、打地鼠、棒球打擊、數獨、俄羅斯方塊、接龍、坦克大決戰、小精靈、Lode Runner、英文防衛戰，另有多益常用單字練習，十種模式：閃卡、英中互選、克漏字、拼字、配對、聽音選字、聽寫、放著聽、跟讀，附 KK 音標、發音、間隔重複與每日目標。綠色卡片式版面，手機與電腦皆可用，支援深色模式，離線也能跑。">
+<meta name="claude:search" content="無線電工程小工具，含四個計算分頁與十四款小遊戲。輸入兩點的度分秒座標與高度，算出水平距離、水平角與仰角；另有自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm 與瓦特互換，每頁都附公式與代入過程。遊戲分頁有 2048、貪吃蛇、消消樂、掃雷、打地鼠、棒球打擊、數獨、俄羅斯方塊、接龍、坦克大決戰、小精靈、Lode Runner、英文防衛戰、台灣麻將，另有多益常用單字練習，十種模式：閃卡、英中互選、克漏字、拼字、配對、聽音選字、聽寫、放著聽、跟讀，附 KK 音標、發音、間隔重複與每日目標。綠色卡片式版面，手機與電腦皆可用，支援深色模式，離線也能跑。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -366,6 +366,24 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
 .wdef-lvs{display:flex;gap:6px;margin-bottom:8px}
 .wdef-lv{flex:1;min-height:44px;border:1.5px solid var(--field-rule);border-radius:10px;background:var(--field);color:var(--muted);font-size:calc(16px*var(--fs));font-weight:700;cursor:pointer}
 .wdef-lv[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.mj-ais{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.mj-ai{background:var(--field);border:1px solid var(--field-rule);border-radius:10px;padding:6px;min-height:64px}
+.mj-ai-name{font-size:calc(12.5px*var(--fs));font-weight:700;color:var(--ink)}
+.mj-pile{font-size:calc(11.5px*var(--fs));color:var(--muted);line-height:1.5;word-break:break-all}
+.mj-center{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0;min-height:52px}
+.mj-wall{font-size:calc(13px*var(--fs));color:var(--muted);font-weight:600}
+.mj-from{font-size:calc(13px*var(--fs));color:var(--muted)}
+.mj-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:44px;margin-bottom:8px}
+.mj-act{min-height:44px;padding:8px 22px;border:1.5px solid var(--accent);border-radius:12px;background:var(--field);color:var(--accent);font-size:calc(17px*var(--fs));font-weight:800;cursor:pointer}
+.mj-act-main{background:var(--accent);color:var(--card)}
+.mj-hand{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.mj-tile{min-width:44px;min-height:56px;padding:4px 2px;border:1.5px solid var(--field-rule);border-bottom-width:4px;border-radius:8px;background:var(--card);color:var(--ink);font-size:calc(16px*var(--fs));font-weight:800;cursor:pointer;touch-action:manipulation}
+.mj-tile:disabled{opacity:.85;cursor:default}
+.mj-s0{color:#b03a2e}.mj-s1{color:#1d5fa8}.mj-s2{color:#1e7a3c}.mj-honor{color:var(--ink)}
+.mj-last{min-width:52px;min-height:66px;font-size:calc(19px*var(--fs));border-color:var(--accent)}
+.mj-meld{display:inline-flex;gap:2px;margin-right:8px}
+.mj-open{min-width:36px;min-height:46px;font-size:calc(13px*var(--fs));background:var(--field)}
+.mj-mypile{width:100%;text-align:center;margin-top:6px}
 .wdef-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .wdef-opt{min-height:60px;padding:8px 10px;border:1.5px solid var(--field-rule);border-radius:12px;background:var(--field);color:var(--ink);font-size:calc(18px*var(--fs));font-weight:600;cursor:pointer;touch-action:manipulation}
 .wdef-opt:active{border-color:var(--accent)}
@@ -638,6 +656,7 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
       <button type="button" id="selGPac" aria-pressed="false">小精靈</button>
       <button type="button" id="selGLode" aria-pressed="false">Lode Runner</button>
       <button type="button" id="selGWord" aria-pressed="false">英文防衛戰</button>
+      <button type="button" id="selGMj" aria-pressed="false">台灣麻將</button>
     </div>
     <div class="card gcard">
       <div class="gbar">
@@ -2252,8 +2271,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     ['mine', '🚩', '拆彈專家', '掃雷全部清完'],
     ['mole', '🔨', '手速驚人', '打地鼠拿到 200 分以上'],
     ['hr', '⚾', '全壘打', '棒球打擊擊出全壘打'],
-    ['all6', '🎮', '十三款通吃', '十三款遊戲都玩過'],
+    ['all6', '🎮', '十四款通吃', '十四款遊戲都玩過'],
     ['word', '🔤', '英文防衛員', '英文防衛戰得 300 分'],
+    ['mj', '🀄', '麻將高手', '台灣麻將胡牌一次'],
     ['pac', '🟡', '小精靈高手', '小精靈過一關'],
     ['lode', '⛏️', '挖洞大師', 'Lode Runner 過一關'],
     ['tank', '🎖️', '坦克王牌', '坦克大決戰過一關'],
@@ -2266,7 +2286,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     ['w50', '📚', '單字五十', '學會 50 個單字']
   ];
   var GNAME = { g2048: '2048', gsnake: '貪吃蛇', gmatch: '消消樂', gmine: '掃雷', gmole: '打地鼠', gbat: '棒球打擊',
-    gsud: '數獨', gtetris: '俄羅斯方塊', gsol: '接龍', gtank: '坦克大決戰', gpac: '小精靈', glode: 'Lode Runner', gword: '英文防衛戰', gsud0: '數獨（入門）', gsud1: '數獨（超簡單）', gsud2: '數獨（簡單）', gsud3: '數獨（普通）', gsud4: '數獨（難）' };
+    gsud: '數獨', gtetris: '俄羅斯方塊', gsol: '接龍', gtank: '坦克大決戰', gpac: '小精靈', glode: 'Lode Runner', gword: '英文防衛戰', gmj: '台灣麻將', gsud0: '數獨（入門）', gsud1: '數獨（超簡單）', gsud2: '數獨（簡單）', gsud3: '數獨（普通）', gsud4: '數獨（難）' };
 
   function slow() {
     try { return window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches; } catch (e) { return false; }
@@ -2482,8 +2502,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
 
   /* ---------- 遊戲 ---------- */
   var GB = $('gBoard'), GMSGEL = $('gMsg'), GHINT = $('gHint'), GFLAG = $('gFlag');
-  var GSEL = { g2048: $('selG2048'), gsnake: $('selGSnake'), gmatch: $('selGMatch'), gmine: $('selGMine'), gmole: $('selGMole'), gbat: $('selGBat'), gsud: $('selGSud'), gtetris: $('selGTetris'), gsol: $('selGSol'), gtank: $('selGTank'), gpac: $('selGPac'), glode: $('selGLode'), gword: $('selGWord') };
-  var GAME = { sel: 'g2048', sudLv: 3, solDraw: 1, best: { g2048: 0, gsnake: 0, gmatch: 0, gmine: 0, gmole: 0, gbat: 0, gtetris: 0, gsol: 0, gtank: 0, gpac: 0, glode: 0, gword: 0, gsud0: 0, gsud1: 0, gsud2: 0, gsud3: 0, gsud4: 0 } };
+  var GSEL = { g2048: $('selG2048'), gsnake: $('selGSnake'), gmatch: $('selGMatch'), gmine: $('selGMine'), gmole: $('selGMole'), gbat: $('selGBat'), gsud: $('selGSud'), gtetris: $('selGTetris'), gsol: $('selGSol'), gtank: $('selGTank'), gpac: $('selGPac'), glode: $('selGLode'), gword: $('selGWord'), gmj: $('selGMj') };
+  var GAME = { sel: 'g2048', sudLv: 3, solDraw: 1, best: { g2048: 0, gsnake: 0, gmatch: 0, gmine: 0, gmole: 0, gbat: 0, gtetris: 0, gsol: 0, gtank: 0, gpac: 0, glode: 0, gword: 0, gmj: 0, gsud0: 0, gsud1: 0, gsud2: 0, gsud3: 0, gsud4: 0 } };
 
   function gStats(list) {
     [1, 2, 3].forEach(function (i) {
@@ -6106,7 +6126,279 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     };
   })();
 
-  var GAMES = { g2048: G2048, gsnake: GSnake, gmatch: GMatch, gmine: GMine, gmole: GMole, gbat: GBat, gsud: GSudoku, gtetris: GTetris, gsol: GSolitaire, gtank: GTank, gpac: GPac, glode: GLode, gword: GWord };
+  /* ---------- 台灣麻將（簡化版：16 張、碰吃胡） ---------- */
+  var GMahjong = (function () {
+    var HONORS = ['東', '南', '西', '北', '中', '發', '白'];
+    var SUITS = ['萬', '筒', '條'];
+    var wall, hands, melds, piles, phase, lastTile, lastFrom, score, timers, root, aiRow, centerEl, handEl, actEl, over;
+    function tname(t) { return t < 27 ? (t % 9 + 1) + SUITS[Math.floor(t / 9)] : HONORS[t - 27]; }
+    function counts(hand) {
+      var c = new Array(34).fill(0);
+      hand.forEach(function (t) { c[t]++; });
+      return c;
+    }
+    function setsOk(c, need) {
+      if (!need) return c.every(function (n) { return !n; });
+      var i = 0;
+      while (i < 34 && !c[i]) i++;
+      if (i >= 34) return false;
+      if (c[i] >= 3) {
+        c[i] -= 3;
+        if (setsOk(c, need - 1)) { c[i] += 3; return true; }
+        c[i] += 3;
+      }
+      if (i < 27 && i % 9 <= 6 && c[i + 1] && c[i + 2]) {
+        c[i]--; c[i + 1]--; c[i + 2]--;
+        if (setsOk(c, need - 1)) { c[i]++; c[i + 1]++; c[i + 2]++; return true; }
+        c[i]++; c[i + 1]++; c[i + 2]++;
+      }
+      return false;
+    }
+    function canWin(hand, meldCount) {
+      var c = counts(hand), need = 5 - meldCount, i;
+      for (i = 0; i < 34; i++) {
+        if (c[i] >= 2) {
+          c[i] -= 2;
+          if (setsOk(c.slice(), need)) { c[i] += 2; return true; }
+          c[i] += 2;
+        }
+      }
+      return false;
+    }
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+    function tileEl(t, cls) {
+      var b = el('button', 'mj-tile ' + (cls || ''), null);
+      b.type = 'button';
+      b.textContent = tname(t);
+      if (t >= 27) b.classList.add('mj-honor');
+      else b.classList.add('mj-s' + Math.floor(t / 9));
+      return b;
+    }
+    function render() {
+      if (!root) return;
+      aiRow.innerHTML = '';
+      ['下家', '對家', '上家'].forEach(function (nm, k) {
+        var i = k + 1, box = el('div', 'mj-ai', aiRow);
+        el('div', 'mj-ai-name', box).textContent = nm + '（' + hands[i].length + ' 張）' +
+          (melds[i].length ? ' 碰吃 ' + melds[i].map(function (m) { return m.map(tname).join(''); }).join(' ') : '');
+        el('div', 'mj-pile', box).textContent = piles[i].map(tname).join(' ');
+      });
+      centerEl.innerHTML = '';
+      el('div', 'mj-wall', centerEl).textContent = '牌牆剩 ' + wall.length + ' 張';
+      if (lastTile !== null) {
+        var lt = tileEl(lastTile, 'mj-last');
+        lt.disabled = true;
+        centerEl.appendChild(lt);
+        el('div', 'mj-from', centerEl).textContent = ['你', '下家', '對家', '上家'][lastFrom] + ' 打出';
+      }
+      handEl.innerHTML = '';
+      melds[0].forEach(function (m) {
+        var g = el('span', 'mj-meld', handEl);
+        m.forEach(function (t) { var b = tileEl(t, 'mj-open'); b.disabled = true; g.appendChild(b); });
+      });
+      hands[0].slice().sort(function (a, b) { return a - b; }).forEach(function (t) {
+        var b = tileEl(t, '');
+        b.disabled = phase !== 'discard';
+        b.addEventListener('click', function () { playerDiscard(t); });
+        handEl.appendChild(b);
+      });
+      el('div', 'mj-pile mj-mypile', handEl).textContent = '你的捨牌：' + piles[0].map(tname).join(' ');
+      gStats([['分數', score], ['牌牆', wall.length], ['狀態', over ? '結束' : phase === 'discard' ? '請打牌' : phase === 'claim' ? '可碰吃胡' : '電腦思考中']]);
+    }
+    function actions(list) {
+      actEl.innerHTML = '';
+      list.forEach(function (a) {
+        var b = el('button', 'mj-act' + (a[2] ? ' mj-act-main' : ''), actEl);
+        b.type = 'button'; b.textContent = a[0];
+        b.addEventListener('click', a[1]);
+      });
+    }
+    function endGame(msg, pts) {
+      over = true; phase = 'over'; clearTimers();
+      score = pts;
+      if (pts > (GAME.best.gmj || 0)) { GAME.best.gmj = pts; save(); }
+      gBest('gmj');
+      gMsg(msg);
+      actions([['再來一局', function () { reset(); }, true]]);
+      render();
+    }
+    function playerWin(selfDraw) {
+      var pts = 300 + (selfDraw ? 100 : 0) + (melds[0].length ? 0 : 100);
+      sfx('win'); buzz(80); burst(26); bd('mj');
+      addXp(30);
+      endGame('🎉 胡牌了！' + (selfDraw ? '自摸 ' : '') + (melds[0].length ? '' : '門清 ') + '底 300' + (selfDraw ? '＋自摸 100' : '') + (melds[0].length ? '' : '＋門清 100') + '，共 ' + pts + ' 分', pts);
+    }
+    function afterDiscard(from) {
+      var t = lastTile, i;
+      if (from !== 0 && canWin(hands[0].concat([t]), melds[0].length)) { offerClaim(true); return; }
+      for (i = 1; i < 4; i++) {
+        if (i === from) continue;
+        if (canWin(hands[i].concat([t]), melds[i].length)) {
+          sfx('bad'); buzz(60);
+          endGame(['', '下家', '對家', '上家'][i] + ' 胡了你的牌（' + tname(t) + '），這局結束。按「新遊戲」再來。', score);
+          return;
+        }
+      }
+      if (from !== 0 && offerClaim(false)) return;
+      nextTurn((from + 1) % 4);
+    }
+    function chowOptions(t) {
+      var opts = [], c = counts(hands[0]);
+      if (t >= 27) return opts;
+      [[t - 2, t - 1], [t - 1, t + 1], [t + 1, t + 2]].forEach(function (p) {
+        if (p[0] < 0 || p[1] > 26) return;
+        if (Math.floor(p[0] / 9) !== Math.floor(t / 9) || Math.floor(p[1] / 9) !== Math.floor(t / 9)) return;
+        if (c[p[0]] && c[p[1]]) opts.push(p);
+      });
+      return opts;
+    }
+    function offerClaim(canRon) {
+      var t = lastTile, c = counts(hands[0]);
+      var canPong = c[t] >= 2;
+      var chows = lastFrom === 3 ? chowOptions(t) : [];
+      if (!canRon && !canPong && !chows.length) return false;
+      phase = 'claim';
+      var list = [];
+      if (canRon) list.push(['胡！', function () { hands[0].push(t); playerWin(false); }, true]);
+      if (canPong) list.push(['碰', function () {
+        var removed = 0;
+        hands[0] = hands[0].filter(function (x) { if (x === t && removed < 2) { removed++; return false; } return true; });
+        melds[0].push([t, t, t]);
+        piles[lastFrom].pop();
+        lastTile = null;
+        sfx('good'); buzz(30);
+        phase = 'discard';
+        gMsg('碰！請打一張牌');
+        actions([]);
+        render();
+      }]);
+      chows.forEach(function (p) {
+        list.push(['吃 ' + tname(p[0]) + tname(p[1]), function () {
+          p.forEach(function (x) { hands[0].splice(hands[0].indexOf(x), 1); });
+          melds[0].push([p[0], t, p[1]].sort(function (a, b) { return a - b; }));
+          piles[lastFrom].pop();
+          lastTile = null;
+          sfx('good'); buzz(30);
+          phase = 'discard';
+          gMsg('吃！請打一張牌');
+          actions([]);
+          render();
+        }]);
+      });
+      list.push(['過', function () {
+        actions([]);
+        nextTurn((lastFrom + 1) % 4);
+      }]);
+      actions(list);
+      gMsg('上家／電腦打出 ' + tname(t) + '，要碰吃胡嗎？');
+      render();
+      return true;
+    }
+    function nextTurn(i) {
+      if (over) return;
+      if (!wall.length) { endGame('牌牆摸完，流局。按「新遊戲」再來。', score); return; }
+      if (i === 0) {
+        var t = wall.pop();
+        hands[0].push(t);
+        lastTile = null;
+        phase = 'discard';
+        sfx('tap');
+        gMsg('摸到 ' + tname(t) + '，請打一張牌');
+        if (canWin(hands[0], melds[0].length)) {
+          actions([['自摸胡！', function () { playerWin(true); }, true]]);
+        } else actions([]);
+        render();
+        return;
+      }
+      phase = 'ai';
+      render();
+      later(function () { aiTurn(i); }, 700);
+    }
+    function aiDiscardChoice(hand) {
+      var c = counts(hand), best = hand[0], bestScore = 1e9;
+      hand.forEach(function (t) {
+        var v = c[t] * 10;
+        if (t < 27) {
+          if (t % 9 > 0) v += c[t - 1] * 4;
+          if (t % 9 < 8) v += c[t + 1] * 4;
+          if (t % 9 > 1) v += c[t - 2] * 2;
+          if (t % 9 < 7) v += c[t + 2] * 2;
+        }
+        v += Math.random() * 3;
+        if (v < bestScore) { bestScore = v; best = t; }
+      });
+      return best;
+    }
+    function aiTurn(i) {
+      if (over || !root) return;
+      if (!wall.length) { endGame('牌牆摸完，流局。按「新遊戲」再來。', score); return; }
+      hands[i].push(wall.pop());
+      if (canWin(hands[i], melds[i].length)) {
+        sfx('bad');
+        endGame(['', '下家', '對家', '上家'][i] + ' 自摸胡牌，這局結束。按「新遊戲」再來。', score);
+        return;
+      }
+      var t = aiDiscardChoice(hands[i]);
+      hands[i].splice(hands[i].indexOf(t), 1);
+      piles[i].push(t);
+      lastTile = t; lastFrom = i;
+      sfx('tap');
+      render();
+      later(function () { if (!over) afterDiscard(i); }, 450);
+    }
+    function playerDiscard(t) {
+      if (phase !== 'discard' || over) return;
+      hands[0].splice(hands[0].indexOf(t), 1);
+      piles[0].push(t);
+      lastTile = t; lastFrom = 0;
+      phase = 'ai';
+      actions([]);
+      sfx('tap');
+      render();
+      later(function () { if (!over) afterDiscard(0); }, 400);
+    }
+    function reset() {
+      clearTimers();
+      wall = [];
+      for (var t = 0; t < 34; t++) for (var k = 0; k < 4; k++) wall.push(t);
+      for (var i = wall.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1)), tmp = wall[i];
+        wall[i] = wall[j]; wall[j] = tmp;
+      }
+      hands = [[], [], [], []];
+      melds = [[], [], [], []];
+      piles = [[], [], [], []];
+      for (var n = 0; n < 16; n++) for (var p = 0; p < 4; p++) hands[p].push(wall.pop());
+      score = 0; over = false; lastTile = null; lastFrom = 0;
+      hands[0].push(wall.pop());
+      phase = 'discard';
+      gBest('gmj');
+      gMsg('新局開始，你先打牌（點一張手牌打出）');
+      if (canWin(hands[0], 0)) actions([['自摸胡！', function () { playerWin(true); }, true]]);
+      else actions([]);
+      render();
+    }
+    return {
+      hint: '台灣麻將 16 張：你對三家電腦，點手牌打出，可碰、可吃上家、可胡牌（簡化計分）',
+      mount: function () {
+        GB.classList.add('mj');
+        timers = [];
+        root = el('div', 'mj-root', GB);
+        aiRow = el('div', 'mj-ais', root);
+        centerEl = el('div', 'mj-center', root);
+        actEl = el('div', 'mj-actions', root);
+        handEl = el('div', 'mj-hand', root);
+        reset();
+      },
+      reset: reset,
+      stop: function () { clearTimers(); },
+      resume: function () { if (!over && phase === 'ai') later(function () { nextTurn((lastFrom + 1) % 4); }, 400); },
+      kill: function () { clearTimers(); root = null; GB.classList.remove('mj'); }
+    };
+  })();
+
+  var GAMES = { g2048: G2048, gsnake: GSnake, gmatch: GMatch, gmine: GMine, gmole: GMole, gbat: GBat, gsud: GSudoku, gtetris: GTetris, gsol: GSolitaire, gtank: GTank, gpac: GPac, glode: GLode, gword: GWord, gmj: GMahjong };
 
   function gSelect(id, keep) {
     if (!GAMES[id]) id = 'g2048';
@@ -6203,6 +6495,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       ['操作', '方向鍵／WASD 或左下方向鍵移動、爬梯、吊繩；右下「挖左／挖右」按鈕（鍵盤 Z／X）挖掉腳邊下方的磚。按方向開始。'],
       ['規則與計分', '共 4 張地圖輪替。金塊每塊 250 分，過關 +1000 分並獎勵一條命（共 5 條命起跳）。挖出的洞過幾秒會回復：守衛掉進洞會被困住並掉出金塊，洞回復時還在裡面會被埋（守衛被埋 +75 分，你被埋就少一條命）。守衛會找路追你、也會撿金塊，頭上有金點就是帶著金塊；被守衛抓到少一條命並重來這一關。站在守衛頭上不會被抓。鋼牆和石頭挖不動，只有磚牆能挖。'],
       ['小技巧', '挖洞要留退路，別把自己困在洞裡；把守衛引到同一層再挖洞困住，趁機去拿金塊。金塊收齊後出口在頂端，先確認梯子路線再衝。']
+    ],
+    gmj: [
+      ['目標', '台灣麻將 16 張：你和三家電腦（下家、對家、上家）輪流摸打，湊成 5 組面子（順子或刻子）加 1 對將，胡牌得分。'],
+      ['操作', '輪到你時點一張手牌打出。電腦打出的牌若能碰、吃（只能吃上家）或胡，畫面會出現按鈕，點「過」則繼續。摸到可胡的牌會出現「自摸胡！」按鈕。'],
+      ['規則與計分', '簡化計分：胡牌底 300 分，自摸 +100，門清（沒有碰吃）+100。電腦只會胡牌、不碰不吃；沒有槓牌與花牌。牌牆摸完沒人胡就是流局。'],
+      ['小技巧', '先打孤張字牌和邊張（1、9），保留中間的搭子；注意三家捨牌，避免放槍給電腦。']
     ],
     gword: [
       ['目標', '英文單字會從上方掉下來，在它碰到基地（紅色虛線）之前選出正確答案擊落它。共 3 條命，活得越久、答對越多分數越高。'],
