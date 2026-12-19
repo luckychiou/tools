@@ -2215,7 +2215,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       o.frequency.setValueAtTime(freq, t);
       if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(50, slide), t + dur);
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(vol || 0.14, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(Math.min(0.3, (vol || 0.14) * 1.7), t + 0.012);
       g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
       o.connect(g); g.connect(a.destination);
       o.start(t); o.stop(t + dur + 0.03);
@@ -2248,6 +2248,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     else if (k === 'drop') beep(220, 0, 0.1, 'triangle', 0.13, 110);
     else if (k === 'rotate') beep(587, 0, 0.05, 'triangle', 0.07, 880);
   }
+  function unlockAudio() {
+    var a = actx();
+    if (!a) return;
+    try {
+      if (a.state === 'suspended') a.resume();
+      var buf = a.createBuffer(1, 1, 22050), src = a.createBufferSource();
+      src.buffer = buf; src.connect(a.destination); src.start(0);
+    } catch (e) { /* 忽略 */ }
+  }
+  document.addEventListener('pointerdown', unlockAudio, true);
+  document.addEventListener('touchend', unlockAudio, true);
   function buzz(p) {
     try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) { /* 忽略 */ }
   }
@@ -2513,7 +2524,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       dir: function (d) {
         if (dead || !root) return;
         var before = score;
-        if (!move(d)) return;
+        if (!move(d)) { sfx('tap'); return; }
         sfx(score > before ? 'merge' : 'move');
         var hit2048 = false, i;
         for (i = 0; i < N * N; i++) if (g[i] >= 2048) hit2048 = true;
@@ -2622,6 +2633,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       dir: function (d) {
         if (dead || !cv) return;
         if ((d === 0 && dir === 2) || (d === 2 && dir === 0) || (d === 1 && dir === 3) || (d === 3 && dir === 1)) return;
+        if (d !== pend) sfx('move');
         pend = d;
         go();
       },
@@ -2710,10 +2722,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     }
     function tap(i) {
       if (busy || dead) return;
-      if (sel < 0) { sel = i; draw(); return; }
+      if (sel < 0) { sel = i; sfx('tap'); draw(); return; }
       if (sel === i) { sel = -1; draw(); return; }
       var a = sel, r1 = Math.floor(a / N), c1 = a % N, r2 = Math.floor(i / N), c2 = i % N;
-      if (Math.abs(r1 - r2) + Math.abs(c1 - c2) !== 1) { sel = i; draw(); return; }
+      if (Math.abs(r1 - r2) + Math.abs(c1 - c2) !== 1) { sel = i; sfx('tap'); draw(); return; }
       sel = -1;
       if (!wouldMatch(a, i)) {
         sfx('bad');
@@ -2957,7 +2969,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
         gMsg('打到炸彈，−20', 'lose');
         draw();
         return;
-      } else combo = 0;
+      } else { combo = 0; sfx('tap'); }
       draw();
     }
     return {
@@ -3253,7 +3265,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
         note[sel] = null;
         sfx(val[sel] && bad(sel) ? 'bad' : 'place');
       } else {
-        val[sel] = 0; note[sel] = null;
+        val[sel] = 0; note[sel] = null; sfx('tap');
       }
       if (!started) { started = true; begin(); }
       draw();
@@ -3264,7 +3276,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       }
     }
     function pick(i) {
-      sel = i;
+      sel = i; sfx('tap');
       if (!started) { started = true; begin(); }
       draw();
     }
@@ -4620,7 +4632,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       draw();
     }
     function startPlay() {
-      if (state === 'ready') { state = 'play'; gMsg(''); }
+      if (state === 'ready') { state = 'play'; gMsg(''); sfx('good'); }
     }
     function pressDir(dir, on) {
       var i = held.indexOf(dir);
@@ -4890,7 +4902,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
         if (dotsLeft <= 0) stageClear();
       }
       if (fruit && Math.abs(pac.x - fruit.x) < 0.6 && Math.abs(pac.y - fruit.y) < 0.6) {
-        addScore(fruit.pts);
+        addScore(fruit.pts); sfx('good'); buzz(15);
         gMsg(FRUITS[Math.min(FRUITS.length - 1, stage - 1)] + ' +' + fruit.pts + ' 分', 'win');
         fruit = null;
       }
@@ -5106,7 +5118,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     function setDir(d) {
       if (!pac) return;
       pac.want = d;
-      if (state === 'ready') { state = 'play'; gMsg(''); }
+      if (state === 'ready') { state = 'play'; gMsg(''); sfx('good'); }
     }
     function padBtn(cls, label, aria, dir) {
       var b = el('button', cls, null);
@@ -5710,7 +5722,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       draw();
     }
     function startPlay() {
-      if (state === 'ready') { state = 'play'; gMsg(''); }
+      if (state === 'ready') { state = 'play'; gMsg(''); sfx('good'); }
     }
     function pressDir(dir, on) {
       var i = held.indexOf(dir);
