@@ -445,7 +445,7 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
 <div class="app" lang="zh-Hant">
   <div class="top">
     <h1>工具</h1>
-    <span class="ver" id="verNo">v2026.12.20.1</span>
+    <span class="ver" id="verNo">v2026.12.20.2</span>
     <button type="button" class="chip" id="btnLv">Lv.1</button>
     <button type="button" class="chip" id="btnSfx" aria-pressed="true" aria-label="音效開關">🔊 音效</button>
     <div class="seg fsseg" id="fsSeg" role="group" aria-label="字體大小">
@@ -6580,6 +6580,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
   TABS.tool.tab.addEventListener('click', function () { showTab('tool'); save(); });
   TABS.game.tab.addEventListener('click', function () { showTab('game'); save(); });
   TABS.word.tab.addEventListener('click', function () { showTab('word'); save(); });
+  Object.keys(TOOLS).forEach(function (k) {
+    TOOLS[k].btn.addEventListener('click', function () { showTool(k); save(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.wsel button'), function (b) {
+    b.addEventListener('click', function () { wMode(b.getAttribute('data-m')); });
+  });
   Object.keys(GSEL).forEach(function (k) {
     GSEL[k].addEventListener('click', function () { gSelect(k); });
   });
@@ -6801,12 +6807,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
   if (saved && saved.tool) curTool = saved.tool;
   showTab(saved && saved.tab);
 
-  Object.keys(TOOLS).forEach(function (k) {
-    TOOLS[k].btn.addEventListener('click', function () { showTool(k); save(); });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('.wsel button'), function (b) {
-    b.addEventListener('click', function () { wMode(b.getAttribute('data-m')); });
-  });
   $('wAuto').addEventListener('click', function () {
     SPEAK.on = !SPEAK.on;
     $('wAuto').setAttribute('aria-pressed', String(SPEAK.on));
