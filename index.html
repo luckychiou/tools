@@ -625,6 +625,7 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
         <div class="gstat" id="gs3" hidden><span class="gk"></span><span class="gv"></span></div>
         <div class="gbtns">
           <button type="button" class="gbtn" id="gFlag" aria-pressed="false" hidden>插旗</button>
+          <button type="button" class="gbtn" id="gSfx" aria-pressed="true">🔊 音效</button>
           <button type="button" class="gbtn" id="gHelp">說明</button>
           <button type="button" class="gbtn" id="gFull">全螢幕</button>
           <button type="button" class="gbtn" id="gNew">新遊戲</button>
@@ -2261,6 +2262,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
   }
   document.addEventListener('pointerdown', unlockAudio, true);
   document.addEventListener('touchend', unlockAudio, true);
+  document.addEventListener('click', unlockAudio, true);
+  function syncSfxBtn() {
+    var label = (FX.sfx ? '🔊' : '🔇') + ' 音效';
+    var b1 = $('btnSfx'), b2 = $('gSfx');
+    if (b1) { b1.setAttribute('aria-pressed', String(FX.sfx)); b1.textContent = label; }
+    if (b2) { b2.setAttribute('aria-pressed', String(FX.sfx)); b2.textContent = label; }
+  }
   function buzz(p) {
     try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) { /* 忽略 */ }
   }
@@ -5922,6 +5930,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     $('gHelpBox').hidden = true;
     if (curTab === 'game') gResume();
   }
+  $('gSfx').addEventListener('click', function () {
+    FX.sfx = !FX.sfx;
+    syncSfxBtn();
+    if (FX.sfx) { unlockAudio(); sfx('good'); }
+    save();
+  });
   $('gHelp').addEventListener('click', gHelpShow);
   $('gHelpClose').addEventListener('click', gHelpHide);
   $('gHelpBox').addEventListener('click', function (e) { if (e.target === this) gHelpHide(); });
@@ -6126,8 +6140,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     if (['md', 'lg', 'xl'].indexOf(saved.fx.fs) >= 0) FX.fs = saved.fx.fs;
   }
   setFs(FX.fs, true);
-  $('btnSfx').setAttribute('aria-pressed', String(FX.sfx));
-  $('btnSfx').textContent = (FX.sfx ? '🔊' : '🔇') + ' 音效';
+  syncSfxBtn();
   lvShow();
   if (saved && saved.game) {
     if (saved.game.best) Object.keys(GAME.best).forEach(function (k) {
@@ -6296,9 +6309,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
   });
   $('btnSfx').addEventListener('click', function () {
     FX.sfx = !FX.sfx;
-    $('btnSfx').setAttribute('aria-pressed', String(FX.sfx));
-    $('btnSfx').textContent = (FX.sfx ? '🔊' : '🔇') + ' 音效';
-    if (FX.sfx) sfx('good');
+    syncSfxBtn();
+    if (FX.sfx) { unlockAudio(); sfx('good'); }
     save();
   });
   $('btnLv').addEventListener('click', function () { lvFill(); $('lvOvl').hidden = false; sfx('tap'); });
