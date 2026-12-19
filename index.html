@@ -5870,7 +5870,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       var small = el('small', null, chip);
       small.textContent = en2zh ? w[1] + ' ' + w[5] : '選出英文';
       var c = { i: i, en2zh: en2zh, x: 18 + Math.random() * 64, y: -34,
-        speed: 34 + level * 5 + Math.random() * 10, el: chip };
+        speed: 20 + level * 3 + Math.random() * 6, el: chip };
       chip.style.left = c.x + '%';
       chip.style.top = c.y + 'px';
       chips.push(c);
@@ -5959,7 +5959,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     function update(dt) {
       if (state !== 'play') return;
       spawnT -= dt;
-      var interval = Math.max(0.85, 1.9 - level * 0.14);
+      var interval = Math.max(1.2, 2.6 - level * 0.16);
       if (spawnT <= 0 && chips.length < 4) { spawn(); spawnT = interval; }
       var H = field.clientHeight || 360, line = H - 30;
       for (var k = chips.length - 1; k >= 0; k--) {
