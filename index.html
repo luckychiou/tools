@@ -203,6 +203,13 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
 .gmsg{margin:10px 0 0;min-height:20px;text-align:center;font-size:calc(14px*var(--fs));font-weight:600;color:var(--muted)}
 .gmsg.win{color:var(--accent)} .gmsg.lose{color:var(--err)}
 .ghint{margin:12px 2px 0;font-size:calc(13px*var(--fs));line-height:1.5;color:var(--muted)}
+.ghelp{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.ghelp[hidden]{display:none}
+.ghelp-card{background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:16px;max-width:560px;width:100%;max-height:88dvh;display:flex;flex-direction:column;overflow:hidden}
+.ghelp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 10px;font-weight:700;font-size:calc(17px*var(--fs))}
+.ghelp-body{overflow-y:auto;padding:0 16px 16px;-webkit-overflow-scrolling:touch}
+.ghelp-h{margin:14px 0 4px;font-size:calc(14px*var(--fs));color:var(--accent)}
+.ghelp-p{margin:0;font-size:calc(14px*var(--fs));line-height:1.65;color:var(--ink)}
 
 /* 2048 */
 .b2048{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:6px;width:100%;height:100%;padding:6px;border-radius:12px;background:var(--seg)}
@@ -618,12 +625,19 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
         <div class="gstat" id="gs3" hidden><span class="gk"></span><span class="gv"></span></div>
         <div class="gbtns">
           <button type="button" class="gbtn" id="gFlag" aria-pressed="false" hidden>插旗</button>
+          <button type="button" class="gbtn" id="gHelp">說明</button>
           <button type="button" class="gbtn" id="gFull">全螢幕</button>
           <button type="button" class="gbtn" id="gNew">新遊戲</button>
         </div>
       </div>
       <div class="gboard" id="gBoard"></div>
       <p class="gmsg" id="gMsg"></p>
+      <div class="ghelp" id="gHelpBox" hidden>
+        <div class="ghelp-card" role="dialog" aria-modal="true" aria-labelledby="gHelpTitle">
+          <div class="ghelp-head"><span id="gHelpTitle"></span><button type="button" class="gbtn" id="gHelpClose">關閉</button></div>
+          <div class="ghelp-body" id="gHelpBody"></div>
+        </div>
+      </div>
     </div>
     <p class="ghint" id="gHint"></p>
   </div>
@@ -5802,6 +5816,101 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
   }
   function gStop() { var G = GAMES && GAMES[GAME.sel]; if (G && G.stop) G.stop(); }
   function gResume() { var G = GAMES && GAMES[GAME.sel]; if (G && G.resume) G.resume(); }
+  /* ----- 遊戲詳細說明 ----- */
+  var GHELP = {
+    g2048: [
+      ['目標', '在 4×4 盤面上把數字不斷合併，湊出 2048。湊到之後還可以繼續挑戰更大的數字。'],
+      ['操作', '手機在盤面上滑動（上／下／左／右）；電腦用方向鍵或 WASD。'],
+      ['規則與計分', '每次移動，所有方塊一起往該方向滑到底；兩個相同數字相撞會合併成兩倍（例如 2＋2＝4），合併出的數字就是得分。每次有效移動後，空格會隨機出現一個新方塊（大多是 2，偶爾是 4）。盤面填滿、且上下左右都沒有相同數字可合併時遊戲結束。'],
+      ['小技巧', '把最大的數字固定在一個角落，只往兩個方向移動，避免大數字被小數字卡住。']
+    ],
+    gsnake: [
+      ['目標', '控制蛇吃掉橘色圓點，越吃越長、速度越快，活得越久分數越高。'],
+      ['操作', '手機滑動決定方向；電腦用方向鍵或 WASD。蛇不能直接回頭（往右時按左無效）。'],
+      ['規則與計分', '盤面 17×17。吃到一個圓點得 10 分、身體長一節、速度加快一點，新的圓點會隨機出現在空格。撞到牆壁或咬到自己的身體就結束。'],
+      ['小技巧', '身體變長後先想好繞圈的路線，不要鑽進死巷；貼著牆走比較不容易把自己圍住。']
+    ],
+    gmatch: [
+      ['目標', '在 30 步內盡量消除圖案，衝高分。'],
+      ['操作', '點一個方塊，再點它上下左右相鄰的方塊，兩者交換位置。'],
+      ['規則與計分', '盤面 8×8、共 6 種圖案。交換後若連成 3 個以上相同圖案（橫或直）就會消除，上方方塊掉下來補位；補位後又連成叫「連鎖」。每消除一格得 10 分，再乘上連鎖倍數（連鎖 ×2 就是兩倍分）。交換後沒連成會自動換回來，不扣步數。30 步用完結算分數。'],
+      ['小技巧', '優先做 4 連、5 連和連鎖，消得越多、分數倍數越高；先看盤面下方，消除下方比較容易引發連鎖。']
+    ],
+    gmine: [
+      ['目標', '找出全部 10 顆地雷的位置，把其他格子全部打開。'],
+      ['操作', '點格子打開；長按格子插旗標記地雷，或先按上方「插旗」按鈕再點格子。按著已開啟的數字不放，可以偷看周圍哪幾格是地雷，放開就藏回去。'],
+      ['規則與計分', '盤面 9×9、共 10 顆地雷，第一下點的格子保證安全。打開的數字代表周圍 8 格裡有幾顆地雷；數字是 0 的區域會自動整片打開。踩到地雷就結束；把非地雷格全部打開就獲勝，計時越短越好。左上「地雷」顯示還剩幾顆沒插旗。'],
+      ['小技巧', '先從數字 1 旁邊推理：若它周圍只剩一個未開格，那格必是地雷。卡住時用偷看功能確認，但別太依賴。']
+    ],
+    gmole: [
+      ['目標', '30 秒內盡量打中冒出來的地鼠，衝高分。'],
+      ['操作', '地鼠冒出來就點它那一格。'],
+      ['規則與計分', '3×3 共 9 個洞。打中一隻得 10 分；連續打中會累積連擊，每 5 連擊分數倍率 +1 倍，最高 3 倍（一隻 30 分）。深色的是炸彈，打到扣 20 分且連擊歸零；點到空格連擊也會歸零。時間到結算。'],
+      ['小技巧', '眼睛看整個盤面不要盯單一格；寧可慢半拍看清楚是不是炸彈，也不要亂點斷連擊。']
+    ],
+    gbat: [
+      ['目標', '一局 10 球，抓準揮棒時機，盡量打出全壘打。'],
+      ['操作', '球從上方往下飛，進入綠色好球帶時點畫面（或按空白鍵）揮棒。'],
+      ['規則與計分', '越接近好球帶中線打得越遠：正中是全壘打 +100 分，接近中線是安打 +40 分，偏一點是界外球 +5 分，太早或太慢揮棒就揮空 0 分。10 球打完結算總分與全壘打數。'],
+      ['小技巧', '盯著球快到綠色區域下緣附近再揮；每球速度略有不同，別用固定節奏。']
+    ],
+    gsud: [
+      ['目標', '把 9×9 盤面填滿 1～9，使每一列、每一行、每個 3×3 宮都不重複。'],
+      ['操作', '先點一個空格，再按下方數字填入；同一個數字再按一次可以清掉。按上方「筆記」按鈕後，填的數字會變成小字的候選筆記，再按一次取消筆記模式。鍵盤可以直接按 1～9。'],
+      ['規則與計分', '難度共五級：入門（給 58 個數字）、超簡單（50）、簡單（42）、普通（34）、難（28），給的數字越少越難，難度按鈕在盤面上方。填入與同列／行／宮重複的數字會變紅色提醒。全部填對就完成，計時越短越好，每個難度分開記最快紀錄。'],
+      ['小技巧', '先找只缺一兩個數字的列、行、宮；不確定時用筆記記候選，排除法慢慢縮小。']
+    ],
+    gtetris: [
+      ['目標', '堆疊落下的方塊，湊滿整行消除，活得越久分數越高。'],
+      ['操作', '左右滑動或 ←→ 移動，↑ 或點一下畫面旋轉，↓ 加速落下，空白鍵或快速下滑直接落到底。右側會顯示下一個方塊。'],
+      ['規則與計分', '盤面 10×20，共 7 種方塊。一次消 1／2／3／4 行分別得 100／300／500／800 分，再乘上等級；按 ↓ 每落一格 +1 分，空白鍵直落每格 +2 分。每消 10 行升一級，方塊掉得更快。方塊堆到頂就結束。'],
+      ['小技巧', '保持盤面平整、留一條直井等長條（I 型）一次消四行（Tetris）分數最高；先看右側下一個方塊再決定放哪。']
+    ],
+    gsol: [
+      ['目標', '把 52 張牌依花色由 A 到 K 全部收進右上四個收牌區。'],
+      ['操作', '點一張牌選起來（可選一整疊），再點要放的位置；已選的單張牌再點一次會自動找位置（優先收牌區）。點左上牌堆翻牌，翻完可以再翻一輪。下方有復原、提示、自動收按鈕，抽牌可切換抽 1 張／抽 3 張。'],
+      ['規則與計分', '桌面七列，牌要紅黑交替、由大到小疊（例如黑 7 上面放紅 6）；空列只能放 K。收牌區同花色由 A 往上收。蓋著的牌在它上面的牌移走後會自動翻開。完成計時，越快越好，步數與時間都顯示在上方。'],
+      ['小技巧', '優先翻開蓋著的牌；不要太早把牌收進收牌區，有時留在桌面當墊子比較好接。卡住就按提示。']
+    ],
+    gtank: [
+      ['目標', '保護底部中央的老鷹基地，消滅每一關的全部敵軍坦克。'],
+      ['操作', '方向鍵／WASD 或左下方向鍵移動，空白鍵或右下「開火」射擊。按方向或開火開始。'],
+      ['規則與計分', '共 5 張地圖輪替，敵軍數量隨關卡增加。敵軍有四種：一般、快速、連射、裝甲（要打 3 發），分數 100～400。磚牆可打掉，鋼牆要火力 Lv.3 才打得穿；水面擋路但子彈可穿過，樹林可以躲藏。閃紅的敵軍被打掉會掉道具，吃到生效：⭐火力升級（Lv.1 雙發子彈）、🛡️生命 +1、🔰護盾無敵、💣全屏爆破、⏰敵軍凍結、🧱基地變鋼牆。基地被打掉或生命用完就結束；過關 +500 分。'],
+      ['小技巧', '先守基地附近再往外打；看到閃紅敵軍優先打，道具很有用。自己的子彈也能打掉基地周圍的磚，開火前看清楚。']
+    ],
+    gpac: [
+      ['目標', '吃完迷宮裡全部豆子過關，同時避開四隻鬼。'],
+      ['操作', '方向鍵／WASD、滑動或下方方向鍵移動，按方向開始。轉彎可以提前按，小精靈到路口會自動轉。'],
+      ['規則與計分', '豆子每顆 10 分，四個角落的大力丸 50 分。吃大力丸後鬼變藍逃跑，可以反吃鬼：連吃第 1～4 隻得 200／400／800／1600 分；鬼閃白表示快恢復了。被吃掉的鬼只剩眼睛，會跑回鬼屋復活。吃到第 60 與第 130 顆豆子時，迷宮中央會出現水果，限時吃掉加分。10000 分獎勵一條命，共 3 條命；關卡越後面鬼越快、大力丸時間越短。'],
+      ['小技巧', '四隻鬼個性不同：紅鬼直追你、粉鬼堵你前方、青鬼包抄、橘鬼靠近就退開。被追時往大力丸方向跑；大力丸留到鬼靠近再吃，反吃機會最大。']
+    ],
+    glode: [
+      ['目標', '收集關卡裡全部金塊，再爬到頂端出口過關。'],
+      ['操作', '方向鍵／WASD 或左下方向鍵移動、爬梯、吊繩；右下「挖左／挖右」按鈕（鍵盤 Z／X）挖掉腳邊下方的磚。按方向開始。'],
+      ['規則與計分', '共 4 張地圖輪替。金塊每塊 250 分，過關 +1000 分並獎勵一條命（共 5 條命起跳）。挖出的洞過幾秒會回復：守衛掉進洞會被困住並掉出金塊，洞回復時還在裡面會被埋（守衛被埋 +75 分，你被埋就少一條命）。守衛會找路追你、也會撿金塊，頭上有金點就是帶著金塊；被守衛抓到少一條命並重來這一關。站在守衛頭上不會被抓。鋼牆和石頭挖不動，只有磚牆能挖。'],
+      ['小技巧', '挖洞要留退路，別把自己困在洞裡；把守衛引到同一層再挖洞困住，趁機去拿金塊。金塊收齊後出口在頂端，先確認梯子路線再衝。']
+    ]
+  };
+  function gHelpShow() {
+    var id = GAME.sel, secs = GHELP[id];
+    if (!secs) return;
+    $('gHelpTitle').textContent = (GNAME[id] || '') + '・詳細說明';
+    var body = $('gHelpBody');
+    body.innerHTML = '';
+    secs.forEach(function (sec) {
+      var h = el('h4', 'ghelp-h', body); h.textContent = sec[0];
+      var p = el('p', 'ghelp-p', body); p.textContent = sec[1];
+    });
+    $('gHelpBox').hidden = false;
+    gStop();
+  }
+  function gHelpHide() {
+    $('gHelpBox').hidden = true;
+    if (curTab === 'game') gResume();
+  }
+  $('gHelp').addEventListener('click', gHelpShow);
+  $('gHelpClose').addEventListener('click', gHelpHide);
+  $('gHelpBox').addEventListener('click', function (e) { if (e.target === this) gHelpHide(); });
 
   var GNEWBTN = $('gNew');
   function fsLabel() {
