@@ -369,7 +369,7 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
 .mj-ais{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
 .mj-ai{background:var(--field);border:1px solid var(--field-rule);border-radius:10px;padding:6px;min-height:64px}
 .mj-ai-name{font-size:calc(12.5px*var(--fs));font-weight:700;color:var(--ink)}
-.mj-pile{font-size:calc(11.5px*var(--fs));color:var(--muted);line-height:1.5;word-break:break-all}
+.mj-pile{font-size:calc(20px*var(--fs));color:var(--ink);line-height:1.35;word-break:break-all}
 .mj-center{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0;min-height:52px}
 .mj-wall{font-size:calc(13px*var(--fs));color:var(--muted);font-weight:600}
 .mj-from{font-size:calc(13px*var(--fs));color:var(--muted)}
@@ -377,12 +377,12 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
 .mj-act{min-height:44px;padding:8px 22px;border:1.5px solid var(--accent);border-radius:12px;background:var(--field);color:var(--accent);font-size:calc(17px*var(--fs));font-weight:800;cursor:pointer}
 .mj-act-main{background:var(--accent);color:var(--card)}
 .mj-hand{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
-.mj-tile{min-width:44px;min-height:56px;padding:4px 2px;border:1.5px solid var(--field-rule);border-bottom-width:4px;border-radius:8px;background:var(--card);color:var(--ink);font-size:calc(16px*var(--fs));font-weight:800;cursor:pointer;touch-action:manipulation}
+.mj-tile{min-width:46px;min-height:62px;padding:2px;border:1.5px solid #b9c4ba;border-bottom:6px solid #2e7d5b;border-radius:8px;background:linear-gradient(180deg,#fffdf4,#f3ecd8);color:var(--ink);font-size:calc(36px*var(--fs));line-height:1.15;cursor:pointer;touch-action:manipulation;box-shadow:0 2px 4px rgba(0,0,0,.18)}
 .mj-tile:disabled{opacity:.85;cursor:default}
-.mj-s0{color:#b03a2e}.mj-s1{color:#1d5fa8}.mj-s2{color:#1e7a3c}.mj-honor{color:var(--ink)}
-.mj-last{min-width:52px;min-height:66px;font-size:calc(19px*var(--fs));border-color:var(--accent)}
+.mj-s0{color:#243b8f}.mj-s1{color:#1d5fa8}.mj-s2{color:#1e7a3c}.mj-honor{color:#222}.mj-red{color:#c0272d}.mj-green{color:#1e7a3c}
+.mj-last{min-width:56px;min-height:74px;font-size:calc(44px*var(--fs));border-color:var(--accent)}
 .mj-meld{display:inline-flex;gap:2px;margin-right:8px}
-.mj-open{min-width:36px;min-height:46px;font-size:calc(13px*var(--fs));background:var(--field)}
+.mj-open{min-width:38px;min-height:52px;font-size:calc(30px*var(--fs))}
 .mj-mypile{width:100%;text-align:center;margin-top:6px}
 .wdef-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .wdef-opt{min-height:60px;padding:8px 10px;border:1.5px solid var(--field-rule);border-radius:12px;background:var(--field);color:var(--ink);font-size:calc(18px*var(--fs));font-weight:600;cursor:pointer;touch-action:manipulation}
@@ -445,7 +445,7 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
 <div class="app" lang="zh-Hant">
   <div class="top">
     <h1>工具</h1>
-    <span class="ver" id="verNo">v2026.12.20.5</span>
+    <span class="ver" id="verNo">v2026.12.20.6</span>
     <button type="button" class="chip" id="btnLv">Lv.1</button>
     <button type="button" class="chip" id="btnSfx" aria-pressed="true" aria-label="音效開關">🔊 音效</button>
     <div class="seg fsseg" id="fsSeg" role="group" aria-label="字體大小">
@@ -6134,6 +6134,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     var SUITS = ['萬', '筒', '條'];
     var wall, hands, melds, piles, phase, lastTile, lastFrom, score, timers = [], root, aiRow, centerEl, handEl, actEl, over;
     function tname(t) { return t < 27 ? (t % 9 + 1) + SUITS[Math.floor(t / 9)] : HONORS[t - 27]; }
+    function tglyph(t) {
+      var cp;
+      if (t < 9) cp = 0x1F007 + t;            // 一萬～九萬
+      else if (t < 18) cp = 0x1F019 + (t - 9); // 一筒～九筒
+      else if (t < 27) cp = 0x1F010 + (t - 18); // 一條～九條
+      else cp = [0x1F000, 0x1F001, 0x1F002, 0x1F003, 0x1F004, 0x1F005, 0x1F006][t - 27];
+      return String.fromCodePoint(cp);
+    }
     function counts(hand) {
       var c = new Array(34).fill(0);
       hand.forEach(function (t) { c[t]++; });
@@ -6177,8 +6185,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     function tileEl(t, cls) {
       var b = el('button', 'mj-tile ' + (cls || ''), null);
       b.type = 'button';
-      b.textContent = tname(t);
-      if (t >= 27) b.classList.add('mj-honor');
+      b.textContent = tglyph(t);
+      b.title = tname(t);
+      b.setAttribute('aria-label', tname(t));
+      if (t === 31) b.classList.add('mj-red');
+      else if (t === 32) b.classList.add('mj-green');
+      else if (t >= 27) b.classList.add('mj-honor');
       else b.classList.add('mj-s' + Math.floor(t / 9));
       return b;
     }
@@ -6189,7 +6201,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
         var i = k + 1, box = el('div', 'mj-ai', aiRow);
         el('div', 'mj-ai-name', box).textContent = nm + '（' + hands[i].length + ' 張）' +
           (melds[i].length ? ' 碰吃 ' + melds[i].map(function (m) { return m.map(tname).join(''); }).join(' ') : '');
-        el('div', 'mj-pile', box).textContent = piles[i].map(tname).join(' ');
+        el('div', 'mj-pile', box).textContent = piles[i].map(tglyph).join(' ');
       });
       centerEl.innerHTML = '';
       el('div', 'mj-wall', centerEl).textContent = '牌牆剩 ' + wall.length + ' 張';
@@ -6210,7 +6222,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
         b.addEventListener('click', function () { playerDiscard(t); });
         handEl.appendChild(b);
       });
-      el('div', 'mj-pile mj-mypile', handEl).textContent = '你的捨牌：' + piles[0].map(tname).join(' ');
+      el('div', 'mj-pile mj-mypile', handEl).textContent = '你的捨牌：' + piles[0].map(tglyph).join(' ');
       gStats([['分數', score], ['牌牆', wall.length], ['狀態', over ? '結束' : phase === 'discard' ? '請打牌' : phase === 'claim' ? '可碰吃胡' : phase === 'wait' ? '按按鈕繼續' : '電腦思考中']]);
     }
     function actions(list) {
