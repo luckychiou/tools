@@ -422,6 +422,34 @@ h1{background:linear-gradient(90deg,#F97316,#E63E7B,#7C3AED,#2563EB);-webkit-bac
 .mj-mypile{color:#FFF7E0;font-weight:700}
 .mj-act{background:#FFF7E0;border:2.5px solid #F97316;color:#C2410C;box-shadow:0 3px 8px rgba(0,0,0,.3)}
 .mj-act-main{background:linear-gradient(90deg,#BE123C,#C2410C,#B45309);border:0;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+/* ===== 整體 GUI 鮮艷化 ===== */
+body{background:linear-gradient(160deg,#FFECB3 0%,#BBDEFB 40%,#F8BBD0 75%,#D1C4E9 100%)}
+.card{background:linear-gradient(170deg,#FFFFFF,#FFF8E1);border:2.5px solid #FF8F00;box-shadow:0 6px 18px rgba(230,81,0,.25)}
+.tabbar{background:linear-gradient(90deg,#FFE082,#F8BBD0,#BBDEFB);border:2px solid #F06292;padding:4px}
+.tab{color:#4A148C;font-weight:800}
+.tab[aria-selected="true"]{background:linear-gradient(90deg,#D81B60,#6A1B9A);color:#fff;box-shadow:0 4px 12px rgba(216,27,96,.5)}
+.seg{background:linear-gradient(90deg,#C5CAE9,#B2DFDB);border:2px solid #5E35B1;padding:3px}
+.seg button{color:#311B92;font-weight:800}
+.seg button[aria-pressed="true"]{background:linear-gradient(90deg,#1565C0,#00838F);color:#fff;box-shadow:0 3px 10px rgba(21,101,192,.5)}
+input,select{background:#FFFDE7!important;border:2px solid #FF8F00!important;color:#3E2723;font-weight:700}
+button{font-weight:800}
+.gbtn{background:linear-gradient(135deg,#00A676,#1565C0);box-shadow:0 3px 10px rgba(0,166,118,.45)}
+.chip{background:linear-gradient(135deg,#FFCC80,#F48FB1);border:2px solid #D81B60;color:#4A148C}
+.res,.result{background:linear-gradient(160deg,#E8F5E9,#FFF8E1);border:2.5px solid #00A676}
+h2,h3{color:#6A1B9A}
+.gstats{color:#4A148C;font-weight:800}
+.gmsg{color:#BF360C;font-weight:800}
+.wcard,.word-card{background:linear-gradient(160deg,#E3F2FD,#FCE4EC);border:2.5px solid #7B1FA2}
+@media (prefers-color-scheme:dark){
+  body{background:linear-gradient(160deg,#1A237E 0%,#311B92 45%,#4A148C 75%,#880E4F 100%)}
+  .card{background:linear-gradient(170deg,#283593,#4527A0);border-color:#FFD600;color:#FFF8E1}
+  .tab{color:#FFE082}
+  .seg button{color:#E1F5FE}
+  input,select{background:#1A237E!important;border-color:#FFD600!important;color:#FFF8E1}
+  h2,h3{color:#FFD54F}
+  .gstats{color:#B3E5FC}.gmsg{color:#FFCC80}
+}
+
 
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){--paper:#0D1430;--card:#1A2350;--ink:#F2F5FF;--muted:#B9C4E8;--rule:#3D4A8A;--field:#141C42;--field-rule:#46539A;--accent:#2EE6A8;--seg:#26306B;--res:#123B2E;--res-rule:#1F6B4A}
@@ -494,7 +522,7 @@ h1{background:linear-gradient(90deg,#F97316,#E63E7B,#7C3AED,#2563EB);-webkit-bac
 <div class="app" lang="zh-Hant">
   <div class="top">
     <h1>工具</h1>
-    <span class="ver" id="verNo">v2026.12.20.13</span>
+    <span class="ver" id="verNo">v2026.12.20.14</span>
     <button type="button" class="chip" id="btnLv">Lv.1</button>
     <button type="button" class="chip" id="btnSfx" aria-pressed="true" aria-label="音效開關">🔊 音效</button>
     <div class="seg fsseg" id="fsSeg" role="group" aria-label="字體大小">
