@@ -525,7 +525,7 @@ h2,h3{color:#6A1B9A}
 <div class="app" lang="zh-Hant">
   <div class="top">
     <h1>工具</h1>
-    <span class="ver" id="verNo">v2026.12.20.18</span>
+    <span class="ver" id="verNo">v2026.12.20.19</span>
     <button type="button" class="chip" id="btnLv">Lv.1</button>
     <button type="button" class="chip" id="btnSfx" aria-pressed="true" aria-label="音效開關">🔊 音效</button>
     <div class="seg fsseg" id="fsSeg" role="group" aria-label="字體大小">
@@ -533,9 +533,9 @@ h2,h3{color:#6A1B9A}
     </div>
   </div>
   <div class="tabs" role="tablist" aria-label="功能切換">
-    <button type="button" class="tab" role="tab" id="tabTool" aria-controls="panelTool" aria-selected="true">工具</button>
-    <button type="button" class="tab" role="tab" id="tabGame" aria-controls="panelGame" aria-selected="false">遊戲</button>
+    <button type="button" class="tab" role="tab" id="tabGame" aria-controls="panelGame" aria-selected="true">遊戲</button>
     <button type="button" class="tab" role="tab" id="tabWord" aria-controls="panelWord" aria-selected="false">英文單字</button>
+    <button type="button" class="tab" role="tab" id="tabTool" aria-controls="panelTool" aria-selected="false">工具</button>
   </div>
 
   <div id="panelTool" role="tabpanel" aria-labelledby="tabTool">
@@ -2332,7 +2332,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
   }
   function showTab(name) {
     if (TOOLS[name]) { curTool = name; name = 'tool'; }
-    curTab = TABS[name] ? name : 'tool';
+    curTab = TABS[name] ? name : 'game';
     Object.keys(TABS).forEach(function (k) {
       TABS[k].tab.setAttribute('aria-selected', String(k === curTab));
       TABS[k].panel.hidden = k !== curTab;
