@@ -445,7 +445,7 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
 <div class="app" lang="zh-Hant">
   <div class="top">
     <h1>工具</h1>
-    <span class="ver" id="verNo">v2026.12.20.4</span>
+    <span class="ver" id="verNo">v2026.12.20.5</span>
     <button type="button" class="chip" id="btnLv">Lv.1</button>
     <button type="button" class="chip" id="btnSfx" aria-pressed="true" aria-label="音效開關">🔊 音效</button>
     <div class="seg fsseg" id="fsSeg" role="group" aria-label="字體大小">
@@ -6168,6 +6168,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       return false;
     }
     function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function waitNext(label, fn) {
+      phase = 'wait';
+      actions([[label, function () { actions([]); fn(); }, true]]);
+      render();
+    }
     function clearTimers() { timers.forEach(clearTimeout); timers = []; }
     function tileEl(t, cls) {
       var b = el('button', 'mj-tile ' + (cls || ''), null);
@@ -6206,7 +6211,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
         handEl.appendChild(b);
       });
       el('div', 'mj-pile mj-mypile', handEl).textContent = '你的捨牌：' + piles[0].map(tname).join(' ');
-      gStats([['分數', score], ['牌牆', wall.length], ['狀態', over ? '結束' : phase === 'discard' ? '請打牌' : phase === 'claim' ? '可碰吃胡' : '電腦思考中']]);
+      gStats([['分數', score], ['牌牆', wall.length], ['狀態', over ? '結束' : phase === 'discard' ? '請打牌' : phase === 'claim' ? '可碰吃胡' : phase === 'wait' ? '按按鈕繼續' : '電腦思考中']]);
     }
     function actions(list) {
       actEl.innerHTML = '';
@@ -6315,7 +6320,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       }
       phase = 'ai';
       render();
-      later(function () { aiTurn(i); }, 1600);
+      waitNext('▶ ' + ['你', '下家', '對家', '上家'][i] + '出牌', function () { if (!over) aiTurn(i); });
     }
     function aiDiscardChoice(hand) {
       var c = counts(hand), best = hand[0], bestScore = 1e9;
@@ -6347,7 +6352,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       lastTile = t; lastFrom = i;
       sfx('tap');
       render();
-      later(function () { if (!over) afterDiscard(i); }, 1000);
+      later(function () { if (!over) afterDiscard(i); }, 600);
     }
     function playerDiscard(t) {
       if (phase !== 'discard' || over) return;
@@ -6358,7 +6363,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       actions([]);
       sfx('tap');
       render();
-      later(function () { if (!over) afterDiscard(0); }, 700);
+      later(function () { if (!over) afterDiscard(0); }, 400);
     }
     function reset() {
       clearTimers();
@@ -6382,7 +6387,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       render();
     }
     return {
-      hint: '台灣麻將 16 張：你對三家電腦，點手牌打出，可碰、可吃上家、可胡牌（簡化計分）',
+      hint: '台灣麻將 16 張：你對三家電腦，點手牌打出，按「▶」換下一家，可碰、可吃上家、可胡牌（簡化計分）',
       mount: function () {
         GB.classList.add('mj');
         timers = [];
@@ -6500,7 +6505,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     ],
     gmj: [
       ['目標', '台灣麻將 16 張：你和三家電腦（下家、對家、上家）輪流摸打，湊成 5 組面子（順子或刻子）加 1 對將，胡牌得分。'],
-      ['操作', '輪到你時點一張手牌打出。電腦打出的牌若能碰、吃（只能吃上家）或胡，畫面會出現按鈕，點「過」則繼續。摸到可胡的牌會出現「自摸胡！」按鈕。'],
+      ['操作', '輪到你時點一張手牌打出。每一家出牌前都要按一下「▶ 下一家出牌」才會換下一家，讓你看清楚每張捨牌。電腦打出的牌若能碰、吃（只能吃上家）或胡，畫面會出現按鈕，點「過」則繼續。摸到可胡的牌會出現「自摸胡！」按鈕。'],
       ['規則與計分', '簡化計分：胡牌底 300 分，自摸 +100，門清（沒有碰吃）+100。電腦只會胡牌、不碰不吃；沒有槓牌與花牌。牌牆摸完沒人胡就是流局。'],
       ['小技巧', '先打孤張字牌和邊張（1、9），保留中間的搭子；注意三家捨牌，避免放槍給電腦。']
     ],
