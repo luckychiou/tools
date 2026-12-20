@@ -445,7 +445,7 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
 <div class="app" lang="zh-Hant">
   <div class="top">
     <h1>工具</h1>
-    <span class="ver" id="verNo">v2026.12.20.3</span>
+    <span class="ver" id="verNo">v2026.12.20.4</span>
     <button type="button" class="chip" id="btnLv">Lv.1</button>
     <button type="button" class="chip" id="btnSfx" aria-pressed="true" aria-label="音效開關">🔊 音效</button>
     <div class="seg fsseg" id="fsSeg" role="group" aria-label="字體大小">
@@ -6132,7 +6132,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
   var GMahjong = (function () {
     var HONORS = ['東', '南', '西', '北', '中', '發', '白'];
     var SUITS = ['萬', '筒', '條'];
-    var wall, hands, melds, piles, phase, lastTile, lastFrom, score, timers, root, aiRow, centerEl, handEl, actEl, over;
+    var wall, hands, melds, piles, phase, lastTile, lastFrom, score, timers = [], root, aiRow, centerEl, handEl, actEl, over;
     function tname(t) { return t < 27 ? (t % 9 + 1) + SUITS[Math.floor(t / 9)] : HONORS[t - 27]; }
     function counts(hand) {
       var c = new Array(34).fill(0);
@@ -6405,7 +6405,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
   function gSelect(id, keep) {
     if (!GAMES[id]) id = 'g2048';
     var old = GAMES[GAME.sel];
-    if (old && old.kill) old.kill();
+    if (old && old.kill) { try { old.kill(); } catch (e) { /* 舊遊戲清理失敗不擋切換 */ } }
     GAME.sel = id;
     FX.played[id] = 1;
     if (Object.keys(GSEL).every(function (k) { return FX.played[k]; })) bd('all6');
