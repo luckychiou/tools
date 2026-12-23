@@ -9,13 +9,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="工具及GAME">
-<meta name="description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附十七款小遊戲與多益單字練習。">
+<meta name="description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附二十一款小遊戲與多益單字練習。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="工具及GAME">
-<meta property="og:description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附十七款小遊戲與多益單字練習。">
+<meta property="og:description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附二十一款小遊戲與多益單字練習。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2218%22%20fill%3D%22%230B6B4E%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2210.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22/%3E%3Cpath%20d%3D%22M20%205.5v8M20%2026.5v8M5.5%2020h8M26.5%2020h8%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%222%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
 <title>工具及GAME</title>
-<meta name="claude:search" content="無線電工程小工具，含四個計算分頁與十七款小遊戲。輸入兩點的度分秒座標與高度，算出水平距離、水平角與仰角；另有自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm 與瓦特互換，每頁都附公式與代入過程。遊戲分頁有 2048、貪吃蛇、消消樂、掃雷、打地鼠、棒球打擊、數獨、俄羅斯方塊、接龍、坦克大決戰、小精靈、Lode Runner、英文防衛戰、英文配對、拼字大師、句子重組、台灣麻將，另有多益常用單字練習，十種模式：閃卡、英中互選、克漏字、拼字、配對、聽音選字、聽寫、放著聽、跟讀，附 KK 音標、發音、間隔重複與每日目標。綠色卡片式版面，手機與電腦皆可用，支援深色模式，離線也能跑。">
+<meta name="claude:search" content="無線電工程小工具，含四個計算分頁與二十一款小遊戲。輸入兩點的度分秒座標與高度，算出水平距離、水平角與仰角；另有自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm 與瓦特互換，每頁都附公式與代入過程。遊戲分頁有 2048、貪吃蛇、消消樂、掃雷、打地鼠、棒球打擊、數獨、俄羅斯方塊、接龍、坦克大決戰、小精靈、Lode Runner、英文防衛戰、英文配對、拼字大師、句子重組、聽音辨字、英文接龍、單字消消樂、每日挑戰、台灣麻將，另有多益常用單字練習，十種模式：閃卡、英中互選、克漏字、拼字、配對、聽音選字、聽寫、放著聽、跟讀，附 KK 音標、發音、間隔重複與每日目標。綠色卡片式版面，手機與電腦皆可用，支援深色模式，離線也能跑。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -441,6 +441,17 @@ h1{background:linear-gradient(90deg,#F97316,#E63E7B,#7C3AED,#2563EB);-webkit-bac
 .ew-tools{display:flex;gap:8px}
 .ew-tool{flex:1;min-height:48px;border:2px solid #7C3AED;border-radius:12px;background:#F5F0FF;color:#4A148C;font-size:calc(16px*var(--fs));font-weight:800;cursor:pointer}
 .ew-done{font-size:calc(24px*var(--fs));font-weight:900;text-align:center;padding:28px 10px;color:#065F46;background:linear-gradient(160deg,#E0F7E9,#FFF8E1);border:2.5px solid #00A676;border-radius:16px}
+.ew-bigbtn{min-height:64px;border:0;border-radius:16px;background:linear-gradient(90deg,#F97316,#E63E7B,#7C3AED);color:#fff;font-size:calc(22px*var(--fs));font-weight:900;cursor:pointer;box-shadow:0 5px 14px rgba(230,62,123,.45)}
+.ew-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ew-opt{min-height:64px;border:0;border-radius:14px;color:#fff;font-size:calc(19px*var(--fs));font-weight:900;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 10px rgba(0,0,0,.25);padding:8px}
+.ew-opt small{display:block;font-size:calc(13px*var(--fs));font-weight:600;opacity:.9}
+.ew-opt.right{outline:4px solid #00A676;filter:brightness(1.15)}
+.ew-opt.wrong{opacity:.45;animation:gshake .3s}
+.ew-chain{font-size:calc(16px*var(--fs));font-weight:800;line-height:1.6;color:#311B92;background:linear-gradient(90deg,#E3F2FD,#FCE4EC);border:2px solid #7C3AED;border-radius:14px;padding:10px 12px;word-break:break-word}
+.ew-popgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.ew-pop{min-height:52px;border:0;border-radius:10px;color:#fff;font-size:calc(12.5px*var(--fs));font-weight:800;cursor:pointer;touch-action:manipulation;padding:2px;word-break:break-all;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.ew-pop.sel{outline:3.5px solid #1B2340;filter:brightness(1.2)}
+
 
 
 .mj-act{background:#FFF7E0;border:2.5px solid #F97316;color:#C2410C;box-shadow:0 3px 8px rgba(0,0,0,.3)}
@@ -545,7 +556,7 @@ h2,h3{color:#6A1B9A}
 <div class="app" lang="zh-Hant">
   <div class="top">
     <h1>工具</h1>
-    <span class="ver" id="verNo">v2026.12.22.1</span>
+    <span class="ver" id="verNo">v2026.12.23.1</span>
     <button type="button" class="chip" id="btnLv">Lv.1</button>
     <button type="button" class="chip" id="btnSfx" aria-pressed="true" aria-label="音效開關">🔊 音效</button>
     <div class="seg fsseg" id="fsSeg" role="group" aria-label="字體大小">
@@ -761,6 +772,10 @@ h2,h3{color:#6A1B9A}
       <button type="button" id="selGWMatch" aria-pressed="false">英文配對</button>
       <button type="button" id="selGWSpell" aria-pressed="false">拼字大師</button>
       <button type="button" id="selGWSent" aria-pressed="false">句子重組</button>
+      <button type="button" id="selGWListen" aria-pressed="false">聽音辨字</button>
+      <button type="button" id="selGWChain" aria-pressed="false">英文接龍</button>
+      <button type="button" id="selGWPop" aria-pressed="false">單字消消樂</button>
+      <button type="button" id="selGWDaily" aria-pressed="false">每日挑戰</button>
       <button type="button" id="selGMj" aria-pressed="false">台灣麻將</button>
     </div>
     <div class="card gcard">
@@ -2376,12 +2391,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     ['mine', '🚩', '拆彈專家', '掃雷全部清完'],
     ['mole', '🔨', '手速驚人', '打地鼠拿到 200 分以上'],
     ['hr', '⚾', '全壘打', '棒球打擊擊出全壘打'],
-    ['all6', '🎮', '十七款通吃', '十七款遊戲都玩過'],
+    ['all6', '🎮', '二十一款通吃', '二十一款遊戲都玩過'],
     ['word', '🔤', '英文防衛員', '英文防衛戰得 300 分'],
     ['mj', '🀄', '麻將高手', '台灣麻將胡牌一次'],
     ['wmatch', '💑', '配對高手', '英文配對完成 3 回合'],
     ['wspell', '🔡', '拼字大師', '拼字大師得 700 分'],
     ['wsent', '📝', '句子高手', '句子重組得 500 分'],
+    ['wlisten', '🎧', '聽力高手', '聽音辨字得 700 分'],
+    ['wchain', '🔗', '接龍王', '英文接龍連鎖 8 個'],
+    ['wpop', '💥', '消除高手', '單字消消樂得 800 分'],
+    ['wdaily', '📅', '每日堅持', '每日挑戰連續 3 天'],
     ['pac', '🟡', '小精靈高手', '小精靈過一關'],
     ['lode', '⛏️', '挖洞大師', 'Lode Runner 過一關'],
     ['tank', '🎖️', '坦克王牌', '坦克大決戰過一關'],
@@ -2394,7 +2413,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     ['w50', '📚', '單字五十', '學會 50 個單字']
   ];
   var GNAME = { g2048: '2048', gsnake: '貪吃蛇', gmatch: '消消樂', gmine: '掃雷', gmole: '打地鼠', gbat: '棒球打擊',
-    gsud: '數獨', gtetris: '俄羅斯方塊', gsol: '接龍', gtank: '坦克大決戰', gpac: '小精靈', glode: 'Lode Runner', gword: '英文防衛戰', gwmatch: '英文配對', gwspell: '拼字大師', gwsent: '句子重組', gmj: '台灣麻將', gsud0: '數獨（入門）', gsud1: '數獨（超簡單）', gsud2: '數獨（簡單）', gsud3: '數獨（普通）', gsud4: '數獨（難）' };
+    gsud: '數獨', gtetris: '俄羅斯方塊', gsol: '接龍', gtank: '坦克大決戰', gpac: '小精靈', glode: 'Lode Runner', gword: '英文防衛戰', gwmatch: '英文配對', gwspell: '拼字大師', gwsent: '句子重組', gwlisten: '聽音辨字', gwchain: '英文接龍', gwpop: '單字消消樂', gwdaily: '每日挑戰', gmj: '台灣麻將', gsud0: '數獨（入門）', gsud1: '數獨（超簡單）', gsud2: '數獨（簡單）', gsud3: '數獨（普通）', gsud4: '數獨（難）' };
 
   function slow() {
     try { return window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches; } catch (e) { return false; }
@@ -2610,8 +2629,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
 
   /* ---------- 遊戲 ---------- */
   var GB = $('gBoard'), GMSGEL = $('gMsg'), GHINT = $('gHint'), GFLAG = $('gFlag');
-  var GSEL = { g2048: $('selG2048'), gsnake: $('selGSnake'), gmatch: $('selGMatch'), gmine: $('selGMine'), gmole: $('selGMole'), gbat: $('selGBat'), gsud: $('selGSud'), gtetris: $('selGTetris'), gsol: $('selGSol'), gtank: $('selGTank'), gpac: $('selGPac'), glode: $('selGLode'), gword: $('selGWord'), gwmatch: $('selGWMatch'), gwspell: $('selGWSpell'), gwsent: $('selGWSent'), gmj: $('selGMj') };
-  var GAME = { sel: 'g2048', sudLv: 3, solDraw: 1, best: { g2048: 0, gsnake: 0, gmatch: 0, gmine: 0, gmole: 0, gbat: 0, gtetris: 0, gsol: 0, gtank: 0, gpac: 0, glode: 0, gword: 0, gwmatch: 0, gwspell: 0, gwsent: 0, gmj: 0, gsud0: 0, gsud1: 0, gsud2: 0, gsud3: 0, gsud4: 0 } };
+  var GSEL = { g2048: $('selG2048'), gsnake: $('selGSnake'), gmatch: $('selGMatch'), gmine: $('selGMine'), gmole: $('selGMole'), gbat: $('selGBat'), gsud: $('selGSud'), gtetris: $('selGTetris'), gsol: $('selGSol'), gtank: $('selGTank'), gpac: $('selGPac'), glode: $('selGLode'), gword: $('selGWord'), gwmatch: $('selGWMatch'), gwspell: $('selGWSpell'), gwsent: $('selGWSent'), gwlisten: $('selGWListen'), gwchain: $('selGWChain'), gwpop: $('selGWPop'), gwdaily: $('selGWDaily'), gmj: $('selGMj') };
+  var GAME = { sel: 'g2048', sudLv: 3, solDraw: 1, best: { g2048: 0, gsnake: 0, gmatch: 0, gmine: 0, gmole: 0, gbat: 0, gtetris: 0, gsol: 0, gtank: 0, gpac: 0, glode: 0, gword: 0, gwmatch: 0, gwspell: 0, gwsent: 0, gwlisten: 0, gwchain: 0, gwpop: 0, gwdaily: 0, gmj: 0, gsud0: 0, gsud1: 0, gsud2: 0, gsud3: 0, gsud4: 0 } };
 
   function gStats(list) {
     [1, 2, 3].forEach(function (i) {
@@ -6782,7 +6801,391 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     };
   })();
 
-  var GAMES = { g2048: G2048, gsnake: GSnake, gmatch: GMatch, gmine: GMine, gmole: GMole, gbat: GBat, gsud: GSudoku, gtetris: GTetris, gsol: GSolitaire, gtank: GTank, gpac: GPac, glode: GLode, gword: GWord, gwmatch: GWMatch, gwspell: GWSpell, gwsent: GWSent, gmj: GMahjong };
+  var GWListen = (function () {
+    var box = null, timers = [];
+    var score = 0, q = 0, total = 10, cur = -1, lock = false;
+    function stats() { gStats([['分數', String(score)], ['題目', Math.min(q + 1, total) + '/' + total], ['答對', String(Math.round(score / 100))]]); }
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function next() {
+      lock = false;
+      if (q >= total) {
+        gBest('gwlisten', score);
+        if (score >= 700) bd('wlisten');
+        box.innerHTML = '';
+        el('div', 'ew-done', box).textContent = '🏁 完成！分數 ' + score + '／' + (total * 100);
+        gMsg('聽音辨字完成，按「新遊戲」再來一輪', 'win');
+        stats(); return;
+      }
+      cur = ewPick(1, 0)[0];
+      render();
+      later(function () { speak(WORDS[cur][0]); }, 350);
+    }
+    function render() {
+      box.innerHTML = '';
+      var big = el('button', 'ew-bigbtn', box);
+      big.type = 'button'; big.textContent = '🔊 再聽一次';
+      big.addEventListener('click', function () { speak(WORDS[cur][0]); });
+      var opts = ewPick(3, 0).filter(function (i) { return i !== cur; });
+      while (opts.length < 3) { var j = ewPick(1, 0)[0]; if (j !== cur && opts.indexOf(j) < 0) opts.push(j); }
+      var choices = ewShuffle(opts.concat([cur]));
+      var grid = el('div', 'ew-opts', box);
+      choices.forEach(function (i, n) {
+        var b = el('button', 'ew-opt ew-c' + (n % 6), grid);
+        b.type = 'button';
+        b.textContent = WORDS[i][0];
+        var sm = el('small', null, b);
+        sm.textContent = WORDS[i][1];
+        b.addEventListener('click', function () { answer(i, b); });
+      });
+      stats();
+    }
+    function answer(i, btn) {
+      if (lock) return;
+      lock = true;
+      var w = WORDS[cur];
+      if (i === cur) {
+        score += 100; sfx('good'); buzz(20);
+        btn.classList.add('right');
+        grade(cur, true); save();
+        gMsg('答對：' + w[0] + ' /' + w[5] + '/ = ' + w[2]);
+      } else {
+        sfx('bad'); buzz([15, 40, 15]);
+        btn.classList.add('wrong');
+        grade(cur, false); save();
+        gMsg('你選的是 ' + WORDS[i][0] + '，正確是 ' + w[0] + ' = ' + w[2], 'lose');
+        speak(w[0]);
+      }
+      q++; stats();
+      later(next, 1500);
+    }
+    return {
+      hint: '只聽發音、不看文字，從四個單字選出你聽到的那個，共 10 題。可以按「再聽一次」。答對／答錯都會記進單字複習排程。',
+      mount: function () { box = el('div', 'ew-box', GB); },
+      reset: function () {
+        timers.forEach(clearTimeout); timers = [];
+        score = 0; q = 0;
+        if (box) next();
+        gMsg('仔細聽，選出你聽到的單字');
+      },
+      stop: function () {}, resume: function () {},
+      kill: function () { timers.forEach(clearTimeout); timers = []; }
+    };
+  })();
+
+  var GWChain = (function () {
+    var box = null, timers = [];
+    var score = 0, chain = [], used = {}, need = '', lives = 3, lock = false;
+    function stats() { gStats([['分數', String(score)], ['連鎖', String(chain.length)], ['生命', '♥×' + Math.max(0, lives)]]); }
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function wordsStarting(ch) {
+      var out = [];
+      for (var i = 0; i < WORDS.length; i++)
+        if (WORDS[i][0][0] === ch && !used[i]) out.push(i);
+      return out;
+    }
+    function newChain() {
+      chain = []; used = {};
+      var start = ewPick(1, 8)[0];
+      pushWord(start, '電腦先出');
+      need = WORDS[start][0].slice(-1);
+      render();
+    }
+    function pushWord(i, who) {
+      used[i] = 1; chain.push(i);
+      speak(WORDS[i][0]);
+      gMsg(who + '：' + WORDS[i][0] + '（' + WORDS[i][2] + '），接 ' + WORDS[i][0].slice(-1).toUpperCase() + ' 開頭');
+    }
+    function render() {
+      box.innerHTML = '';
+      var hist = el('div', 'ew-chain', box);
+      hist.textContent = chain.map(function (i) { return WORDS[i][0]; }).join(' → ');
+      var hint = el('div', 'ew-hint', box);
+      hint.textContent = '接「' + need.toUpperCase() + '」開頭的單字';
+      var valid = wordsStarting(need);
+      if (!valid.length) { winRound(); return; }
+      var opts = [valid[Math.floor(Math.random() * valid.length)]];
+      var guard = 0;
+      while (opts.length < 4 && guard++ < 200) {
+        var j = ewPick(1, 0)[0];
+        if (opts.indexOf(j) < 0 && !used[j]) opts.push(j);
+      }
+      ewShuffle(opts);
+      var grid = el('div', 'ew-opts', box);
+      opts.forEach(function (i, n) {
+        var b = el('button', 'ew-opt ew-c' + (n % 6), grid);
+        b.type = 'button'; b.textContent = WORDS[i][0];
+        var sm = el('small', null, b);
+        sm.textContent = WORDS[i][2];
+        b.addEventListener('click', function () { pick(i, b); });
+      });
+      stats();
+    }
+    function pick(i, btn) {
+      if (lock) return;
+      if (WORDS[i][0][0] !== need) {
+        lives--; sfx('bad'); buzz([15, 40, 15]);
+        btn.classList.add('wrong');
+        grade(i, false); save();
+        if (lives <= 0) {
+          gBest('gwchain', score);
+          box.innerHTML = '';
+          el('div', 'ew-done', box).textContent = '🏁 結束！分數 ' + score + '，最長連鎖 ' + chain.length;
+          gMsg('生命用完，按「新遊戲」再來', 'lose');
+          stats(); return;
+        }
+        gMsg('要接 ' + need.toUpperCase() + ' 開頭喔，剩 ' + lives + ' 條命');
+        stats();
+        return;
+      }
+      lock = true;
+      score += 50 + chain.length * 5;
+      sfx('good'); buzz(15);
+      grade(i, true); save();
+      pushWord(i, '你接');
+      need = WORDS[i][0].slice(-1);
+      stats();
+      later(function () {
+        lock = false;
+        var replies = wordsStarting(need);
+        if (!replies.length) { winRound(); return; }
+        var r = replies[Math.floor(Math.random() * replies.length)];
+        pushWord(r, '電腦接');
+        need = WORDS[r][0].slice(-1);
+        render();
+      }, 900);
+    }
+    function winRound() {
+      var bonus = 200 + chain.length * 20;
+      score += bonus;
+      gBest('gwchain', score);
+      if (chain.length >= 8) bd('wchain');
+      gMsg('電腦接不下去了，你贏了！+' + bonus + ' 分，開新連鎖', 'win');
+      stats();
+      later(newChain, 1800);
+    }
+    return {
+      hint: '英文接龍：用上一個單字的最後一個字母開頭接新單字，從四個選項裡選。接錯扣一條命（共 3 條），讓電腦接不下去就贏一回合。',
+      mount: function () { box = el('div', 'ew-box', GB); },
+      reset: function () {
+        timers.forEach(clearTimeout); timers = [];
+        score = 0; lives = 3; lock = false;
+        if (box) newChain();
+      },
+      stop: function () {}, resume: function () {},
+      kill: function () { timers.forEach(clearTimeout); timers = []; }
+    };
+  })();
+
+  var GWPop = (function () {
+    var grid = null, timers = [];
+    var N = 6, cells = [], types = [], sel = -1, lock = false;
+    var score = 0, moves = 20;
+    function stats() { gStats([['分數', String(score)], ['剩餘步數', String(moves)], ['單字種類', String(types.length)]]); }
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function rndType() { return types[Math.floor(Math.random() * types.length)]; }
+    function findMatches() {
+      var hit = {}, x, y, i;
+      for (y = 0; y < N; y++) for (x = 0; x < N - 2; x++) {
+        i = y * N + x;
+        if (cells[i] >= 0 && cells[i] === cells[i + 1] && cells[i] === cells[i + 2])
+          hit[i] = hit[i + 1] = hit[i + 2] = 1;
+      }
+      for (x = 0; x < N; x++) for (y = 0; y < N - 2; y++) {
+        i = y * N + x;
+        if (cells[i] >= 0 && cells[i] === cells[i + N] && cells[i] === cells[i + 2 * N])
+          hit[i] = hit[i + N] = hit[i + 2 * N] = 1;
+      }
+      return Object.keys(hit).map(Number);
+    }
+    function draw() {
+      grid.innerHTML = '';
+      cells.forEach(function (t, i) {
+        var b = el('button', 'ew-pop ew-c' + (types.indexOf(t) % 6) + (i === sel ? ' sel' : ''), grid);
+        b.type = 'button';
+        b.textContent = t >= 0 ? WORDS[t][0] : '';
+        b.addEventListener('click', function () { tap(i); });
+      });
+      stats();
+    }
+    function tap(i) {
+      if (lock || moves <= 0) return;
+      if (sel < 0) { sel = i; sfx('tap'); draw(); return; }
+      if (sel === i) { sel = -1; draw(); return; }
+      var dx = Math.abs((sel % N) - (i % N)), dy = Math.abs(Math.floor(sel / N) - Math.floor(i / N));
+      if (dx + dy !== 1) { sel = i; sfx('tap'); draw(); return; }
+      var a = sel; sel = -1;
+      swap(a, i);
+      if (!findMatches().length) {
+        lock = true; draw(); sfx('bad');
+        later(function () { swap(a, i); lock = false; draw(); }, 280);
+        return;
+      }
+      moves--; lock = true; draw();
+      later(resolve, 200);
+    }
+    function swap(a, b) { var t = cells[a]; cells[a] = cells[b]; cells[b] = t; }
+    function resolve() {
+      var hit = findMatches();
+      if (!hit.length) {
+        lock = false; draw();
+        if (moves <= 0) finish();
+        return;
+      }
+      var seen = {};
+      hit.forEach(function (i) {
+        if (!seen[cells[i]]) {
+          seen[cells[i]] = 1;
+          speak(WORDS[cells[i]][0]);
+          grade(cells[i], true);
+          gMsg('消除 ' + WORDS[cells[i]][0] + ' = ' + WORDS[cells[i]][2]);
+        }
+        cells[i] = -1;
+      });
+      save();
+      score += hit.length * 30;
+      sfx('good'); buzz(20);
+      draw();
+      later(function () {
+        for (var x = 0; x < N; x++) {
+          var col = [];
+          for (var y = N - 1; y >= 0; y--) if (cells[y * N + x] >= 0) col.push(cells[y * N + x]);
+          for (var y2 = N - 1; y2 >= 0; y2--) cells[y2 * N + x] = col.length ? col.shift() : rndType();
+        }
+        draw();
+        later(resolve, 220);
+      }, 220);
+    }
+    function finish() {
+      gBest('gwpop', score);
+      if (score >= 800) bd('wpop');
+      gMsg('步數用完！分數 ' + score + '，按「新遊戲」再來', 'win');
+    }
+    function deal() {
+      types = ewPick(5, 7);
+      do {
+        cells = [];
+        for (var i = 0; i < N * N; i++) cells.push(rndType());
+      } while (findMatches().length);
+      sel = -1; lock = false;
+      draw();
+    }
+    return {
+      hint: '單字消消樂：點兩個相鄰方塊交換，湊滿三個相同英文單字就消除並唸出發音。20 步內盡量拿高分，消除的單字會記進複習排程。',
+      mount: function () { grid = el('div', 'ew-popgrid', GB); },
+      reset: function () {
+        timers.forEach(clearTimeout); timers = [];
+        score = 0; moves = 20;
+        if (grid) deal();
+        gMsg('交換相鄰單字，湊三個相同就消除');
+      },
+      stop: function () {}, resume: function () {},
+      kill: function () { timers.forEach(clearTimeout); timers = []; }
+    };
+  })();
+
+  var GWDaily = (function () {
+    var box = null, timers = [];
+    var score = 0, q = 0, total = 10, cur = -1, lock = false, seed = 1;
+    function stats() {
+      var d = GAME.daily || {};
+      gStats([['分數', String(score)], ['題目', Math.min(q + 1, total) + '/' + total], ['連續天數', String(d.streak || 0) + ' 天']]);
+    }
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function today() {
+      var t = new Date();
+      return t.getFullYear() + '-' + (t.getMonth() + 1) + '-' + t.getDate();
+    }
+    function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    function pickSeeded() { return Math.floor(rnd() * WORDS.length); }
+    function next() {
+      lock = false;
+      if (q >= total) { finish(); return; }
+      cur = pickSeeded();
+      var kind = q % 3; // 0 英選中 1 聽音選字 2 中選英
+      render(kind);
+      if (kind === 1) later(function () { speak(WORDS[cur][0]); }, 350);
+    }
+    function render(kind) {
+      var w = WORDS[cur];
+      box.innerHTML = '';
+      var hint = el('div', 'ew-hint', box);
+      if (kind === 0) hint.textContent = w[0] + '　' + w[1] + ' /' + w[5] + '/ 是什麼意思？';
+      else if (kind === 1) {
+        hint.textContent = '🎧 聽發音，選出單字';
+        var rb = el('button', 'ew-bigbtn', box);
+        rb.type = 'button'; rb.textContent = '🔊 再聽一次';
+        rb.addEventListener('click', function () { speak(w[0]); });
+      } else hint.textContent = '「' + w[2] + '」的英文是？';
+      var opts = [];
+      while (opts.length < 3) { var j = pickSeeded(); if (j !== cur && opts.indexOf(j) < 0) opts.push(j); }
+      var choices = opts.concat([cur]);
+      for (var i = choices.length - 1; i > 0; i--) {
+        var k = Math.floor(rnd() * (i + 1)), t = choices[i]; choices[i] = choices[k]; choices[k] = t;
+      }
+      var grid = el('div', 'ew-opts', box);
+      choices.forEach(function (idx, n) {
+        var b = el('button', 'ew-opt ew-c' + (n % 6), grid);
+        b.type = 'button';
+        b.textContent = kind === 0 ? WORDS[idx][2] : WORDS[idx][0];
+        b.addEventListener('click', function () { answer(idx, b); });
+      });
+      stats();
+    }
+    function answer(i, btn) {
+      if (lock) return;
+      lock = true;
+      var w = WORDS[cur];
+      if (i === cur) {
+        score += 100; sfx('good'); buzz(20);
+        btn.classList.add('right');
+        speak(w[0]); grade(cur, true);
+        gMsg('答對：' + w[0] + ' = ' + w[2]);
+      } else {
+        sfx('bad'); buzz([15, 40, 15]);
+        btn.classList.add('wrong');
+        grade(cur, false);
+        gMsg('正確是 ' + w[0] + ' = ' + w[2], 'lose');
+        speak(w[0]);
+      }
+      save();
+      q++; stats();
+      later(next, 1400);
+    }
+    function finish() {
+      var t = today(), d = GAME.daily || { date: '', streak: 0 };
+      if (d.date !== t) {
+        var y = new Date(Date.now() - 86400000);
+        var ys = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate();
+        d.streak = d.date === ys ? (d.streak || 0) + 1 : 1;
+        d.date = t;
+        GAME.daily = d;
+        save();
+      }
+      gBest('gwdaily', score);
+      if (d.streak >= 3) bd('wdaily');
+      box.innerHTML = '';
+      el('div', 'ew-done', box).textContent =
+        '📅 今日挑戰完成！分數 ' + score + '／' + (total * 100) + '，連續 ' + d.streak + ' 天';
+      gMsg('明天再來，連續天數不要斷', 'win');
+      stats();
+    }
+    return {
+      hint: '每日挑戰：每天固定 10 題（英選中、聽音選字、中選英輪流），同一天題目相同。完成打卡累積連續天數，答對／答錯記進複習排程。',
+      mount: function () { box = el('div', 'ew-box', GB); },
+      reset: function () {
+        timers.forEach(clearTimeout); timers = [];
+        score = 0; q = 0;
+        var t = new Date();
+        seed = t.getFullYear() * 372 + (t.getMonth() + 1) * 31 + t.getDate();
+        if (box) next();
+        gMsg('今日挑戰開始，10 題全對拿滿分');
+      },
+      stop: function () {}, resume: function () {},
+      kill: function () { timers.forEach(clearTimeout); timers = []; }
+    };
+  })();
+
+  var GAMES = { g2048: G2048, gsnake: GSnake, gmatch: GMatch, gmine: GMine, gmole: GMole, gbat: GBat, gsud: GSudoku, gtetris: GTetris, gsol: GSolitaire, gtank: GTank, gpac: GPac, glode: GLode, gword: GWord, gwmatch: GWMatch, gwspell: GWSpell, gwsent: GWSent, gwlisten: GWListen, gwchain: GWChain, gwpop: GWPop, gwdaily: GWDaily, gmj: GMahjong };
 
   function gSelect(id, keep) {
     if (!GAMES[id]) id = 'g2048';
@@ -6909,6 +7312,30 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       ['操作', '依序點單字組成句子，點滿自動檢查；「退一格」可以改，「聽整句」先聽正確句子再排。'],
       ['規則與計分', '每句第一次就排對 +100 分，每多試一次少 20 分，最低 +40。答對會唸出整句，答對／答錯都會記進單字複習排程。'],
       ['小技巧', '先找主詞和動詞，再放受詞、時間和地點；英文順序通常是主詞＋動詞＋受詞。']
+    ],
+    gwlisten: [
+      ['目標', '只聽英文發音、不看文字，從四個單字中選出你聽到的那個，共 10 題。'],
+      ['操作', '題目開始會自動唸一次，沒聽清楚按「再聽一次」，然後點正確單字。'],
+      ['規則與計分', '每題答對 +100 分，答完顯示音標和中文意思。答對／答錯都會記進單字複習排程。'],
+      ['小技巧', '注意字尾音（-ed、-s）和長母音；先排除發音完全不同的選項。']
+    ],
+    gwchain: [
+      ['目標', '英文接龍：用上一個單字的最後一個字母開頭接新單字，你和電腦輪流接，讓電腦接不下去就贏一回合。'],
+      ['操作', '從四個選項點出正確開頭的單字；接錯扣一條命，共 3 條。'],
+      ['規則與計分', '每接一個 +50 分，連鎖越長加越多；贏一回合再加獎勵分。用過的單字不能重複。答對／答錯記進複習排程。'],
+      ['小技巧', '優先選字尾是常見字母（e、s、t、n）的單字，比較好接；避開字尾 x、z 容易卡死自己。']
+    ],
+    gwpop: [
+      ['目標', '單字消消樂：交換相鄰方塊，湊滿三個相同英文單字就消除，20 步內拿最高分。'],
+      ['操作', '先點一個方塊，再點旁邊（上下左右）的一個交換；沒湊成三個會換回來、不扣步數。'],
+      ['規則與計分', '每消除一個方塊 +30 分，連鎖消除分數照算。消除時唸出單字發音並記進複習排程。'],
+      ['小技巧', '先找已經有兩個相同相鄰的單字，缺的那個通常在旁邊一格。']
+    ],
+    gwdaily: [
+      ['目標', '每日挑戰：每天固定 10 題，英選中、聽音選字、中選英輪流出題，同一天重玩題目相同。'],
+      ['操作', '點正確選項作答，聽音題可以按「再聽一次」。'],
+      ['規則與計分', '每題答對 +100 分。完成當天挑戰打卡，連續天數累積，斷一天就重來。答對／答錯記進複習排程。'],
+      ['小技巧', '每天固定時間玩一輪，連續天數是最好的動力；錯的單字會在複習排程裡再出現。']
     ]
   };
   function gHelpShow() {
@@ -7026,7 +7453,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       var fsl = { f: FS.f.value, unit: FS.unit, d: FS.d.value, manual: FS.manual };
       var los = { hA: LS.hA.value, hB: LS.hB.value, man: LS.man };
       var pow = { dbm: PW.dbm.value, w: PW.w.value, unit: PW.unit, last: PW.last };
-      var game = { sel: GAME.sel, best: GAME.best, sudLv: GAME.sudLv, sudV: 2, solDraw: GAME.solDraw, wordLv: GAME.wordLv || 0 };
+      var game = { sel: GAME.sel, best: GAME.best, sudLv: GAME.sudLv, sudV: 2, solDraw: GAME.solDraw, wordLv: GAME.wordLv || 0, daily: GAME.daily || null };
       var fx = { sfx: FX.sfx, sfxGames: FX.sfxGames, fs: FX.fs, xp: FX.xp, bd: FX.bd, played: FX.played };
     var word = { mode: WD.mode, srs: WD.srs, day: WD.day, goal: WD.goal, rate: WD.rate, auto: SPEAK.on, bm: WD.bestMatch };
       try { localStorage.setItem(KEY, JSON.stringify({ A: dump(P.A), B: dump(P.B), fsl: fsl, los: los, pow: pow, game: game, word: word, fx: fx, tab: curTab, tool: curTool })); } catch (e) { /* 無痕模式等 */ }
@@ -7160,6 +7587,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     if (GAMES[saved.game.sel]) GAME.sel = saved.game.sel;
     if (saved.game.solDraw === 3 || saved.game.solDraw === 1) GAME.solDraw = saved.game.solDraw;
     if (saved.game.wordLv >= 0 && saved.game.wordLv <= 2) GAME.wordLv = saved.game.wordLv;
+    if (saved.game.daily && typeof saved.game.daily === 'object') GAME.daily = saved.game.daily;
     var sl = Number(saved.game.sudLv);
     if (saved.game.sudV === 2) {
       if (sl >= 0 && sl <= 4) GAME.sudLv = sl;
