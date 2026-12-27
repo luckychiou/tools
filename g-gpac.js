@@ -52,7 +52,7 @@ GAMES.gpac = (function () {
     ghosts = GHOSTS.map(function (g, i) {
       return { x: starts[i][0], y: starts[i][1], dir: i % 2 ? 1 : 3, name: g.name,
         color: g.color, corner: g.corner, delay: g.delay, mode: i === 0 ? 'out' : 'house',
-        speed: 3.0 + Math.min(0.7, stage * 0.08) };
+        speed: [2.6,3.0,3.5][(window.GLEVEL?GLEVEL():1)] + Math.min(0.7, stage * 0.08) };
     });
     modeIdx = 0; mode = 'scatter'; modeT = MODES[0][1];
     frightT = 0; chain = 0; fruit = null;

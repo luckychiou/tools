@@ -73,7 +73,7 @@ GAMES.gwsent = (function () {
     mount: function () { box = el('div', 'ew-box', GB); },
     reset: function () {
       timers.forEach(clearTimeout); timers = [];
-      score = 0; q = 0;
+      score = 0; q = 0; total = [6,8,10][(window.GLEVEL?GLEVEL():1)];
       if (box) next();
       gMsg('點單字排出正確的英文句子');
     },

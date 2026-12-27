@@ -90,7 +90,7 @@ GAMES.gwdaily = (function () {
     mount: function () { box = el('div', 'ew-box', GB); },
     reset: function () {
       timers.forEach(clearTimeout); timers = [];
-      score = 0; q = 0;
+      score = 0; q = 0; total = [8,10,12][(window.GLEVEL?GLEVEL():1)];
       var t = new Date();
       seed = t.getFullYear() * 372 + (t.getMonth() + 1) * 31 + t.getDate();
       if (box) next();

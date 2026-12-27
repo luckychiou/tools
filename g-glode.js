@@ -101,7 +101,7 @@ GAMES.glode = (function () {
   }
   function makeActor(x, y, isPlayer) {
     return { x: x + 0.11, y: y + 0.05, w: 0.78, h: 0.95, vy: 0, face: 1,
-      isPlayer: !!isPlayer, speed: isPlayer ? 3.7 : 2.55 + Math.random() * 0.35 + Math.min(0.5, stage * 0.06),
+      isPlayer: !!isPlayer, speed: isPlayer ? 3.7 : [2.2,2.55,2.95][(window.GLEVEL?GLEVEL():1)] + Math.random() * 0.35 + Math.min(0.5, stage * 0.06),
       path: null, pathT: Math.random() * 0.4, trapped: 0, carry: false, respawnT: 0, phase: 0, climb: false };
   }
   function resetActors() {

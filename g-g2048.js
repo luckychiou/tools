@@ -7,7 +7,7 @@ GAMES.g2048 = (function () {
     for (i = 0; i < N * N; i++) if (!g[i]) e.push(i);
     if (!e.length) return;
     var k = e[Math.floor(Math.random() * e.length)];
-    g[k] = Math.random() < 0.9 ? 2 : 4;
+    g[k] = Math.random() < [0.95,0.9,0.8][(window.GLEVEL?GLEVEL():1)] ? 2 : 4;
     fresh.push(k);
   }
   function draw() {

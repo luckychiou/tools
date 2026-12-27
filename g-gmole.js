@@ -79,7 +79,7 @@ GAMES.gmole = (function () {
     },
     reset: function () {
       st = []; for (var i = 0; i < N; i++) st.push(empty());
-      score = 0; left = SECS; combo = 0; over = false; elapsed = 0; nextAt = 0.4;
+      score = 0; left = [40,30,25][(window.GLEVEL?GLEVEL():1)]; combo = 0; over = false; elapsed = 0; nextAt = 0.4;
       clearInterval(tick); tick = 0;
       draw();
       gMsg('點任一格開始');

@@ -81,7 +81,7 @@ GAMES.gbat = (function () {
       return;
     }
     pitch++;
-    t = 0; dur = Math.max(700, 1250 - (pitch - 1) * 58);
+    t = 0; dur = Math.max(600, [1500,1250,1000][(window.GLEVEL?GLEVEL():1)] - (pitch - 1) * 58);
     live = true; judged = false;
     gMsg('');
   }

@@ -35,7 +35,7 @@ GAMES.gword = (function () {
     var small = el('small', null, chip);
     small.textContent = en2zh ? w[1] + ' ' + w[5] : '選出英文';
     var c = { i: i, en2zh: en2zh, x: 18 + Math.random() * 64, y: -34,
-      speed: (20 + level * 3 + Math.random() * 6) * GRADES[grade()][1], el: chip };
+      speed: (20 + level * 3 + Math.random() * 6) * GRADES[grade()][1] * [0.75,1,1.3][(window.GLEVEL?GLEVEL():1)], el: chip };
     chip.style.left = c.x + '%';
     chip.style.top = c.y + 'px';
     chips.push(c);

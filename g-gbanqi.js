@@ -186,6 +186,12 @@ GAMES.gbanqi = (function () {
   }
   function aiTurn() {
     if (over) return;
+    var LVL = (window.GLEVEL?GLEVEL():1);
+    if (LVL === 0 && Math.random() < 0.45) {
+      var facedown0 = [];
+      board.forEach(function (pp, ii) { if (pp && !pp.face) facedown0.push(ii); });
+      if (facedown0.length) { doFlip(facedown0[Math.floor(Math.random() * facedown0.length)], 'ai'); return; }
+    }
     var aiColor = myColor === 'red' ? 'black' : 'red';
     var candidates = [];
     var i, p;
@@ -199,7 +205,7 @@ GAMES.gbanqi = (function () {
       var bd = board.slice();
       var capturedVal = bd[cand.to] ? VALUE[bd[cand.to].rank] : 0;
       bd[cand.to] = bd[cand.from]; bd[cand.from] = null;
-      var score = searchScore(bd, aiColor) + capturedVal * 0.35 + Math.random() * 1.5;
+      var score = searchScore(bd, aiColor) + capturedVal * 0.35 + Math.random() * [14, 1.5, 0.2][LVL];
       if (bd[cand.to].rank === 2) {
         score += movesFrom(cand.to, bd).filter(function (m) { return m.capture; }).length * 7;
       }

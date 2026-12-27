@@ -83,7 +83,7 @@ GAMES.gsnake = (function () {
     },
     reset: function () {
       body = [8 * N + 8, 8 * N + 7, 8 * N + 6];
-      dir = pend = 1; score = 0; dead = false; run = false; speed = 150;
+      dir = pend = 1; score = 0; dead = false; run = false; speed = [190,150,115][(window.GLEVEL?GLEVEL():1)];
       clearInterval(timer); timer = 0;
       drop(); fit();
       gMsg('滑動或按方向鍵開始');

@@ -57,7 +57,7 @@ GAMES.gsud = (function () {
     var order = [];
     for (i = 0; i < 81; i++) order.push(i);
     mix(order);
-    var cur = g.slice(), left = 81, keep = LV[GAME.sudLv][1];
+    var cur = g.slice(), left = 81, keep = Math.max(20, LV[GAME.sudLv][1] + [8,0,-6][(window.GLEVEL?GLEVEL():1)]);
     for (i = 0; i < order.length && left > keep; i++) {
       var p = order[i], v = cur[p];
       if (!v) continue;

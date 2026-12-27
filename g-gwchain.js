@@ -95,7 +95,7 @@ GAMES.gwchain = (function () {
     mount: function () { box = el('div', 'ew-box', GB); },
     reset: function () {
       timers.forEach(clearTimeout); timers = [];
-      score = 0; lives = 3; lock = false;
+      score = 0; lives = [5,3,2][(window.GLEVEL?GLEVEL():1)]; lock = false;
       if (box) newChain();
     },
     stop: function () {}, resume: function () {},

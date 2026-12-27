@@ -409,7 +409,7 @@ GAMES.gsol = (function () {
       tab.forEach(function (a) { top(a).up = true; });
       stock = deck; waste = []; found = [[], [], [], []];
       sel = null; hintFrom = null; hintTo = null;
-      moves = 0; secs = 0; started = false; done = false; hist = [];
+      GAME.solDraw = [1,1,3][(window.GLEVEL?GLEVEL():1)]; moves = 0; secs = 0; started = false; done = false; hist = [];
       draw(); stats(); gMsg('');
     },
     typeKey: function (k) {

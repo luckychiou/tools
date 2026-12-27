@@ -84,7 +84,7 @@ GAMES.gwpop = (function () {
     gMsg('步數用完！分數 ' + score + '，按「新遊戲」再來', 'win');
   }
   function deal() {
-    types = ewPick(5, 7);
+    types = ewPick([4,5,6][(window.GLEVEL?GLEVEL():1)], 7);
     do {
       cells = [];
       for (var i = 0; i < N * N; i++) cells.push(rndType());
@@ -97,7 +97,7 @@ GAMES.gwpop = (function () {
     mount: function () { grid = el('div', 'ew-popgrid', GB); },
     reset: function () {
       timers.forEach(clearTimeout); timers = [];
-      score = 0; moves = 20;
+      score = 0; moves = [26,20,15][(window.GLEVEL?GLEVEL():1)];
       if (grid) deal();
       gMsg('交換相鄰單字，湊三個相同就消除');
     },

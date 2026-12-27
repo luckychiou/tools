@@ -189,7 +189,7 @@ GAMES.gtank = (function () {
       else if (roll < armorP + 0.42) { kind = 'rapid'; speed = 2.4; pts = 300; }
       enemies.push({
         x: cand.x, y: cand.y, dir: 2, kind: kind, hp: hp, pts: pts,
-        speed: speed + Math.min(0.5, stage * 0.05),
+        speed: speed * [0.8,1,1.25][(window.GLEVEL?GLEVEL():1)] + Math.min(0.5, stage * 0.05),
         carrier: (spawned % 4 === 3), spawnFx: 0.8, thinkT: 0.3 + Math.random(),
         fireT: 0.8 + Math.random() * 1.4, phase: 0, flashT: 0
       });

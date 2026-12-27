@@ -1,6 +1,6 @@
 /* gmine — 由 index.html 拆出，懶載入 */
 GAMES.gmine = (function () {
-  var N = 9, MINES = 10, mine, open, flag, root, started, dead, won, secs, timer, flagMode, press, peek = -1;
+  var N = 9, MINES = [7,10,14][(window.GLEVEL?GLEVEL():1)], mine, open, flag, root, started, dead, won, secs, timer, flagMode, press, peek = -1;
   function around(i, fn) {
     var r = Math.floor(i / N), c = i % N;
     for (var dr = -1; dr <= 1; dr++) for (var dc = -1; dc <= 1; dc++) {
@@ -130,7 +130,7 @@ GAMES.gmine = (function () {
       root.addEventListener('pointerleave', function () { if (press) { clearTimeout(press.t); press = null; } setPeek(-1); });
     },
     reset: function () {
-      mine = []; open = []; flag = [];
+      MINES = [7,10,14][(window.GLEVEL?GLEVEL():1)]; mine = []; open = []; flag = [];
       for (var i = 0; i < N * N; i++) { mine.push(0); open.push(0); flag.push(0); }
       started = false; dead = false; won = false; secs = 0; press = null; peek = -1;
       halt(); draw(); gMsg('');

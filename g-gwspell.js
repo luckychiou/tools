@@ -16,7 +16,7 @@ GAMES.gwspell = (function () {
       stats();
       return;
     }
-    cur = ewPick(1, 10)[0];
+    cur = ewPick(1, [7,10,0][(window.GLEVEL?GLEVEL():1)])[0];
     built = []; used = []; hinted = false;
     letters = ewShuffle(WORDS[cur][0].split(''));
     render();

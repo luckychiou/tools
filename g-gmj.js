@@ -295,7 +295,7 @@ GAMES.gmj = (function () {
       if (i === from) continue;
       var c = counts(hands[i]);
       if (c[t] >= 3) { aiKong(i, t, from); return; }
-      if (c[t] >= 2 && (t >= 27 || Math.random() < 0.55)) { aiPong(i, t, from); return; }
+      if (c[t] >= 2 && (t >= 27 || Math.random() < [0.25,0.55,0.9][(window.GLEVEL?GLEVEL():1)])) { aiPong(i, t, from); return; }
     }
     nextTurn((from + 1) % 4);
   }
@@ -448,6 +448,7 @@ GAMES.gmj = (function () {
     waitNext('▶ ' + NAMES[i] + '出牌', function () { if (!over) aiDrawDiscard(i, false); });
   }
   function aiDiscardChoice(hand) {
+    if ((window.GLEVEL?GLEVEL():1) === 0 && Math.random() < 0.6) return hand[Math.floor(Math.random() * hand.length)];
     var c = counts(hand), best = hand[0], bestScore = 1e9;
     hand.forEach(function (t) {
       var v = c[t] * 10;

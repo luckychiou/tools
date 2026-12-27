@@ -23,8 +23,8 @@ GAMES.gwlisten = (function () {
     var big = el('button', 'ew-bigbtn', box);
     big.type = 'button'; big.textContent = '🔊 再聽一次';
     big.addEventListener('click', function () { speak(WORDS[cur][0]); });
-    var opts = ewPick(3, 0).filter(function (i) { return i !== cur; });
-    while (opts.length < 3) { var j = ewPick(1, 0)[0]; if (j !== cur && opts.indexOf(j) < 0) opts.push(j); }
+    var nOpt = [2,3,4][(window.GLEVEL?GLEVEL():1)]; var opts = ewPick(nOpt, 0).filter(function (i) { return i !== cur; });
+    while (opts.length < nOpt) { var j = ewPick(1, 0)[0]; if (j !== cur && opts.indexOf(j) < 0) opts.push(j); }
     var choices = ewShuffle(opts.concat([cur]));
     var grid = el('div', 'ew-opts', box);
     choices.forEach(function (i, n) {

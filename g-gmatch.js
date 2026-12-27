@@ -113,7 +113,7 @@ GAMES.gmatch = (function () {
     },
     reset: function () {
       g = []; for (var i = 0; i < N * N; i++) g.push(0);
-      score = 0; left = MOVES; sel = -1; busy = false; dead = false;
+      score = 0; left = [40,30,22][(window.GLEVEL?GLEVEL():1)]; sel = -1; busy = false; dead = false;
       shuffle(); draw(); gMsg('');
     }
   };

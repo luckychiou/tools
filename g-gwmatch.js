@@ -6,7 +6,7 @@ GAMES.gwmatch = (function () {
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
   function deal() {
     open = []; lock = false; matched = 0; graded = {};
-    var idx = ewPick(6, 9), deck = [];
+    var idx = ewPick([4,6,8][(window.GLEVEL?GLEVEL():1)], 9), deck = [];
     idx.forEach(function (i) {
       deck.push({ i: i, kind: 'en' }); deck.push({ i: i, kind: 'zh' });
     });

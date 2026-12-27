@@ -39,7 +39,7 @@ GAMES.gtetris = (function () {
       if (hit(cur.shape, cur.x, cur.y)) { over(); return; }
     }
   }
-  function speed() { return Math.max(90, 720 - (level - 1) * 65); }
+  function speed() { return Math.max(80, [880,720,560][(window.GLEVEL?GLEVEL():1)] - (level - 1) * 65); }
   function arm() {
     clearInterval(timer); timer = 0;
     if (run && !dead) timer = setInterval(tick, speed());
