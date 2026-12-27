@@ -271,6 +271,11 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
 .gcard:fullscreen{padding:10px;overflow:auto;background:var(--card)}
 .gcard.fs-on{position:fixed;inset:0;z-index:95;padding:10px;padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));overflow:auto;border-radius:0;background:var(--card)}
 .gcard:fullscreen .gboard,.gcard.fs-on .gboard{max-width:min(97vw,calc(100dvh - 150px))}
+@media (orientation:landscape){
+  .gboard{max-width:min(100%,calc(100dvh - 130px))}
+  .gcard.fs-on .gboard,.gcard:fullscreen .gboard{max-width:min(97vw,calc(100dvh - 110px))}
+  .bq-grid{gap:7px}
+}
 .gcard:fullscreen .gboard.tet,.gcard.fs-on .gboard.tet{max-width:min(97vw,calc((100dvh - 190px)*0.75))}
 .gcard:fullscreen .gboard.sud,.gcard.fs-on .gboard.sud{max-width:min(97vw,calc(100dvh - 150px))}
 /* 俄羅斯方塊 */
@@ -569,7 +574,7 @@ h2,h3{color:#6A1B9A}
 <div class="app" lang="zh-Hant">
   <div class="top">
     <h1>工具</h1>
-    <span class="ver" id="verNo">v2026.12.27.5</span>
+    <span class="ver" id="verNo">v2026.12.27.6</span>
     <button type="button" class="chip" id="btnLv">Lv.1</button>
     <button type="button" class="chip" id="btnSfx" aria-pressed="true" aria-label="音效開關">🔊 音效</button>
     <div class="seg fsseg" id="fsSeg" role="group" aria-label="字體大小">
@@ -802,6 +807,7 @@ h2,h3{color:#6A1B9A}
           <button type="button" class="gbtn" id="gSfx" aria-pressed="true">🔊 音效</button>
           <button type="button" class="gbtn" id="gHelp">說明</button>
           <button type="button" class="gbtn" id="gFull">全螢幕</button>
+          <button type="button" class="gbtn" id="gLand" aria-pressed="false">橫放</button>
           <button type="button" class="gbtn" id="gNew">新遊戲</button>
         </div>
       </div>
@@ -2754,7 +2760,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
 
   /* 遊戲模組拆檔懶載入：點選時才載入 g-<id>.js，模組註冊到 GAMES */
   var GAMES = {};
-  var GVER = '20261227.5';
+  var GVER = '20261227.6';
   window.GAMES = GAMES;
   window.GB = GB; window.GAME = GAME; window.FX = FX; window.WORDS = WORDS;
   window.el = el; window.gStats = gStats; window.gMsg = gMsg; window.gBest = gBest;
@@ -2993,6 +2999,25 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     } catch (e) { fallback(); }
   });
   document.addEventListener('fullscreenchange', fsLabel);
+  $('gLand').addEventListener('click', function () {
+    var card = document.querySelector('.gcard');
+    var on = this.getAttribute('aria-pressed') !== 'true';
+    this.setAttribute('aria-pressed', String(on));
+    this.textContent = on ? '直放' : '橫放';
+    if (on) {
+      // 進滿版並嘗試鎖定橫向（iPhone 不支援鎖定時，請把手機轉橫，版面會自動放大）
+      if (!card.classList.contains('fs-on') && !document.fullscreenElement) $('gFull').click();
+      if (screen.orientation && screen.orientation.lock) {
+        try { var pr = screen.orientation.lock('landscape'); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+      }
+      gMsg('橫放模式：把手機轉橫，棋盤會放大');
+    } else {
+      if (screen.orientation && screen.orientation.unlock) { try { screen.orientation.unlock(); } catch (e) {} }
+      if (card.classList.contains('fs-on')) $('gFull').click();
+      gMsg('回到直放');
+    }
+    setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 80);
+  });
   GNEWBTN.addEventListener('click', function () { var G = GAMES[GAME.sel]; if (G) G.reset(); });
   GFLAG.addEventListener('click', function () {
     var on = GFLAG.getAttribute('aria-pressed') !== 'true';
