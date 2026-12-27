@@ -379,7 +379,8 @@ h1{margin:0;font-weight:700;font-size:calc(22px*var(--fs));line-height:1.2;font-
 .mj-hand{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
 .mj-tile{min-width:46px;min-height:62px;padding:2px;border:1.5px solid #b9c4ba;border-bottom:6px solid #2e7d5b;border-radius:8px;background:linear-gradient(180deg,#fffdf4,#f3ecd8);color:var(--ink);font-size:calc(36px*var(--fs));line-height:1.15;cursor:pointer;touch-action:manipulation;box-shadow:0 2px 4px rgba(0,0,0,.18)}
 .mj-tile:disabled{opacity:.85;cursor:default}
-.mj-s0{color:#243b8f}.mj-s1{color:#1d5fa8}.mj-s2{color:#1e7a3c}.mj-honor{color:#222}.mj-red{color:#c0272d}.mj-green{color:#1e7a3c}
+.mj-s0{color:#243b8f}.mj-s1{color:#1d5fa8}.mj-s2{color:#1e7a3c}.mj-honor{color:#222}
+.mj-flower{color:#C2185B;font-size:calc(15px*var(--fs));font-weight:900}.mj-red{color:#c0272d}.mj-green{color:#1e7a3c}
 .mj-last{min-width:56px;min-height:74px;font-size:calc(44px*var(--fs));border-color:var(--accent)}
 .mj-meld{display:inline-flex;gap:2px;margin-right:8px}
 .mj-open{min-width:38px;min-height:52px;font-size:calc(30px*var(--fs))}
@@ -556,7 +557,7 @@ h2,h3{color:#6A1B9A}
 <div class="app" lang="zh-Hant">
   <div class="top">
     <h1>工具</h1>
-    <span class="ver" id="verNo">v2026.12.24.1</span>
+    <span class="ver" id="verNo">v2026.12.27.1</span>
     <button type="button" class="chip" id="btnLv">Lv.1</button>
     <button type="button" class="chip" id="btnSfx" aria-pressed="true" aria-label="音效開關">🔊 音效</button>
     <div class="seg fsseg" id="fsSeg" role="group" aria-label="字體大小">
@@ -2739,7 +2740,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
 
   /* 遊戲模組拆檔懶載入：點選時才載入 g-<id>.js，模組註冊到 GAMES */
   var GAMES = {};
-  var GVER = '20261224.1';
+  var GVER = '20261227.1';
   window.GAMES = GAMES;
   window.GB = GB; window.GAME = GAME; window.FX = FX; window.WORDS = WORDS;
   window.el = el; window.gStats = gStats; window.gMsg = gMsg; window.gBest = gBest;
@@ -2859,9 +2860,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       ['小技巧', '挖洞要留退路，別把自己困在洞裡；把守衛引到同一層再挖洞困住，趁機去拿金塊。金塊收齊後出口在頂端，先確認梯子路線再衝。']
     ],
     gmj: [
-      ['目標', '台灣麻將 16 張：你和三家電腦（下家、對家、上家）輪流摸打，湊成 5 組面子（順子或刻子）加 1 對將，胡牌得分。'],
-      ['操作', '輪到你時點一張手牌打出。每一家出牌前都要按一下「▶ 下一家出牌」才會換下一家，讓你看清楚每張捨牌。電腦打出的牌若能碰、吃（只能吃上家）或胡，畫面會出現按鈕，點「過」則繼續。摸到可胡的牌會出現「自摸胡！」按鈕。'],
-      ['規則與計分', '簡化計分：胡牌底 300 分，自摸 +100，門清（沒有碰吃）+100。電腦只會胡牌、不碰不吃；沒有槓牌與花牌。牌牆摸完沒人胡就是流局。'],
+      ['目標', '台灣麻將 16 張，打一將四圈（東風圈→南風圈→西風圈→北風圈）：你和三家電腦輪流摸打，湊成 5 組面子（順子或刻子）加 1 對將胡牌。莊家胡牌或流局連莊，否則莊家輪替；四家都做過莊就換下一風圈。'],
+      ['操作', '輪到你時點一張手牌打出。每一家出牌前都要按一下「▶」才會換下一家，讓你看清楚每張捨牌。電腦打出的牌若能碰、吃（只能吃上家）、槓或胡，畫面會出現按鈕，點「過」則繼續。自己回合可按「自摸胡！」「暗槓」「補槓」；電腦補槓時你能胡會出現「搶槓胡！」。摸到花牌自動補花。'],
+      ['規則與計分', '底 100、每台 50，金額無上限（可為負）。放槍由放槍者付底＋台數×50；自摸三家各付。台數：門清1、自摸1、門清自摸3、平胡2、碰碰胡4、混一色4、清一色8、字一色16、小三元4、大三元8、小四喜8、大四喜16、三暗刻2、四暗刻5、三元刻/圈風刻/門風刻各1、花牌每張1、槓上開花1、搶槓1、海底撈月/河底撈魚1、全求人2、半求人1、莊家1、連莊每連加2台（連一拉一）。電腦也會碰、槓、胡。牌牆摸完流局，莊家連莊。'],
       ['小技巧', '先打孤張字牌和邊張（1、9），保留中間的搭子；注意三家捨牌，避免放槍給電腦。']
     ],
     gword: [
