@@ -591,7 +591,7 @@ h2,h3{color:#6A1B9A}
 <div class="app" lang="zh-Hant">
   <div class="top">
     <h1>工具</h1>
-    <span class="ver" id="verNo">v2026.12.27.15</span>
+    <span class="ver" id="verNo">v2026.12.27.16</span>
     <button type="button" class="chip" id="btnLv">Lv.1</button>
     <button type="button" class="chip" id="btnSfx" aria-pressed="true" aria-label="音效開關">🔊 音效</button>
     <div class="seg fsseg" id="fsSeg" role="group" aria-label="字體大小">
@@ -2434,6 +2434,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     art.style.cssText = 'text-align:left;line-height:1.75;font-size:calc(16px*var(--fs));max-height:46dvh;overflow:auto;padding:12px;border-radius:12px;background:#FFF7E8;color:#1F2937;border:2px solid #F59E0B;margin-top:10px;white-space:pre-wrap';
     var artZh = el('div', '', p); artZh.id = 'nArtZh';
     artZh.style.cssText = 'text-align:left;line-height:1.75;font-size:calc(16px*var(--fs));max-height:46dvh;overflow:auto;padding:12px;border-radius:12px;background:#EEF6FF;color:#1F2937;border:2px solid #3B82F6;margin-top:10px;white-space:pre-wrap;display:none';
+    var hn = el('div', '', p); hn.id = 'nHN';
+    hn.style.cssText = 'text-align:left;line-height:1.6;font-size:calc(15px*var(--fs));padding:12px;border-radius:12px;background:#FFF1F2;color:#1F2937;border:2px solid #E63E7B;margin-top:10px';
+    hn.textContent = '抓取重要 AI 新聞標題中…';
     var row = el('div', 'pbar', s);
     btn(row, 'wbtn ok', '▶ 真人朗讀', function () {
       var a = $('nAudio'); if (!a || !a.src) return;
@@ -2449,7 +2452,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     var d = document.createElement('div');
     d.innerHTML = html || '';
     var t = (d.textContent || '').replace(/https?:\/\/\S+/g, ' ').replace(/\s+/g, ' ').trim();
-    return t.slice(0, 1800);
+    ['NEW:', 'Spotify:', 'Apple Podcasts', 'Learn more about', 'Sponsors', 'Check out', 'Get started at'].forEach(function (k) {
+      var i = t.indexOf(k);
+      if (i > 60) t = t.slice(0, i).trim();
+    });
+    return t.slice(0, 1200);
   }
   function newsShow() {
     var n = NEWS.cur;
@@ -2552,6 +2559,32 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       newsTranslateText(chunks[i], function (zh) { out.push(zh); i++; next(); });
     })();
   }
+  function newsHN() {
+    var since = Math.floor(Date.now() / 1000) - 86400 * 2;
+    var url = 'https://hn.algolia.com/api/v1/search?query=' + encodeURIComponent('AI') +
+      '&tags=story&hitsPerPage=30&numericFilters=' + encodeURIComponent('created_at_i>' + since + ',points>25');
+    fetch(url).then(function (r) { return r.json(); }).then(function (j) {
+      var hits = (j.hits || []).filter(function (h) {
+        return h.title && /\bAI\b|OpenAI|Anthropic|Google|Nvidia|LLM|GPT|Claude|Gemini|model|agent/i.test(h.title);
+      }).sort(function (a, b) { return (b.points || 0) - (a.points || 0); }).slice(0, 5);
+      var box = $('nHN');
+      if (!box) return;
+      box.innerHTML = '';
+      var h = el('div', '', box);
+      h.style.cssText = 'font-weight:900;margin-bottom:6px';
+      h.textContent = '🔥 近兩天重要 AI 新聞（依熱度）';
+      hits.forEach(function (hit, i) {
+        var a = el('a', '', box);
+        a.href = hit.url || ('https://news.ycombinator.com/item?id=' + hit.objectID);
+        a.target = '_blank'; a.rel = 'noopener';
+        a.style.cssText = 'display:block;color:#9D174D;font-weight:700;margin:7px 0;text-decoration:none';
+        a.textContent = (i + 1) + '. ' + hit.title + '（熱度 ' + hit.points + '）';
+      });
+      if (!hits.length) box.textContent = '今天暫無重要 AI 新聞標題';
+    }).catch(function () {
+      var box = $('nHN'); if (box) box.textContent = '重要新聞標題抓取失敗';
+    });
+  }
   function newsLoad() {
     if (NEWS.list.length) { newsShow(); return; }
     if ($('nEn')) $('nEn').textContent = '抓取今日 AI 新聞中…';
@@ -2577,9 +2610,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
           });
         }
         if (!NEWS.list.length) throw new Error('empty');
+        var bad = /holiday|hack|things to build|gift|best of|replay|bonus|how we got here/i;
+        var good = /openai|google|anthropic|nvidia|model|chip|economy|policy|regulation|agent|gpt|gemini|claude|microsoft|meta|china|investment|billion/i;
+        NEWS.list.forEach(function (n, i) {
+          n.score = (good.test(n.title) ? 10 : 0) + (good.test(n.desc) ? 4 : 0)
+            - (bad.test(n.title) ? 20 : 0) - i * 0.7;
+        });
+        NEWS.list.sort(function (a, b) { return b.score - a.score; });
         NEWS.idx = 0; NEWS.cur = NEWS.list[0];
         newsShow();
-        wMsg('每日 AI 新聞：真人朗讀＋英文長文，中文翻譯按按鈕');
+        wMsg('每日 AI 新聞：重要新聞挑選＋真人朗讀，中文翻譯按按鈕');
+        newsHN();
       })
       .catch(function () {
         if ($('nEn')) $('nEn').textContent = '新聞抓取失敗，檢查網路後按「換一則」重試';
@@ -3056,7 +3097,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
 
   /* 遊戲模組拆檔懶載入：點選時才載入 g-<id>.js，模組註冊到 GAMES */
   var GAMES = {};
-  var GVER = '20261227.15';
+  var GVER = '20261227.16';
   window.GAMES = GAMES;
   window.GB = GB; window.GAME = GAME; window.FX = FX; window.WORDS = WORDS;
   window.el = el; window.gStats = gStats; window.gMsg = gMsg; window.gBest = gBest;
