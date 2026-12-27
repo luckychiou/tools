@@ -591,7 +591,7 @@ h2,h3{color:#6A1B9A}
 <div class="app" lang="zh-Hant">
   <div class="top">
     <h1>工具</h1>
-    <span class="ver" id="verNo">v2026.12.27.13</span>
+    <span class="ver" id="verNo">v2026.12.27.14</span>
     <button type="button" class="chip" id="btnLv">Lv.1</button>
     <button type="button" class="chip" id="btnSfx" aria-pressed="true" aria-label="音效開關">🔊 音效</button>
     <div class="seg fsseg" id="fsSeg" role="group" aria-label="字體大小">
@@ -2430,9 +2430,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     audio.preload = 'metadata';
     el('div', 'fez', p).id = 'nMeta';
     var art = el('div', '', p); art.id = 'nArt';
-    art.style.cssText = 'text-align:left;line-height:1.75;font-size:calc(16px*var(--fs));max-height:46dvh;overflow:auto;padding:12px;border-radius:12px;background:#FFF7E8;border:2px solid #F59E0B;margin-top:10px;white-space:pre-wrap';
+    art.style.cssText = 'text-align:left;line-height:1.75;font-size:calc(16px*var(--fs));max-height:46dvh;overflow:auto;padding:12px;border-radius:12px;background:#FFF7E8;color:#1F2937;border:2px solid #F59E0B;margin-top:10px;white-space:pre-wrap';
     var artZh = el('div', '', p); artZh.id = 'nArtZh';
-    artZh.style.cssText = 'text-align:left;line-height:1.75;font-size:calc(16px*var(--fs));max-height:46dvh;overflow:auto;padding:12px;border-radius:12px;background:#EEF6FF;border:2px solid #3B82F6;margin-top:10px;white-space:pre-wrap;display:none';
+    artZh.style.cssText = 'text-align:left;line-height:1.75;font-size:calc(16px*var(--fs));max-height:46dvh;overflow:auto;padding:12px;border-radius:12px;background:#EEF6FF;color:#1F2937;border:2px solid #3B82F6;margin-top:10px;white-space:pre-wrap;display:none';
     var row = el('div', 'pbar', s);
     btn(row, 'wbtn ok', '▶ 真人朗讀', function () {
       var a = $('nAudio'); if (!a || !a.src) return;
@@ -3012,7 +3012,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
 
   /* 遊戲模組拆檔懶載入：點選時才載入 g-<id>.js，模組註冊到 GAMES */
   var GAMES = {};
-  var GVER = '20261227.13';
+  var GVER = '20261227.14';
   window.GAMES = GAMES;
   window.GB = GB; window.GAME = GAME; window.FX = FX; window.WORDS = WORDS;
   window.el = el; window.gStats = gStats; window.gMsg = gMsg; window.gBest = gBest;
