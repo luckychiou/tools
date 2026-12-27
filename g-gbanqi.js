@@ -66,7 +66,7 @@ GAMES.gbanqi = (function () {
       var b = el('button', 'bq-cell', gridEl);
       b.type = 'button';
       if (!p) { b.classList.add('bq-empty'); }
-      else if (!p.face) { b.classList.add('bq-back'); b.textContent = '棋'; }
+      else if (!p.face) { b.classList.add('bq-back'); b.setAttribute('aria-label', '未翻開'); }
       else {
         b.classList.add(p.color === 'red' ? 'bq-red' : 'bq-black');
         b.textContent = (p.color === 'red' ? RED : BLACK)[p.rank];

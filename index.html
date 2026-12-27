@@ -455,7 +455,7 @@ h1{background:linear-gradient(90deg,#F97316,#E63E7B,#7C3AED,#2563EB);-webkit-bac
 .bq-root{display:flex;flex-direction:column;gap:8px}
 .bq-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;background:linear-gradient(160deg,#F59E0B,#B45309);border:3px solid #92400E;border-radius:14px;padding:8px}
 .bq-cell{aspect-ratio:1;border:0;border-radius:50%;font-size:calc(19px*var(--fs));font-weight:900;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 7px rgba(0,0,0,.35);padding:0}
-.bq-back{background:radial-gradient(circle at 35% 30%,#FDE68A,#D97706);color:#92400E;border:2.5px solid #92400E}
+.bq-back{background:radial-gradient(circle at 50% 50%,#B45309 0 28%,#F59E0B 30% 55%,#92400E 57% 100%);border:2.5px solid #78350F}
 .bq-red{background:radial-gradient(circle at 35% 30%,#FFF7ED,#FED7AA);color:#C62828;border:2.5px solid #C62828}
 .bq-black{background:radial-gradient(circle at 35% 30%,#F8FAFC,#CBD5E1);color:#1B2340;border:2.5px solid #1B2340}
 .bq-empty{background:rgba(255,255,255,.18);box-shadow:none;cursor:default}
@@ -569,7 +569,7 @@ h2,h3{color:#6A1B9A}
 <div class="app" lang="zh-Hant">
   <div class="top">
     <h1>工具</h1>
-    <span class="ver" id="verNo">v2026.12.27.2</span>
+    <span class="ver" id="verNo">v2026.12.27.3</span>
     <button type="button" class="chip" id="btnLv">Lv.1</button>
     <button type="button" class="chip" id="btnSfx" aria-pressed="true" aria-label="音效開關">🔊 音效</button>
     <div class="seg fsseg" id="fsSeg" role="group" aria-label="字體大小">
@@ -2754,7 +2754,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
 
   /* 遊戲模組拆檔懶載入：點選時才載入 g-<id>.js，模組註冊到 GAMES */
   var GAMES = {};
-  var GVER = '20261227.2';
+  var GVER = '20261227.3';
   window.GAMES = GAMES;
   window.GB = GB; window.GAME = GAME; window.FX = FX; window.WORDS = WORDS;
   window.el = el; window.gStats = gStats; window.gMsg = gMsg; window.gBest = gBest;
