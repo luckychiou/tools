@@ -15,7 +15,7 @@
 <meta property="og:description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附二十二款小遊戲與多益單字練習。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2218%22%20fill%3D%22%230B6B4E%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2210.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22/%3E%3Cpath%20d%3D%22M20%205.5v8M20%2026.5v8M5.5%2020h8M26.5%2020h8%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%222%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
 <title>工具及GAME</title>
-<meta name="claude:search" content="無線電工程小工具，含四個計算分頁與二十二款小遊戲。輸入兩點的度分秒座標與高度，算出水平距離、水平角與仰角；另有自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm 與瓦特互換，每頁都附公式與代入過程。遊戲分頁有 2048、貪吃蛇、消消樂、掃雷、打地鼠、棒球打擊、數獨、俄羅斯方塊、接龍、坦克大決戰、小精靈、Lode Runner、英文防衛戰、英文配對、拼字大師、句子重組、聽音辨字、英文接龍、單字消消樂、每日挑戰、台灣麻將、象棋暗棋，另有多益常用單字練習，十種模式：閃卡、英中互選、克漏字、拼字、配對、聽音選字、聽寫、放著聽、跟讀，附 KK 音標、發音、間隔重複與每日目標。綠色卡片式版面，手機與電腦皆可用，支援深色模式，離線也能跑。">
+<meta name="claude:search" content="無線電工程小工具，含四個計算分頁與二十二款小遊戲。輸入兩點的度分秒座標與高度，算出水平距離、水平角與仰角；另有自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm 與瓦特互換，每頁都附公式與代入過程。遊戲分頁有 2048、貪吃蛇、消消樂、掃雷、打地鼠、棒球打擊、數獨、俄羅斯方塊、接龍、坦克大決戰、小精靈、Lode Runner、英文防衛戰、英文配對、拼字大師、句子重組、聽音辨字、英文接龍、單字消消樂、每日挑戰、台灣麻將、象棋暗棋，另有多益常用單字練習，十一種模式：閃卡、英中互選、克漏字、拼字、配對、聽音選字、聽寫、放著聽、跟讀、1小時聽英文，附 KK 音標、發音、間隔重複與每日目標。綠色卡片式版面，手機與電腦皆可用，支援深色模式，離線也能跑。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -579,7 +579,7 @@ h2,h3{color:#6A1B9A}
 <div class="app" lang="zh-Hant">
   <div class="top">
     <h1>工具</h1>
-    <span class="ver" id="verNo">v2026.12.27.7</span>
+    <span class="ver" id="verNo">v2026.12.27.8</span>
     <button type="button" class="chip" id="btnLv">Lv.1</button>
     <button type="button" class="chip" id="btnSfx" aria-pressed="true" aria-label="音效開關">🔊 音效</button>
     <div class="seg fsseg" id="fsSeg" role="group" aria-label="字體大小">
@@ -852,6 +852,7 @@ h2,h3{color:#6A1B9A}
         <button type="button" data-m="dict" aria-pressed="false">聽寫</button>
         <button type="button" data-m="play" aria-pressed="false">放著聽</button>
         <button type="button" data-m="shadow" aria-pressed="false">跟讀</button>
+        <button type="button" data-m="hour" aria-pressed="false">1小時聽英文</button>
       </div>
     </div>
 
@@ -1905,9 +1906,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
 
   /* 畫面組件 */
   var PLAY = { on: false, tok: 0, timers: [] };
+  var HOUR = { left: 3600, timer: 0, done: 0 };
   function stopPlay() {
     PLAY.on = false; PLAY.tok++;
     PLAY.timers.forEach(clearTimeout); PLAY.timers = [];
+    if (HOUR.timer) { clearInterval(HOUR.timer); HOUR.timer = 0; }
+    var hb = $('hToggle'); if (hb) hb.textContent = '播放';
     var b = $('pToggle'); if (b) b.textContent = '播放';
   }
   function later(fn, ms) { var t = setTimeout(fn, ms); PLAY.timers.push(t); return t; }
@@ -2302,6 +2306,96 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     }), 1500);
   }
 
+  /* 1小時聽英文：200 單字連續聽滿 60 分鐘，含倒數與進度 */
+  function hourFmt(sec) {
+    var m = Math.floor(sec / 60), ss = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (ss < 10 ? '0' : '') + ss;
+  }
+  function hourStart() {
+    WD.q = queue(WORDS.length); WD.qi = 0;
+    HOUR.left = 3600; HOUR.done = 0;
+    var s = stage();
+    var p = el('div', 'pstage', s);
+    el('div', 'fw', p).id = 'hWord';
+    el('div', 'fk', p).id = 'hKk';
+    el('div', 'fz', p).id = 'hZh';
+    el('div', 'fe', p).id = 'hEn';
+    el('div', 'fez', p).id = 'hEz';
+    var barWrap = el('div', '', p);
+    barWrap.style.cssText = 'height:16px;border-radius:999px;background:#E9E2F5;overflow:hidden;margin:14px 0 6px';
+    var bar = el('div', '', barWrap); bar.id = 'hBar';
+    bar.style.cssText = 'height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#F97316,#E63E7B,#7C3AED);transition:width 1s linear';
+    el('div', 'fez', p).id = 'hTime';
+    var row = el('div', 'pbar', s);
+    btn(row, 'wbtn', '上一個', function () { stopPlay(); WD.qi = Math.max(0, WD.qi - 1); hourShow(); });
+    var t = btn(row, 'wbtn ok', '播放', hourToggle); t.id = 'hToggle';
+    btn(row, 'wbtn', '下一個', function () { var was = PLAY.on; stopPlay(); WD.qi++; hourShow(); if (was) hourToggle(); });
+    btn(row, 'wbtn', '重來1小時', function () { stopPlay(); hourStart(); });
+    hourShow();
+    wMsg('按播放開始 1 小時聽英文：單字、中文、例句輪流唸，聽滿 60 分鐘自動結束');
+  }
+  function hourShow() {
+    if (WD.qi >= WD.q.length) { WD.q = queue(WORDS.length); WD.qi = 0; }
+    var w = WORDS[WD.q[WD.qi]];
+    if (!$('hWord')) return;
+    $('hWord').textContent = w[0];
+    $('hKk').textContent = '[' + w[5] + ']';
+    $('hZh').textContent = w[2];
+    $('hEn').textContent = w[3];
+    $('hEz').textContent = w[4];
+    var pct = Math.round((3600 - HOUR.left) / 3600 * 100);
+    $('hBar').style.width = pct + '%';
+    $('hTime').textContent = '已聽 ' + hourFmt(3600 - HOUR.left) + '／60:00，剩 ' + hourFmt(HOUR.left) + '，完成 ' + HOUR.done + ' 個單字';
+    wStats([['剩餘', hourFmt(HOUR.left)], ['進度', pct + '%'], ['單字', String(HOUR.done)]]);
+  }
+  function hourToggle() {
+    if (PLAY.on) { stopPlay(); wMsg('已暫停，剩 ' + hourFmt(HOUR.left)); return; }
+    if (HOUR.left <= 0) { hourStart(); }
+    PLAY.on = true; $('hToggle').textContent = '暫停';
+    wMsg('');
+    HOUR.timer = setInterval(function () {
+      HOUR.left--;
+      if (HOUR.left % 600 === 0 && HOUR.left > 0) wMsg('已聽 ' + (60 - HOUR.left / 60) + ' 分鐘，繼續加油');
+      if (HOUR.left <= 0) {
+        HOUR.left = 0; stopPlay(); hourShow();
+        sfx('win'); buzz([60, 80, 60]); addXp(60); save();
+        wMsg('🎉 1 小時聽英文完成！共聽 ' + HOUR.done + ' 個單字，+60 XP', 'win');
+        return;
+      }
+      hourShow();
+    }, 1000);
+    hourStep();
+  }
+  function hourStep() {
+    if (!PLAY.on) return;
+    var tok = PLAY.tok, w = WORDS[WD.q[WD.qi]];
+    var go = function (fn) { return function () { if (PLAY.on && tok === PLAY.tok) fn(); }; };
+    var ex = extraSent(w);
+    speak(w[0]);
+    later(go(function () {
+      speak(w[2], true);
+      later(go(function () {
+        speak(w[3]);
+        later(go(function () {
+          speak(w[4], true);
+          later(go(function () {
+            speak(ex[0][0]);
+            later(go(function () {
+              speak(ex[1][0]);
+              later(go(function () {
+                speak(w[0]);
+                later(go(function () {
+                  grade(WD.q[WD.qi], true); HOUR.done++; save();
+                  WD.qi++; hourShow(); hourStep();
+                }), 2200);
+              }), 3000);
+            }), 3000);
+          }), 3000);
+        }), 3400);
+      }), 1400);
+    }), 1500);
+  }
+
   /* 跟讀 */
   var SRClass = (function () {
     try { return window.SpeechRecognition || window.webkitSpeechRecognition || null; } catch (e) { return null; }
@@ -2370,9 +2464,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
   var MODES = {
     card: cardStart, en2zh: pickStart, zh2en: pickStart, cloze: pickStart,
     spell: typeStart, match: matchStart, lpick: pickStart, dict: typeStart,
-    play: playStart, shadow: shadowStart
+    play: playStart, shadow: shadowStart, hour: hourStart
   };
-  var HEAR = { lpick: 1, dict: 1, play: 1, shadow: 1 };
+  var HEAR = { lpick: 1, dict: 1, play: 1, shadow: 1, hour: 1 };
   function wMode(m, keep) {
     if (!MODES[m]) m = 'card';
     hush();
@@ -2771,7 +2865,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
 
   /* 遊戲模組拆檔懶載入：點選時才載入 g-<id>.js，模組註冊到 GAMES */
   var GAMES = {};
-  var GVER = '20261227.7';
+  var GVER = '20261227.8';
   window.GAMES = GAMES;
   window.GB = GB; window.GAME = GAME; window.FX = FX; window.WORDS = WORDS;
   window.el = el; window.gStats = gStats; window.gMsg = gMsg; window.gBest = gBest;
