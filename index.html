@@ -591,7 +591,7 @@ h2,h3{color:#6A1B9A}
 <div class="app" lang="zh-Hant">
   <div class="top">
     <h1>工具</h1>
-    <span class="ver" id="verNo">v2026.12.27.14</span>
+    <span class="ver" id="verNo">v2026.12.27.15</span>
     <button type="button" class="chip" id="btnLv">Lv.1</button>
     <button type="button" class="chip" id="btnSfx" aria-pressed="true" aria-label="音效開關">🔊 音效</button>
     <div class="seg fsseg" id="fsSeg" role="group" aria-label="字體大小">
@@ -2428,6 +2428,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     var audio = el('audio', '', p); audio.id = 'nAudio'; audio.controls = true;
     audio.style.cssText = 'width:100%;margin:12px 0 4px';
     audio.preload = 'metadata';
+    audio.addEventListener('timeupdate', newsSync);
     el('div', 'fez', p).id = 'nMeta';
     var art = el('div', '', p); art.id = 'nArt';
     art.style.cssText = 'text-align:left;line-height:1.75;font-size:calc(16px*var(--fs));max-height:46dvh;overflow:auto;padding:12px;border-radius:12px;background:#FFF7E8;color:#1F2937;border:2px solid #F59E0B;margin-top:10px;white-space:pre-wrap';
@@ -2457,7 +2458,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     $('nEn').textContent = n.title;
     $('nZh').textContent = n.titleZh || '標題翻譯中…';
     $('nMeta').textContent = '真人朗讀（主持人 NLW）・長度 ' + (n.dur || '') + '・第 ' + (NEWS.idx + 1) + '／' + NEWS.list.length + ' 則';
-    $('nArt').textContent = n.desc;
+    newsRenderArt(n);
     var az = $('nArtZh');
     az.style.display = n.descZh ? '' : 'none';
     az.textContent = n.descZh || '';
@@ -2467,6 +2468,49 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     }
     wStats([['日期', n.date], ['長度', n.dur || '—'], ['第', (NEWS.idx + 1) + '／' + NEWS.list.length]]);
     if (!n.titleZh) newsTranslateText(n.title, function (zh) { n.titleZh = zh; if (NEWS.cur === n) newsShow(); });
+  }
+  function newsSentences(text) {
+    return text.match(/[^.!?]+[.!?]+\s*/g) || [text];
+  }
+  function newsRenderArt(n) {
+    var box = $('nArt');
+    box.innerHTML = '';
+    NEWS.sents = newsSentences(n.desc);
+    NEWS.sentEls = NEWS.sents.map(function (sent, i) {
+      var sp = el('span', '', box);
+      sp.textContent = sent;
+      sp.style.cssText = 'border-radius:6px;padding:1px 2px;cursor:pointer;transition:background .3s';
+      sp.addEventListener('click', function () {
+        var a = $('nAudio');
+        if (a && a.duration) {
+          var total = NEWS.sents.join('').length;
+          var pos = NEWS.sents.slice(0, i).join('').length;
+          a.currentTime = a.duration * pos / total;
+          a.play();
+        }
+      });
+      return sp;
+    });
+    NEWS.curSent = -1;
+  }
+  function newsSync() {
+    var a = $('nAudio');
+    if (!a || !a.duration || !NEWS.sents) return;
+    var total = NEWS.sents.join('').length;
+    var pos = a.currentTime / a.duration * total;
+    var acc = 0, idx = NEWS.sents.length - 1;
+    for (var i = 0; i < NEWS.sents.length; i++) {
+      acc += NEWS.sents[i].length;
+      if (pos < acc) { idx = i; break; }
+    }
+    if (idx === NEWS.curSent) return;
+    NEWS.curSent = idx;
+    NEWS.sentEls.forEach(function (sp, i) {
+      sp.style.background = i === idx ? '#FDE68A' : '';
+      sp.style.fontWeight = i === idx ? '800' : '';
+    });
+    var cur = NEWS.sentEls[idx];
+    if (cur) cur.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
   function newsNext() {
     if (!NEWS.list.length) { newsLoad(); return; }
@@ -3012,7 +3056,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
 
   /* 遊戲模組拆檔懶載入：點選時才載入 g-<id>.js，模組註冊到 GAMES */
   var GAMES = {};
-  var GVER = '20261227.14';
+  var GVER = '20261227.15';
   window.GAMES = GAMES;
   window.GB = GB; window.GAME = GAME; window.FX = FX; window.WORDS = WORDS;
   window.el = el; window.gStats = gStats; window.gMsg = gMsg; window.gBest = gBest;
