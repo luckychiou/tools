@@ -591,7 +591,7 @@ h2,h3{color:#6A1B9A}
 <div class="app" lang="zh-Hant">
   <div class="top">
     <h1>工具</h1>
-    <span class="ver" id="verNo">v2026.12.27.12</span>
+    <span class="ver" id="verNo">v2026.12.27.13</span>
     <button type="button" class="chip" id="btnLv">Lv.1</button>
     <button type="button" class="chip" id="btnSfx" aria-pressed="true" aria-label="音效開關">🔊 音效</button>
     <div class="seg fsseg" id="fsSeg" role="group" aria-label="字體大小">
@@ -2417,86 +2417,130 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     }), 1500);
   }
 
-  /* 每日AI新聞：Hacker News 熱門 AI 新聞，中英對照＋朗讀，每天一則 */
+  /* 每日AI新聞：The AI Daily Brief 真人朗讀（每日更新）＋長文＋中英對照 */
+  var NEWS = { list: [], idx: 0, cur: null };
   function newsStart() {
     var s = stage();
     var p = el('div', 'pstage', s);
     el('div', 'fk', p).id = 'nDate';
     el('div', 'fe', p).id = 'nEn';
     el('div', 'fz', p).id = 'nZh';
+    var audio = el('audio', '', p); audio.id = 'nAudio'; audio.controls = true;
+    audio.style.cssText = 'width:100%;margin:12px 0 4px';
+    audio.preload = 'metadata';
     el('div', 'fez', p).id = 'nMeta';
+    var art = el('div', '', p); art.id = 'nArt';
+    art.style.cssText = 'text-align:left;line-height:1.75;font-size:calc(16px*var(--fs));max-height:46dvh;overflow:auto;padding:12px;border-radius:12px;background:#FFF7E8;border:2px solid #F59E0B;margin-top:10px;white-space:pre-wrap';
+    var artZh = el('div', '', p); artZh.id = 'nArtZh';
+    artZh.style.cssText = 'text-align:left;line-height:1.75;font-size:calc(16px*var(--fs));max-height:46dvh;overflow:auto;padding:12px;border-radius:12px;background:#EEF6FF;border:2px solid #3B82F6;margin-top:10px;white-space:pre-wrap;display:none';
     var row = el('div', 'pbar', s);
-    btn(row, 'wbtn ok', '🔊 唸英文', function () { if (NEWS.cur) speak(NEWS.cur.title); });
-    btn(row, 'wbtn', '🔊 唸中文', function () { if (NEWS.cur && NEWS.cur.zh) speak(NEWS.cur.zh, true); });
-    btn(row, 'wbtn', '中英都唸', function () {
-      if (!NEWS.cur) return;
-      speak(NEWS.cur.title);
-      later(function () { if (NEWS.cur && NEWS.cur.zh) speak(NEWS.cur.zh, true); }, 4500);
+    btn(row, 'wbtn ok', '▶ 真人朗讀', function () {
+      var a = $('nAudio'); if (!a || !a.src) return;
+      if (a.paused) a.play(); else a.pause();
     });
-    btn(row, 'wbtn', '換一則', function () { newsLoad(true); });
-    var linkRow = el('div', 'pbar', s);
-    var a = el('a', 'wbtn', linkRow); a.id = 'nLink'; a.target = '_blank'; a.rel = 'noopener';
-    a.textContent = '看原文'; a.style.display = 'none';
-    newsLoad(false);
+    btn(row, 'wbtn', '0.75×', function () { var a = $('nAudio'); if (a) a.playbackRate = 0.75; wMsg('語速 0.75×'); });
+    btn(row, 'wbtn', '1×', function () { var a = $('nAudio'); if (a) a.playbackRate = 1; wMsg('語速 1×'); });
+    btn(row, 'wbtn', '中文翻譯', function () { newsTranslateArt(); });
+    btn(row, 'wbtn', '換一則', function () { newsNext(); });
+    newsLoad();
   }
-  var NEWS = { cur: null, list: [], idx: 0 };
+  function newsClean(html) {
+    var d = document.createElement('div');
+    d.innerHTML = html || '';
+    var t = (d.textContent || '').replace(/https?:\/\/\S+/g, ' ').replace(/\s+/g, ' ').trim();
+    return t.slice(0, 1800);
+  }
   function newsShow() {
     var n = NEWS.cur;
     if (!n || !$('nEn')) return;
-    var d = new Date();
-    $('nDate').textContent = '📰 ' + d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate() + ' AI 新聞';
+    $('nDate').textContent = '📰 The AI Daily Brief・' + n.date;
     $('nEn').textContent = n.title;
-    $('nZh').textContent = n.zh || '翻譯中…';
-    $('nMeta').textContent = '來源 Hacker News・熱度 ' + (n.points || 0) + '・留言 ' + (n.comments || 0);
-    var a = $('nLink');
-    if (n.url) { a.href = n.url; a.style.display = ''; } else a.style.display = 'none';
-    wStats([['日期', (d.getMonth() + 1) + '/' + d.getDate()], ['熱度', String(n.points || 0)], ['第', (NEWS.idx + 1) + '／' + NEWS.list.length]]);
+    $('nZh').textContent = n.titleZh || '標題翻譯中…';
+    $('nMeta').textContent = '真人朗讀（主持人 NLW）・長度 ' + (n.dur || '') + '・第 ' + (NEWS.idx + 1) + '／' + NEWS.list.length + ' 則';
+    $('nArt').textContent = n.desc;
+    var az = $('nArtZh');
+    az.style.display = n.descZh ? '' : 'none';
+    az.textContent = n.descZh || '';
+    var a = $('nAudio');
+    if (a.getAttribute('data-src') !== n.audio) {
+      a.src = n.audio; a.setAttribute('data-src', n.audio);
+    }
+    wStats([['日期', n.date], ['長度', n.dur || '—'], ['第', (NEWS.idx + 1) + '／' + NEWS.list.length]]);
+    if (!n.titleZh) newsTranslateText(n.title, function (zh) { n.titleZh = zh; if (NEWS.cur === n) newsShow(); });
   }
-  function newsTranslate(n) {
-    var done = function (zh) { n.zh = zh; if (NEWS.cur === n) newsShow(); };
-    var url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(n.title) + '&langpair=en|zh-TW';
+  function newsNext() {
+    if (!NEWS.list.length) { newsLoad(); return; }
+    NEWS.idx = (NEWS.idx + 1) % NEWS.list.length;
+    NEWS.cur = NEWS.list[NEWS.idx];
+    newsShow();
+  }
+  function newsTranslateText(text, done) {
+    var url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text.slice(0, 480)) + '&langpair=en|zh-TW';
     fetch(url).then(function (r) { return r.json(); }).then(function (j) {
       var zh = (j && j.responseData && j.responseData.translatedText) || '';
       if (zh && zh.indexOf('MYMEMORY WARNING') < 0) { done(zh); return; }
       throw new Error('quota');
     }).catch(function () {
-      var g = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-TW&dt=t&q=' + encodeURIComponent(n.title);
+      var g = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-TW&dt=t&q=' + encodeURIComponent(text.slice(0, 480));
       fetch(g).then(function (r) { return r.json(); }).then(function (j) {
-        var zh = (j && j[0] && j[0][0] && j[0][0][0]) || '';
-        done(zh || '（翻譯暫時無法取得，可先唸英文）');
-      }).catch(function () { done('（翻譯暫時無法取得，可先唸英文）'); });
+        var zh = '';
+        if (j && j[0]) j[0].forEach(function (seg) { if (seg && seg[0]) zh += seg[0]; });
+        done(zh || '（翻譯暫時無法取得）');
+      }).catch(function () { done('（翻譯暫時無法取得）'); });
     });
   }
-  function newsLoad(next) {
-    if (next && NEWS.list.length) {
-      NEWS.idx = (NEWS.idx + 1) % NEWS.list.length;
-      NEWS.cur = NEWS.list[NEWS.idx];
-      newsShow();
-      if (!NEWS.cur.zh) newsTranslate(NEWS.cur);
-      return;
-    }
+  function newsTranslateArt() {
+    var n = NEWS.cur;
+    if (!n) return;
+    if (n.descZh) { newsShow(); return; }
+    wMsg('翻譯整篇文章中…');
+    var chunks = [];
+    var text = n.desc;
+    while (text.length) { chunks.push(text.slice(0, 450)); text = text.slice(450); }
+    var out = [], i = 0;
+    (function next() {
+      if (i >= chunks.length) {
+        n.descZh = out.join('');
+        wMsg('翻譯完成');
+        if (NEWS.cur === n) newsShow();
+        return;
+      }
+      newsTranslateText(chunks[i], function (zh) { out.push(zh); i++; next(); });
+    })();
+  }
+  function newsLoad() {
+    if (NEWS.list.length) { newsShow(); return; }
     if ($('nEn')) $('nEn').textContent = '抓取今日 AI 新聞中…';
-    var since = Math.floor(Date.now() / 1000) - 86400 * 2;
-    var url = 'https://hn.algolia.com/api/v1/search?query=' + encodeURIComponent('AI artificial intelligence') +
-      '&tags=story&hitsPerPage=20&numericFilters=' + encodeURIComponent('created_at_i>' + since + ',points>20');
-    fetch(url).then(function (r) { return r.json(); }).then(function (j) {
-      var hits = (j.hits || []).filter(function (h) { return h.title; });
-      hits.sort(function (a, b) { return (b.points || 0) - (a.points || 0); });
-      NEWS.list = hits.slice(0, 10).map(function (h) {
-        return { title: h.title, url: h.url || ('https://news.ycombinator.com/item?id=' + h.objectID),
-          points: h.points, comments: h.num_comments, zh: '' };
+    fetch('https://anchor.fm/s/f7cac464/podcast/rss')
+      .then(function (r) { return r.text(); })
+      .then(function (xml) {
+        var doc = new DOMParser().parseFromString(xml, 'text/xml');
+        var items = doc.querySelectorAll('item');
+        NEWS.list = [];
+        for (var i = 0; i < Math.min(14, items.length); i++) {
+          var it = items[i];
+          var enc = it.querySelector('enclosure');
+          var durEl = it.getElementsByTagName('itunes:duration')[0];
+          var pub = it.querySelector('pubDate');
+          var d = pub ? new Date(pub.textContent) : new Date();
+          NEWS.list.push({
+            title: (it.querySelector('title') || {}).textContent || '',
+            desc: newsClean((it.querySelector('description') || {}).textContent || ''),
+            audio: enc ? enc.getAttribute('url') : '',
+            dur: durEl ? durEl.textContent : '',
+            date: (d.getMonth() + 1) + '/' + d.getDate(),
+            titleZh: '', descZh: ''
+          });
+        }
+        if (!NEWS.list.length) throw new Error('empty');
+        NEWS.idx = 0; NEWS.cur = NEWS.list[0];
+        newsShow();
+        wMsg('每日 AI 新聞：真人朗讀＋英文長文，中文翻譯按按鈕');
+      })
+      .catch(function () {
+        if ($('nEn')) $('nEn').textContent = '新聞抓取失敗，檢查網路後按「換一則」重試';
+        wMsg('新聞抓取失敗', 'lose');
       });
-      if (!NEWS.list.length) throw new Error('empty');
-      // 依日期固定挑一則（每天不同、同一天固定），「換一則」可看其他
-      NEWS.idx = dayNo() % NEWS.list.length;
-      NEWS.cur = NEWS.list[NEWS.idx];
-      newsShow();
-      newsTranslate(NEWS.cur);
-      wMsg('每天一則 AI 新聞，中英對照，可按朗讀');
-    }).catch(function () {
-      if ($('nEn')) $('nEn').textContent = '新聞抓取失敗，檢查網路後按「換一則」重試';
-      wMsg('新聞抓取失敗', 'lose');
-    });
   }
 
   /* 跟讀 */
@@ -2968,7 +3012,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
 
   /* 遊戲模組拆檔懶載入：點選時才載入 g-<id>.js，模組註冊到 GAMES */
   var GAMES = {};
-  var GVER = '20261227.12';
+  var GVER = '20261227.13';
   window.GAMES = GAMES;
   window.GB = GB; window.GAME = GAME; window.FX = FX; window.WORDS = WORDS;
   window.el = el; window.gStats = gStats; window.gMsg = gMsg; window.gBest = gBest;
