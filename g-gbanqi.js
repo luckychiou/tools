@@ -173,84 +173,119 @@ GAMES.gbanqi = (function () {
     }
     return out.sort(function (a, b) { return b.gain - a.gain; });
   }
-  /* 三層搜尋：我走 → 對手最佳吃子 → 我最佳反吃 */
-  function searchScore(bd, aiColor) {
-    var opp = captureMoves(bd, myColor)[0];
-    if (!opp) return material(bd, aiColor);
-    var bd2 = bd.slice();
-    bd2[opp.to] = bd2[opp.from]; bd2[opp.from] = null;
-    var mine = captureMoves(bd2, aiColor)[0];
-    var v = material(bd2, aiColor);
-    if (mine) v += mine.gain * 0.8;
+  /* 完整 minimax 搜尋（alpha-beta）+ 局面評估 + 翻棋期望值 */
+  function allMoves(bd, color) {
+    var out = [];
+    for (var i = 0; i < 32; i++) {
+      var p = bd[i];
+      if (!p || !p.face || p.color !== color) continue;
+      movesFrom(i, bd).forEach(function (m) {
+        out.push({ from: i, to: m.to, capture: m.capture,
+          gain: m.capture ? VALUE[bd[m.to].rank] : 0 });
+      });
+    }
+    return out.sort(function (a, b) { return b.gain - a.gain; });
+  }
+  function evaluate(bd, aiColor) {
+    var v = material(bd, aiColor);
+    // 行動力與炮威脅
+    var myMob = 0, oppMob = 0;
+    for (var i = 0; i < 32; i++) {
+      var p = bd[i];
+      if (!p || !p.face) continue;
+      var ms = movesFrom(i, bd);
+      var threat = 0;
+      ms.forEach(function (m) { if (m.capture) threat = Math.max(threat, VALUE[bd[m.to].rank]); });
+      if (p.color === aiColor) { myMob += ms.length; v += threat * 0.18; }
+      else { oppMob += ms.length; v -= threat * 0.18; }
+      // 兵卒貼將帥加分、將帥被兵卒貼扣分
+      if (p.rank === 1) {
+        var r = Math.floor(i / COLS), c = i % COLS;
+        [[-1,0],[1,0],[0,-1],[0,1]].forEach(function (d) {
+          var rr = r + d[0], cc = c + d[1];
+          if (!inside(rr, cc)) return;
+          var q = bd[idx(rr, cc)];
+          if (q && q.face && q.rank === 7 && q.color !== p.color) {
+            v += (p.color === aiColor ? 26 : -26);
+          }
+        });
+      }
+    }
+    v += (myMob - oppMob) * 0.35;
+    return v;
+  }
+  function minimax(bd, depth, alpha, beta, aiColor, turnColor) {
+    if (depth === 0) return evaluate(bd, aiColor);
+    var moves = allMoves(bd, turnColor);
+    var hasFlip = bd.some(function (p) { return p && !p.face; });
+    if (!moves.length) {
+      if (hasFlip) return evaluate(bd, aiColor);
+      return turnColor === aiColor ? -10000 - depth : 10000 + depth;
+    }
+    var i, bd2, v;
+    if (turnColor === aiColor) {
+      v = -1e9;
+      for (i = 0; i < moves.length; i++) {
+        bd2 = bd.slice(); bd2[moves[i].to] = bd2[moves[i].from]; bd2[moves[i].from] = null;
+        v = Math.max(v, minimax(bd2, depth - 1, alpha, beta, aiColor, myColor));
+        alpha = Math.max(alpha, v);
+        if (beta <= alpha) break;
+      }
+      return v;
+    }
+    v = 1e9;
+    for (i = 0; i < moves.length; i++) {
+      bd2 = bd.slice(); bd2[moves[i].to] = bd2[moves[i].from]; bd2[moves[i].from] = null;
+      v = Math.min(v, minimax(bd2, depth - 1, alpha, beta, aiColor, aiColor));
+      beta = Math.min(beta, v);
+      if (beta <= alpha) break;
+    }
     return v;
   }
   function aiTurn() {
     if (over) return;
-    var LVL = (window.GLEVEL?GLEVEL():1);
-    if (LVL === 0 && Math.random() < 0.45) {
+    var LVL = (window.GLEVEL10?GLEVEL10():4);
+    var aiColor = myColor === 'red' ? 'black' : 'red';
+    if (Math.random() < [0.55,0.45,0.35,0.22,0.12,0.06,0.03,0,0,0][LVL]) {
       var facedown0 = [];
       board.forEach(function (pp, ii) { if (pp && !pp.face) facedown0.push(ii); });
       if (facedown0.length) { doFlip(facedown0[Math.floor(Math.random() * facedown0.length)], 'ai'); return; }
     }
-    var aiColor = myColor === 'red' ? 'black' : 'red';
-    var candidates = [];
-    var i, p;
-    for (i = 0; i < 32; i++) {
-      p = board[i];
-      if (!p || !p.face || p.color !== aiColor) continue;
-      movesFrom(i).forEach(function (m) { candidates.push({ from: i, to: m.to, capture: m.capture }); });
-    }
+    var depth = [1,1,2,2,3,3,4,4,5,5][LVL];
+    var candidates = allMoves(board, aiColor);
     var best = null, bestScore = -1e9;
     candidates.forEach(function (cand) {
       var bd = board.slice();
-      var capturedVal = bd[cand.to] ? VALUE[bd[cand.to].rank] : 0;
       bd[cand.to] = bd[cand.from]; bd[cand.from] = null;
-      var score = searchScore(bd, aiColor) + capturedVal * 0.35 + Math.random() * [14, 1.5, 0.2][LVL];
-      if (bd[cand.to].rank === 2) {
-        score += movesFrom(cand.to, bd).filter(function (m) { return m.capture; }).length * 7;
-      }
-      // 大棋被兵卒貼身威脅要扣分（searchScore 已含反吃，這裡再加重將帥安全）
-      if (bd[cand.to].rank === 7) {
-        var r = Math.floor(cand.to / COLS), c = cand.to % COLS;
-        [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(function (d) {
-          var rr = r + d[0], cc = c + d[1];
-          if (!inside(rr, cc)) return;
-          var q = bd[idx(rr, cc)];
-          if (q && q.face && q.color === myColor && q.rank === 1) score -= 45;
-        });
-      }
+      var score = minimax(bd, depth - 1, -1e9, 1e9, aiColor, myColor)
+        + cand.gain * 0.25 + Math.random() * [22,16,11,7,4,2.2,1.2,0.6,0.25,0.05][LVL];
       if (score > bestScore) { bestScore = score; best = cand; }
     });
-    /* 翻棋期望值：依剩餘未知棋組成計算，位置風險一併算 */
-    var unknown = board.filter(function (pp) { return pp && !pp.face; });
+    /* 翻棋期望值：依剩餘未知棋組成逐種模擬翻開後的局面 */
+    var unknownIdx = [];
+    board.forEach(function (pp, ii) { if (pp && !pp.face) unknownIdx.push(ii); });
     var flipBest = null, flipScore = -1e9;
-    if (unknown.length) {
-      var avgAi = 0, avgMy = 0, nAi = 0, nMy = 0;
-      unknown.forEach(function (pp) {
-        if (pp.color === aiColor) { avgAi += VALUE[pp.rank]; nAi++; }
-        else { avgMy += VALUE[pp.rank]; nMy++; }
+    if (unknownIdx.length) {
+      var pool = {};
+      unknownIdx.forEach(function (ii) {
+        var pp = board[ii], k = pp.color + pp.rank;
+        pool[k] = (pool[k] || 0) + 1;
       });
-      avgAi = nAi ? avgAi / nAi : 0;
-      avgMy = nMy ? avgMy / nMy : 0;
-      var pAi = nAi / unknown.length;
-      unknown.forEach(function (pp) {
-        var ii = board.indexOf(pp);
-        var r = Math.floor(ii / COLS), c = ii % COLS;
-        // 期望子力：翻出我方 +avgAi、翻出對方 -avgMy（未翻開原本以 22 計）
-        var score = material(board, aiColor) + pAi * (avgAi - 22) - (1 - pAi) * (avgMy - 22);
-        [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(function (d) {
-          var rr = r + d[0], cc = c + d[1];
-          if (!inside(rr, cc)) return;
-          var q = board[idx(rr, cc)];
-          if (!q || !q.face) return;
-          if (q.color === aiColor) score += VALUE[q.rank] * 0.3;
-          else score -= VALUE[q.rank] * 0.45;
+      var kinds = Object.keys(pool);
+      unknownIdx.forEach(function (ii) {
+        var ev = 0;
+        kinds.forEach(function (k) {
+          var prob = pool[k] / unknownIdx.length;
+          var bd = board.slice();
+          bd[ii] = { color: k.slice(0, k.length - 1), rank: +k.slice(-1), face: true,
+            ch: board[ii].ch };
+          ev += prob * minimax(bd, Math.max(0, depth - 2), -1e9, 1e9, aiColor, myColor);
         });
-        score += Math.random() * 2;
-        if (score > flipScore) { flipScore = score; flipBest = ii; }
+        ev += Math.random() * [14,10,7,4.5,2.5,1.4,0.8,0.4,0.15,0.03][LVL];
+        if (ev > flipScore) { flipScore = ev; flipBest = ii; }
       });
     }
-    if (best && (best.capture || flipBest === null || bestScore >= flipScore)) {
+    if (best && (flipBest === null || bestScore >= flipScore)) {
       doMove(best.from, best.to, 'ai'); return;
     }
     if (flipBest !== null) { doFlip(flipBest, 'ai'); return; }

@@ -482,7 +482,7 @@ h1{background:linear-gradient(90deg,#F97316,#E63E7B,#7C3AED,#2563EB);-webkit-bac
 .bq-info{font-size:calc(14px*var(--fs));font-weight:700;color:#6D28D9;min-height:20px}
 .glv{display:flex;align-items:center;gap:6px;margin-bottom:8px}
 .glv-label{font-weight:900;color:#6D28D9;font-size:calc(15px*var(--fs))}
-.glv-btn{min-height:40px;padding:4px 16px;border:2.5px solid #7C3AED;border-radius:999px;background:#fff;color:#6D28D9;font-weight:900;font-size:calc(15px*var(--fs));cursor:pointer;touch-action:manipulation}
+.glv{flex-wrap:wrap}.glv-btn{min-height:40px;min-width:42px;padding:4px 8px;border:2.5px solid #7C3AED;border-radius:999px;background:#fff;color:#6D28D9;font-weight:900;font-size:calc(15px*var(--fs));cursor:pointer;touch-action:manipulation}
 .glv-btn[aria-pressed="true"]{background:linear-gradient(90deg,#F97316,#E63E7B,#7C3AED);color:#fff;border-color:transparent}
 
 
@@ -591,7 +591,7 @@ h2,h3{color:#6A1B9A}
 <div class="app" lang="zh-Hant">
   <div class="top">
     <h1>工具</h1>
-    <span class="ver" id="verNo">v2026.12.27.11</span>
+    <span class="ver" id="verNo">v2026.12.27.12</span>
     <button type="button" class="chip" id="btnLv">Lv.1</button>
     <button type="button" class="chip" id="btnSfx" aria-pressed="true" aria-label="音效開關">🔊 音效</button>
     <div class="seg fsseg" id="fsSeg" role="group" aria-label="字體大小">
@@ -817,9 +817,17 @@ h2,h3{color:#6A1B9A}
     <div class="card gcard">
       <div class="glv" role="group" aria-label="難度等級">
         <span class="glv-label">等級</span>
-        <button type="button" class="glv-btn" data-lv="0" aria-pressed="false">簡單</button>
-        <button type="button" class="glv-btn" data-lv="1" aria-pressed="true">普通</button>
-        <button type="button" class="glv-btn" data-lv="2" aria-pressed="false">困難</button>
+        <button type="button" class="glv-btn" data-lv="0" aria-pressed="false">1</button>
+        <button type="button" class="glv-btn" data-lv="1" aria-pressed="false">2</button>
+        <button type="button" class="glv-btn" data-lv="2" aria-pressed="false">3</button>
+        <button type="button" class="glv-btn" data-lv="3" aria-pressed="false">4</button>
+        <button type="button" class="glv-btn" data-lv="4" aria-pressed="false">5</button>
+        <button type="button" class="glv-btn" data-lv="5" aria-pressed="false">6</button>
+        <button type="button" class="glv-btn" data-lv="6" aria-pressed="false">7</button>
+        <button type="button" class="glv-btn" data-lv="7" aria-pressed="false">8</button>
+        <button type="button" class="glv-btn" data-lv="8" aria-pressed="false">9</button>
+        <button type="button" class="glv-btn" data-lv="9" aria-pressed="false">10</button>
+        <span class="glv-label" id="glvName"></span>
       </div>
       <div class="gbar">
         <div class="gstat" id="gs1"><span class="gk"></span><span class="gv"></span></div>
@@ -2851,7 +2859,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
   /* ---------- 遊戲 ---------- */
   var GB = $('gBoard'), GMSGEL = $('gMsg'), GHINT = $('gHint'), GFLAG = $('gFlag');
   var GSEL = { g2048: $('selG2048'), gsnake: $('selGSnake'), gmatch: $('selGMatch'), gmine: $('selGMine'), gmole: $('selGMole'), gbat: $('selGBat'), gsud: $('selGSud'), gtetris: $('selGTetris'), gsol: $('selGSol'), gtank: $('selGTank'), gpac: $('selGPac'), glode: $('selGLode'), gword: $('selGWord'), gwmatch: $('selGWMatch'), gwspell: $('selGWSpell'), gwsent: $('selGWSent'), gwlisten: $('selGWListen'), gwchain: $('selGWChain'), gwpop: $('selGWPop'), gwdaily: $('selGWDaily'), gmj: $('selGMj'), gbanqi: $('selGBanqi') };
-  var GAME = { sel: 'g2048', level: 1, sudLv: 3, solDraw: 1, best: { g2048: 0, gsnake: 0, gmatch: 0, gmine: 0, gmole: 0, gbat: 0, gtetris: 0, gsol: 0, gtank: 0, gpac: 0, glode: 0, gword: 0, gwmatch: 0, gwspell: 0, gwsent: 0, gwlisten: 0, gwchain: 0, gwpop: 0, gwdaily: 0, gmj: 0, gbanqi: 0, gsud0: 0, gsud1: 0, gsud2: 0, gsud3: 0, gsud4: 0 } };
+  var GAME = { sel: 'g2048', level: 4, sudLv: 3, solDraw: 1, best: { g2048: 0, gsnake: 0, gmatch: 0, gmine: 0, gmole: 0, gbat: 0, gtetris: 0, gsol: 0, gtank: 0, gpac: 0, glode: 0, gword: 0, gwmatch: 0, gwspell: 0, gwsent: 0, gwlisten: 0, gwchain: 0, gwpop: 0, gwdaily: 0, gmj: 0, gbanqi: 0, gsud0: 0, gsud1: 0, gsud2: 0, gsud3: 0, gsud4: 0 } };
 
   function gStats(list) {
     [1, 2, 3].forEach(function (i) {
@@ -2960,7 +2968,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
 
   /* 遊戲模組拆檔懶載入：點選時才載入 g-<id>.js，模組註冊到 GAMES */
   var GAMES = {};
-  var GVER = '20261227.11';
+  var GVER = '20261227.12';
   window.GAMES = GAMES;
   window.GB = GB; window.GAME = GAME; window.FX = FX; window.WORDS = WORDS;
   window.el = el; window.gStats = gStats; window.gMsg = gMsg; window.gBest = gBest;
@@ -2970,7 +2978,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
   window.ewPick = ewPick; window.ewShuffle = ewShuffle;
   window.addXp = addXp; window.GFLAG = GFLAG; window.WD = WD;
   window.cssVar = cssVar; window.toast = toast; window.dayNo = dayNo; window.seen = seen;
-  window.GLEVEL = function () { return GAME.level || 0; };
+  window.GLEVEL10 = function () { return Math.min(9, Math.max(0, GAME.level || 0)); };
+  window.GLEVEL = function () { var l = window.GLEVEL10(); return l <= 2 ? 0 : l <= 6 ? 1 : 2; };
 
   function gMount(id) {
     var G = GAMES[id];
@@ -3219,16 +3228,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     }
     setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 80);
   });
+  var LVNAMES = ['入門', '新手', '輕鬆', '普通', '進階', '高手', '專家', '大師', '宗師', '神級'];
   function syncLevelBtns() {
     Array.prototype.forEach.call(document.querySelectorAll('.glv-btn'), function (b) {
       b.setAttribute('aria-pressed', String(+b.getAttribute('data-lv') === (GAME.level || 0)));
     });
+    var n = $('glvName'); if (n) n.textContent = LVNAMES[GAME.level || 0];
   }
   Array.prototype.forEach.call(document.querySelectorAll('.glv-btn'), function (b) {
     b.addEventListener('click', function () {
       GAME.level = +b.getAttribute('data-lv');
       syncLevelBtns(); save();
-      gMsg('等級：' + ['簡單', '普通', '困難'][GAME.level] + '，重新開始本局');
+      gMsg('等級 ' + (GAME.level + 1) + '（' + LVNAMES[GAME.level] + '），重新開始本局');
       var G = GAMES[GAME.sel]; if (G) G.reset();
     });
   });
@@ -3424,7 +3435,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     if (GSEL[saved.game.sel]) GAME.sel = saved.game.sel;
     if (saved.game.solDraw === 3 || saved.game.solDraw === 1) GAME.solDraw = saved.game.solDraw;
     if (saved.game.wordLv >= 0 && saved.game.wordLv <= 2) GAME.wordLv = saved.game.wordLv;
-    if (saved.game.level >= 0 && saved.game.level <= 2) GAME.level = saved.game.level;
+    if (saved.game.level >= 0 && saved.game.level <= 9) GAME.level = saved.game.level;
     syncLevelBtns();
     if (saved.game.daily && typeof saved.game.daily === 'object') GAME.daily = saved.game.daily;
     var sl = Number(saved.game.sudLv);
