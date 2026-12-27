@@ -24,13 +24,19 @@ GAMES.gbanqi = (function () {
       if (!inside(r1, c1)) return;
       var j = idx(r1, c1), q = board[j];
       if (p.rank === 2) {
-        // 炮：走一格到空格；跳過恰一個炮架吃翻開的敵棋
-        if (!q) { out.push({ to: j, capture: false }); return; }
-        var r2 = r1 + d[0], c2 = c1 + d[1];
-        while (inside(r2, c2) && !board[idx(r2, c2)]) { r2 += d[0]; c2 += d[1]; }
-        if (inside(r2, c2)) {
-          var k = idx(r2, c2), t = board[k];
-          if (t.face && t.color !== p.color) out.push({ to: k, capture: true });
+        // 炮：走一格到空格；吃子隔恰一個炮架跳吃（炮架可遠可近，炮架與目標之間不能有其他棋）
+        if (!q) out.push({ to: j, capture: false });
+        var r2 = r, c2 = c, screens = 0;
+        while (true) {
+          r2 += d[0]; c2 += d[1];
+          if (!inside(r2, c2)) break;
+          var cell = board[idx(r2, c2)];
+          if (!cell) continue;
+          screens++;
+          if (screens === 2) {
+            if (cell.face && cell.color !== p.color) out.push({ to: idx(r2, c2), capture: true });
+            break;
+          }
         }
       } else {
         if (!q) out.push({ to: j, capture: false });
