@@ -9,13 +9,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="工具及GAME">
-<meta name="description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附二十一款小遊戲與多益單字練習。">
+<meta name="description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附二十二款小遊戲與多益單字練習。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="工具及GAME">
-<meta property="og:description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附二十一款小遊戲與多益單字練習。">
+<meta property="og:description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附二十二款小遊戲與多益單字練習。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2218%22%20fill%3D%22%230B6B4E%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2210.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22/%3E%3Cpath%20d%3D%22M20%205.5v8M20%2026.5v8M5.5%2020h8M26.5%2020h8%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%222%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
 <title>工具及GAME</title>
-<meta name="claude:search" content="無線電工程小工具，含四個計算分頁與二十一款小遊戲。輸入兩點的度分秒座標與高度，算出水平距離、水平角與仰角；另有自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm 與瓦特互換，每頁都附公式與代入過程。遊戲分頁有 2048、貪吃蛇、消消樂、掃雷、打地鼠、棒球打擊、數獨、俄羅斯方塊、接龍、坦克大決戰、小精靈、Lode Runner、英文防衛戰、英文配對、拼字大師、句子重組、聽音辨字、英文接龍、單字消消樂、每日挑戰、台灣麻將，另有多益常用單字練習，十種模式：閃卡、英中互選、克漏字、拼字、配對、聽音選字、聽寫、放著聽、跟讀，附 KK 音標、發音、間隔重複與每日目標。綠色卡片式版面，手機與電腦皆可用，支援深色模式，離線也能跑。">
+<meta name="claude:search" content="無線電工程小工具，含四個計算分頁與二十二款小遊戲。輸入兩點的度分秒座標與高度，算出水平距離、水平角與仰角；另有自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm 與瓦特互換，每頁都附公式與代入過程。遊戲分頁有 2048、貪吃蛇、消消樂、掃雷、打地鼠、棒球打擊、數獨、俄羅斯方塊、接龍、坦克大決戰、小精靈、Lode Runner、英文防衛戰、英文配對、拼字大師、句子重組、聽音辨字、英文接龍、單字消消樂、每日挑戰、台灣麻將、象棋暗棋，另有多益常用單字練習，十種模式：閃卡、英中互選、克漏字、拼字、配對、聽音選字、聽寫、放著聽、跟讀，附 KK 音標、發音、間隔重複與每日目標。綠色卡片式版面，手機與電腦皆可用，支援深色模式，離線也能跑。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -452,6 +452,18 @@ h1{background:linear-gradient(90deg,#F97316,#E63E7B,#7C3AED,#2563EB);-webkit-bac
 .ew-popgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
 .ew-pop{min-height:52px;border:0;border-radius:10px;color:#fff;font-size:calc(12.5px*var(--fs));font-weight:800;cursor:pointer;touch-action:manipulation;padding:2px;word-break:break-all;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .ew-pop.sel{outline:3.5px solid #1B2340;filter:brightness(1.2)}
+.bq-root{display:flex;flex-direction:column;gap:8px}
+.bq-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;background:linear-gradient(160deg,#F59E0B,#B45309);border:3px solid #92400E;border-radius:14px;padding:8px}
+.bq-cell{aspect-ratio:1;border:0;border-radius:50%;font-size:calc(19px*var(--fs));font-weight:900;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 7px rgba(0,0,0,.35);padding:0}
+.bq-back{background:radial-gradient(circle at 35% 30%,#FDE68A,#D97706);color:#92400E;border:2.5px solid #92400E}
+.bq-red{background:radial-gradient(circle at 35% 30%,#FFF7ED,#FED7AA);color:#C62828;border:2.5px solid #C62828}
+.bq-black{background:radial-gradient(circle at 35% 30%,#F8FAFC,#CBD5E1);color:#1B2340;border:2.5px solid #1B2340}
+.bq-empty{background:rgba(255,255,255,.18);box-shadow:none;cursor:default}
+.bq-sel{outline:4px solid #00A676;filter:brightness(1.12)}
+.bq-move{outline:3.5px dashed #00A676}
+.bq-cap{outline:4px solid #E63E7B;filter:brightness(1.15)}
+.bq-info{font-size:calc(14px*var(--fs));font-weight:700;color:#6D28D9;min-height:20px}
+
 
 
 
@@ -557,7 +569,7 @@ h2,h3{color:#6A1B9A}
 <div class="app" lang="zh-Hant">
   <div class="top">
     <h1>工具</h1>
-    <span class="ver" id="verNo">v2026.12.27.1</span>
+    <span class="ver" id="verNo">v2026.12.27.2</span>
     <button type="button" class="chip" id="btnLv">Lv.1</button>
     <button type="button" class="chip" id="btnSfx" aria-pressed="true" aria-label="音效開關">🔊 音效</button>
     <div class="seg fsseg" id="fsSeg" role="group" aria-label="字體大小">
@@ -778,6 +790,7 @@ h2,h3{color:#6A1B9A}
       <button type="button" id="selGWPop" aria-pressed="false">單字消消樂</button>
       <button type="button" id="selGWDaily" aria-pressed="false">每日挑戰</button>
       <button type="button" id="selGMj" aria-pressed="false">台灣麻將</button>
+      <button type="button" id="selGBanqi" aria-pressed="false">象棋暗棋</button>
     </div>
     <div class="card gcard">
       <div class="gbar">
@@ -2392,9 +2405,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     ['mine', '🚩', '拆彈專家', '掃雷全部清完'],
     ['mole', '🔨', '手速驚人', '打地鼠拿到 200 分以上'],
     ['hr', '⚾', '全壘打', '棒球打擊擊出全壘打'],
-    ['all6', '🎮', '二十一款通吃', '二十一款遊戲都玩過'],
+    ['all6', '🎮', '二十二款通吃', '二十二款遊戲都玩過'],
     ['word', '🔤', '英文防衛員', '英文防衛戰得 300 分'],
     ['mj', '🀄', '麻將高手', '台灣麻將胡牌一次'],
+    ['banqi', '♟️', '暗棋高手', '象棋暗棋獲勝一次'],
     ['wmatch', '💑', '配對高手', '英文配對完成 3 回合'],
     ['wspell', '🔡', '拼字大師', '拼字大師得 700 分'],
     ['wsent', '📝', '句子高手', '句子重組得 500 分'],
@@ -2414,7 +2428,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     ['w50', '📚', '單字五十', '學會 50 個單字']
   ];
   var GNAME = { g2048: '2048', gsnake: '貪吃蛇', gmatch: '消消樂', gmine: '掃雷', gmole: '打地鼠', gbat: '棒球打擊',
-    gsud: '數獨', gtetris: '俄羅斯方塊', gsol: '接龍', gtank: '坦克大決戰', gpac: '小精靈', glode: 'Lode Runner', gword: '英文防衛戰', gwmatch: '英文配對', gwspell: '拼字大師', gwsent: '句子重組', gwlisten: '聽音辨字', gwchain: '英文接龍', gwpop: '單字消消樂', gwdaily: '每日挑戰', gmj: '台灣麻將', gsud0: '數獨（入門）', gsud1: '數獨（超簡單）', gsud2: '數獨（簡單）', gsud3: '數獨（普通）', gsud4: '數獨（難）' };
+    gsud: '數獨', gtetris: '俄羅斯方塊', gsol: '接龍', gtank: '坦克大決戰', gpac: '小精靈', glode: 'Lode Runner', gword: '英文防衛戰', gwmatch: '英文配對', gwspell: '拼字大師', gwsent: '句子重組', gwlisten: '聽音辨字', gwchain: '英文接龍', gwpop: '單字消消樂', gwdaily: '每日挑戰', gmj: '台灣麻將', gbanqi: '象棋暗棋', gsud0: '數獨（入門）', gsud1: '數獨（超簡單）', gsud2: '數獨（簡單）', gsud3: '數獨（普通）', gsud4: '數獨（難）' };
 
   function slow() {
     try { return window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches; } catch (e) { return false; }
@@ -2630,8 +2644,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
 
   /* ---------- 遊戲 ---------- */
   var GB = $('gBoard'), GMSGEL = $('gMsg'), GHINT = $('gHint'), GFLAG = $('gFlag');
-  var GSEL = { g2048: $('selG2048'), gsnake: $('selGSnake'), gmatch: $('selGMatch'), gmine: $('selGMine'), gmole: $('selGMole'), gbat: $('selGBat'), gsud: $('selGSud'), gtetris: $('selGTetris'), gsol: $('selGSol'), gtank: $('selGTank'), gpac: $('selGPac'), glode: $('selGLode'), gword: $('selGWord'), gwmatch: $('selGWMatch'), gwspell: $('selGWSpell'), gwsent: $('selGWSent'), gwlisten: $('selGWListen'), gwchain: $('selGWChain'), gwpop: $('selGWPop'), gwdaily: $('selGWDaily'), gmj: $('selGMj') };
-  var GAME = { sel: 'g2048', sudLv: 3, solDraw: 1, best: { g2048: 0, gsnake: 0, gmatch: 0, gmine: 0, gmole: 0, gbat: 0, gtetris: 0, gsol: 0, gtank: 0, gpac: 0, glode: 0, gword: 0, gwmatch: 0, gwspell: 0, gwsent: 0, gwlisten: 0, gwchain: 0, gwpop: 0, gwdaily: 0, gmj: 0, gsud0: 0, gsud1: 0, gsud2: 0, gsud3: 0, gsud4: 0 } };
+  var GSEL = { g2048: $('selG2048'), gsnake: $('selGSnake'), gmatch: $('selGMatch'), gmine: $('selGMine'), gmole: $('selGMole'), gbat: $('selGBat'), gsud: $('selGSud'), gtetris: $('selGTetris'), gsol: $('selGSol'), gtank: $('selGTank'), gpac: $('selGPac'), glode: $('selGLode'), gword: $('selGWord'), gwmatch: $('selGWMatch'), gwspell: $('selGWSpell'), gwsent: $('selGWSent'), gwlisten: $('selGWListen'), gwchain: $('selGWChain'), gwpop: $('selGWPop'), gwdaily: $('selGWDaily'), gmj: $('selGMj'), gbanqi: $('selGBanqi') };
+  var GAME = { sel: 'g2048', sudLv: 3, solDraw: 1, best: { g2048: 0, gsnake: 0, gmatch: 0, gmine: 0, gmole: 0, gbat: 0, gtetris: 0, gsol: 0, gtank: 0, gpac: 0, glode: 0, gword: 0, gwmatch: 0, gwspell: 0, gwsent: 0, gwlisten: 0, gwchain: 0, gwpop: 0, gwdaily: 0, gmj: 0, gbanqi: 0, gsud0: 0, gsud1: 0, gsud2: 0, gsud3: 0, gsud4: 0 } };
 
   function gStats(list) {
     [1, 2, 3].forEach(function (i) {
@@ -2740,7 +2754,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
 
   /* 遊戲模組拆檔懶載入：點選時才載入 g-<id>.js，模組註冊到 GAMES */
   var GAMES = {};
-  var GVER = '20261227.1';
+  var GVER = '20261227.2';
   window.GAMES = GAMES;
   window.GB = GB; window.GAME = GAME; window.FX = FX; window.WORDS = WORDS;
   window.el = el; window.gStats = gStats; window.gMsg = gMsg; window.gBest = gBest;
@@ -2864,6 +2878,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
       ['操作', '輪到你時點一張手牌打出。每一家出牌前都要按一下「▶」才會換下一家，讓你看清楚每張捨牌。電腦打出的牌若能碰、吃（只能吃上家）、槓或胡，畫面會出現按鈕，點「過」則繼續。自己回合可按「自摸胡！」「暗槓」「補槓」；電腦補槓時你能胡會出現「搶槓胡！」。摸到花牌自動補花。'],
       ['規則與計分', '底 100、每台 50，金額無上限（可為負）。放槍由放槍者付底＋台數×50；自摸三家各付。台數：門清1、自摸1、門清自摸3、平胡2、碰碰胡4、混一色4、清一色8、字一色16、小三元4、大三元8、小四喜8、大四喜16、三暗刻2、四暗刻5、三元刻/圈風刻/門風刻各1、花牌每張1、槓上開花1、搶槓1、海底撈月/河底撈魚1、全求人2、半求人1、莊家1、連莊每連加2台（連一拉一）。電腦也會碰、槓、胡。牌牆摸完流局，莊家連莊。'],
       ['小技巧', '先打孤張字牌和邊張（1、9），保留中間的搭子；注意三家捨牌，避免放槍給電腦。']
+    ],
+    gbanqi: [
+      ['目標', '象棋暗棋：32 顆棋（紅黑各 16 顆）蓋著洗牌放在 4×8 棋盤。你先翻一顆定顏色，之後輪流翻棋或移動，吃光對方棋子或讓對方無棋可走就贏。'],
+      ['操作', '點蓋著的棋翻開（算一步）；點自己的棋會亮起可走位置，綠框是移動、紅框是吃子，再點目標格。'],
+      ['規則與計分', '大小：將帥＞士仕＞象相＞車俥＞馬傌＞炮＞兵卒，同級可互吃；兵卒可以吃將帥，將帥不能吃兵卒。棋子每次上下左右走一格；炮走一格到空格，吃子要隔恰一個炮架跳吃（不限大小、不能吃蓋著的棋）。'],
+      ['小技巧', '翻棋前先看周圍有沒有敵方大棋，別把小棋送到將帥旁邊；炮留著隔山打牛，兵卒貼身威脅將帥最划算。']
     ],
     gword: [
       ['目標', '英文單字會從上方掉下來，在它碰到基地（紅色虛線）之前選出正確答案擊落它。共 3 條命，活得越久、答對越多分數越高。'],
