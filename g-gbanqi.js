@@ -278,7 +278,7 @@ GAMES.gbanqi = (function () {
   return {
     hint: '象棋暗棋：32 顆棋蓋著洗牌，你先翻棋定顏色（紅／黑）。輪流翻棋或移動：將帥>士仕>象相>車俥>馬傌>炮>兵卒，兵卒可吃將帥、將帥不能吃兵卒；炮要隔一個炮架跳吃。吃光對方或讓對方無棋可走就贏',
     mount: function () {
-      timers = [];
+      timers = []; GB.classList.add('banqi');
       var root = el('div', 'bq-root', GB);
       gridEl = el('div', 'bq-grid', root);
       infoEl = el('div', 'bq-info', root);
@@ -287,6 +287,6 @@ GAMES.gbanqi = (function () {
     reset: reset,
     stop: function () { timers.forEach(clearTimeout); timers = []; },
     resume: function () { if (!over && turn === 'ai') later(aiTurn, 400); },
-    kill: function () { timers.forEach(clearTimeout); timers = []; gridEl = null; }
+    kill: function () { timers.forEach(clearTimeout); timers = []; gridEl = null; GB.classList.remove('banqi'); }
   };
 })();
