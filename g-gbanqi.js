@@ -15,14 +15,15 @@ GAMES.gbanqi = (function () {
     return a.rank >= b.rank;
   }
   /* 從 i 出發所有合法步：{to, capture}；翻棋另外處理 */
-  function movesFrom(i) {
-    var p = board[i];
+  function movesFrom(i, bd) {
+    bd = bd || board;
+    var p = bd[i];
     if (!p || !p.face) return [];
     var r = Math.floor(i / COLS), c = i % COLS, out = [];
     [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(function (d) {
       var r1 = r + d[0], c1 = c + d[1];
       if (!inside(r1, c1)) return;
-      var j = idx(r1, c1), q = board[j];
+      var j = idx(r1, c1), q = bd[j];
       if (p.rank === 2) {
         // 炮：走一格到空格；吃子隔恰一個炮架跳吃（炮架可遠可近，炮架與目標之間不能有其他棋）
         if (!q) out.push({ to: j, capture: false });
@@ -30,7 +31,7 @@ GAMES.gbanqi = (function () {
         while (true) {
           r2 += d[0]; c2 += d[1];
           if (!inside(r2, c2)) break;
-          var cell = board[idx(r2, c2)];
+          var cell = bd[idx(r2, c2)];
           if (!cell) continue;
           screens++;
           if (screens === 2) {
@@ -151,33 +152,73 @@ GAMES.gbanqi = (function () {
     render();
     if (turn === 'ai') later(aiTurn, 650);
   }
+  /* 電腦 AI：兩層搜尋（我走完後對手最佳吃子）+ 翻棋位置評估 */
+  function material(bd, color) {
+    var v = 0;
+    bd.forEach(function (p) {
+      if (!p) return;
+      var val = p.face ? VALUE[p.rank] : 22; // 未翻開以期望值計
+      v += p.color === color ? val : -val;
+    });
+    return v;
+  }
+  function bestCaptureGain(bd, color) {
+    var best = 0;
+    for (var i = 0; i < 32; i++) {
+      var p = bd[i];
+      if (!p || !p.face || p.color !== color) continue;
+      movesFrom(i, bd).forEach(function (m) {
+        if (m.capture) best = Math.max(best, VALUE[bd[m.to].rank]);
+      });
+    }
+    return best;
+  }
   function aiTurn() {
     if (over) return;
     var aiColor = myColor === 'red' ? 'black' : 'red';
-    var best = null, bestScore = -1e9;
-    for (var i = 0; i < 32; i++) {
-      var p = board[i];
+    var candidates = [];
+    var i, p;
+    for (i = 0; i < 32; i++) {
+      p = board[i];
       if (!p || !p.face || p.color !== aiColor) continue;
-      movesFrom(i).forEach(function (m) {
-        var score = Math.random() * 4;
-        if (m.capture) score += VALUE[board[m.to].rank] * 2;
-        // 移動後是否會被吃（粗估：落點相鄰有能吃它的敵棋）
-        var r = Math.floor(m.to / COLS), c = m.to % COLS;
-        [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(function (d) {
-          var rr = r + d[0], cc = c + d[1];
-          if (!inside(rr, cc)) return;
-          var q = board[idx(rr, cc)];
-          if (q && q.face && q.color === myColor && q.rank !== 2 && canCapture(q, p))
-            score -= VALUE[p.rank];
-        });
-        if (score > bestScore) { bestScore = score; best = { from: i, to: m.to }; }
-      });
+      movesFrom(i).forEach(function (m) { candidates.push({ from: i, to: m.to, capture: m.capture }); });
     }
+    var best = null, bestScore = -1e9;
+    candidates.forEach(function (cand) {
+      var bd = board.slice();
+      var capturedVal = bd[cand.to] ? VALUE[bd[cand.to].rank] : 0;
+      bd[cand.to] = bd[cand.from]; bd[cand.from] = null;
+      // 我方子力變化 - 對手下一步最佳吃子（打折，因我方還能反吃/逃）
+      var score = material(bd, aiColor) - bestCaptureGain(bd, myColor) * 0.85
+        + capturedVal * 0.4 + Math.random() * 2;
+      // 炮的威脅加分：移動後能跳吃的位置越多越好
+      if (bd[cand.to].rank === 2) {
+        score += movesFrom(cand.to, bd).filter(function (m) { return m.capture; }).length * 6;
+      }
+      if (score > bestScore) { bestScore = score; best = cand; }
+    });
+    // 翻棋評估：靠自己大棋保護、遠離對手大棋的位置優先
     var facedown = [];
-    board.forEach(function (p, i) { if (p && !p.face) facedown.push(i); });
-    // 有好棋（能吃或安全移動）就走，否則翻棋
-    if (best && (bestScore > 8 || !facedown.length)) { doMove(best.from, best.to, 'ai'); return; }
-    if (facedown.length) { doFlip(facedown[Math.floor(Math.random() * facedown.length)], 'ai'); return; }
+    board.forEach(function (pp, ii) { if (pp && !pp.face) facedown.push(ii); });
+    var flipBest = null, flipScore = -1e9;
+    facedown.forEach(function (ii) {
+      var r = Math.floor(ii / COLS), c = ii % COLS, score = Math.random() * 3;
+      [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(function (d) {
+        var rr = r + d[0], cc = c + d[1];
+        if (!inside(rr, cc)) return;
+        var q = board[idx(rr, cc)];
+        if (!q || !q.face) return;
+        if (q.color === aiColor) score += VALUE[q.rank] * 0.25; // 自己大棋旁邊翻，翻出敵棋能吃
+        else score -= VALUE[q.rank] * 0.35; // 對手大棋旁邊翻，翻出自己小棋會被吃
+      });
+      if (score > flipScore) { flipScore = score; flipBest = ii; }
+    });
+    var baseMaterial = material(board, aiColor);
+    // 有明顯好棋（吃子或子力改善）就走，否則翻棋開局
+    if (best && (best.capture || !facedown.length || bestScore > baseMaterial + 6)) {
+      doMove(best.from, best.to, 'ai'); return;
+    }
+    if (flipBest !== null) { doFlip(flipBest, 'ai'); return; }
     if (best) { doMove(best.from, best.to, 'ai'); return; }
     checkEnd();
   }
