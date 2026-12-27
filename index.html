@@ -15,7 +15,7 @@
 <meta property="og:description" content="兩點距離角度、自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm／W 轉換，另附二十二款小遊戲與多益單字練習。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2218%22%20fill%3D%22%230B6B4E%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2210.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22/%3E%3Cpath%20d%3D%22M20%205.5v8M20%2026.5v8M5.5%2020h8M26.5%2020h8%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%222%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
 <title>工具及GAME</title>
-<meta name="claude:search" content="無線電工程小工具，含四個計算分頁與二十二款小遊戲。輸入兩點的度分秒座標與高度，算出水平距離、水平角與仰角；另有自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm 與瓦特互換，每頁都附公式與代入過程。遊戲分頁有 2048、貪吃蛇、消消樂、掃雷、打地鼠、棒球打擊、數獨、俄羅斯方塊、接龍、坦克大決戰、小精靈、Lode Runner、英文防衛戰、英文配對、拼字大師、句子重組、聽音辨字、英文接龍、單字消消樂、每日挑戰、台灣麻將、象棋暗棋，另有多益常用單字練習，十一種模式：閃卡、英中互選、克漏字、拼字、配對、聽音選字、聽寫、放著聽、跟讀、1小時聽英文，附 KK 音標、發音、間隔重複與每日目標。綠色卡片式版面，手機與電腦皆可用，支援深色模式，離線也能跑。">
+<meta name="claude:search" content="無線電工程小工具，含四個計算分頁與二十二款小遊戲。輸入兩點的度分秒座標與高度，算出水平距離、水平角與仰角；另有自由空間路徑損耗(FSL)、射頻視距(LOS)、dBm 與瓦特互換，每頁都附公式與代入過程。遊戲分頁有 2048、貪吃蛇、消消樂、掃雷、打地鼠、棒球打擊、數獨、俄羅斯方塊、接龍、坦克大決戰、小精靈、Lode Runner、英文防衛戰、英文配對、拼字大師、句子重組、聽音辨字、英文接龍、單字消消樂、每日挑戰、台灣麻將、象棋暗棋，另有多益常用單字練習，十二種模式：閃卡、英中互選、克漏字、拼字、配對、聽音選字、聽寫、放著聽、跟讀、1小時聽英文、每日AI新聞中英對照朗讀，附 KK 音標、發音、間隔重複與每日目標。綠色卡片式版面，手機與電腦皆可用，支援深色模式，離線也能跑。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -579,7 +579,7 @@ h2,h3{color:#6A1B9A}
 <div class="app" lang="zh-Hant">
   <div class="top">
     <h1>工具</h1>
-    <span class="ver" id="verNo">v2026.12.27.8</span>
+    <span class="ver" id="verNo">v2026.12.27.9</span>
     <button type="button" class="chip" id="btnLv">Lv.1</button>
     <button type="button" class="chip" id="btnSfx" aria-pressed="true" aria-label="音效開關">🔊 音效</button>
     <div class="seg fsseg" id="fsSeg" role="group" aria-label="字體大小">
@@ -853,6 +853,7 @@ h2,h3{color:#6A1B9A}
         <button type="button" data-m="play" aria-pressed="false">放著聽</button>
         <button type="button" data-m="shadow" aria-pressed="false">跟讀</button>
         <button type="button" data-m="hour" aria-pressed="false">1小時聽英文</button>
+        <button type="button" data-m="news" aria-pressed="false">每日AI新聞</button>
       </div>
     </div>
 
@@ -2396,6 +2397,88 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
     }), 1500);
   }
 
+  /* 每日AI新聞：Hacker News 熱門 AI 新聞，中英對照＋朗讀，每天一則 */
+  function newsStart() {
+    var s = stage();
+    var p = el('div', 'pstage', s);
+    el('div', 'fk', p).id = 'nDate';
+    el('div', 'fe', p).id = 'nEn';
+    el('div', 'fz', p).id = 'nZh';
+    el('div', 'fez', p).id = 'nMeta';
+    var row = el('div', 'pbar', s);
+    btn(row, 'wbtn ok', '🔊 唸英文', function () { if (NEWS.cur) speak(NEWS.cur.title); });
+    btn(row, 'wbtn', '🔊 唸中文', function () { if (NEWS.cur && NEWS.cur.zh) speak(NEWS.cur.zh, true); });
+    btn(row, 'wbtn', '中英都唸', function () {
+      if (!NEWS.cur) return;
+      speak(NEWS.cur.title);
+      later(function () { if (NEWS.cur && NEWS.cur.zh) speak(NEWS.cur.zh, true); }, 4500);
+    });
+    btn(row, 'wbtn', '換一則', function () { newsLoad(true); });
+    var linkRow = el('div', 'pbar', s);
+    var a = el('a', 'wbtn', linkRow); a.id = 'nLink'; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = '看原文'; a.style.display = 'none';
+    newsLoad(false);
+  }
+  var NEWS = { cur: null, list: [], idx: 0 };
+  function newsShow() {
+    var n = NEWS.cur;
+    if (!n || !$('nEn')) return;
+    var d = new Date();
+    $('nDate').textContent = '📰 ' + d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate() + ' AI 新聞';
+    $('nEn').textContent = n.title;
+    $('nZh').textContent = n.zh || '翻譯中…';
+    $('nMeta').textContent = '來源 Hacker News・熱度 ' + (n.points || 0) + '・留言 ' + (n.comments || 0);
+    var a = $('nLink');
+    if (n.url) { a.href = n.url; a.style.display = ''; } else a.style.display = 'none';
+    wStats([['日期', (d.getMonth() + 1) + '/' + d.getDate()], ['熱度', String(n.points || 0)], ['第', (NEWS.idx + 1) + '／' + NEWS.list.length]]);
+  }
+  function newsTranslate(n) {
+    var done = function (zh) { n.zh = zh; if (NEWS.cur === n) newsShow(); };
+    var url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(n.title) + '&langpair=en|zh-TW';
+    fetch(url).then(function (r) { return r.json(); }).then(function (j) {
+      var zh = (j && j.responseData && j.responseData.translatedText) || '';
+      if (zh && zh.indexOf('MYMEMORY WARNING') < 0) { done(zh); return; }
+      throw new Error('quota');
+    }).catch(function () {
+      var g = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-TW&dt=t&q=' + encodeURIComponent(n.title);
+      fetch(g).then(function (r) { return r.json(); }).then(function (j) {
+        var zh = (j && j[0] && j[0][0] && j[0][0][0]) || '';
+        done(zh || '（翻譯暫時無法取得，可先唸英文）');
+      }).catch(function () { done('（翻譯暫時無法取得，可先唸英文）'); });
+    });
+  }
+  function newsLoad(next) {
+    if (next && NEWS.list.length) {
+      NEWS.idx = (NEWS.idx + 1) % NEWS.list.length;
+      NEWS.cur = NEWS.list[NEWS.idx];
+      newsShow();
+      if (!NEWS.cur.zh) newsTranslate(NEWS.cur);
+      return;
+    }
+    if ($('nEn')) $('nEn').textContent = '抓取今日 AI 新聞中…';
+    var since = Math.floor(Date.now() / 1000) - 86400 * 2;
+    var url = 'https://hn.algolia.com/api/v1/search?query=' + encodeURIComponent('AI artificial intelligence') +
+      '&tags=story&hitsPerPage=20&numericFilters=' + encodeURIComponent('created_at_i>' + since + ',points>20');
+    fetch(url).then(function (r) { return r.json(); }).then(function (j) {
+      var hits = (j.hits || []).filter(function (h) { return h.title; });
+      hits.sort(function (a, b) { return (b.points || 0) - (a.points || 0); });
+      NEWS.list = hits.slice(0, 10).map(function (h) {
+        return { title: h.title, url: h.url || ('https://news.ycombinator.com/item?id=' + h.objectID),
+          points: h.points, comments: h.num_comments, zh: '' };
+      });
+      if (!NEWS.list.length) throw new Error('empty');
+      // 依日期固定挑一則（每天不同、同一天固定），「換一則」可看其他
+      NEWS.idx = dayNo() % NEWS.list.length;
+      NEWS.cur = NEWS.list[NEWS.idx];
+      newsShow();
+      newsTranslate(NEWS.cur);
+      wMsg('每天一則 AI 新聞，中英對照，可按朗讀');
+    }).catch(function () {
+      if ($('nEn')) $('nEn').textContent = '新聞抓取失敗，檢查網路後按「換一則」重試';
+      wMsg('新聞抓取失敗', 'lose');
+    });
+  }
+
   /* 跟讀 */
   var SRClass = (function () {
     try { return window.SpeechRecognition || window.webkitSpeechRecognition || null; } catch (e) { return null; }
@@ -2464,9 +2547,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
   var MODES = {
     card: cardStart, en2zh: pickStart, zh2en: pickStart, cloze: pickStart,
     spell: typeStart, match: matchStart, lpick: pickStart, dict: typeStart,
-    play: playStart, shadow: shadowStart, hour: hourStart
+    play: playStart, shadow: shadowStart, hour: hourStart, news: newsStart
   };
-  var HEAR = { lpick: 1, dict: 1, play: 1, shadow: 1, hour: 1 };
+  var HEAR = { lpick: 1, dict: 1, play: 1, shadow: 1, hour: 1, news: 1 };
   function wMode(m, keep) {
     if (!MODES[m]) m = 'card';
     hush();
@@ -2865,7 +2948,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GeoCore;
 
   /* 遊戲模組拆檔懶載入：點選時才載入 g-<id>.js，模組註冊到 GAMES */
   var GAMES = {};
-  var GVER = '20261227.8';
+  var GVER = '20261227.9';
   window.GAMES = GAMES;
   window.GB = GB; window.GAME = GAME; window.FX = FX; window.WORDS = WORDS;
   window.el = el; window.gStats = gStats; window.gMsg = gMsg; window.gBest = gBest;
