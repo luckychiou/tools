@@ -291,12 +291,7 @@ GAMES.gmj = (function () {
     }
     // 電腦碰／槓（跳過玩家吃牌優先權簡化：玩家可碰吃時先問玩家）
     if (from !== 0 && offerClaim(false)) return;
-    for (i = 1; i < 4; i++) {
-      if (i === from) continue;
-      var c = counts(hands[i]);
-      if (c[t] >= 3) { aiKong(i, t, from); return; }
-      if (c[t] >= 2 && (t >= 27 || Math.random() < (0.15 + (window.GLEVEL10?GLEVEL10():4) * 0.09))) { aiPong(i, t, from); return; }
-    }
+    if (aiClaimCheck(from)) return;
     nextTurn((from + 1) % 4);
   }
   function removeTiles(i, t, n) {
@@ -375,13 +370,8 @@ GAMES.gmj = (function () {
     list.push(['過', function () {
       actions([]);
       // 過了之後電腦仍可碰槓
-      var from = lastFrom, tt = lastTile;
-      for (var i = 1; i < 4; i++) {
-        if (i === from) continue;
-        var cc = counts(hands[i]);
-        if (cc[tt] >= 3) { aiKong(i, tt, from); return; }
-        if (cc[tt] >= 2 && (tt >= 27 || Math.random() < 0.55)) { aiPong(i, tt, from); return; }
-      }
+      var from = lastFrom;
+      if (aiClaimCheck(from)) return;
       nextTurn((from + 1) % 4);
     }]);
     actions(list);
@@ -447,21 +437,328 @@ GAMES.gmj = (function () {
     render();
     waitNext('▶ ' + NAMES[i] + '出牌', function () { if (!over) aiDrawDiscard(i, false); });
   }
-  function aiDiscardChoice(hand) {
-    if (Math.random() < Math.max(0, 0.65 - (window.GLEVEL10?GLEVEL10():4) * 0.08)) return hand[Math.floor(Math.random() * hand.length)];
-    var c = counts(hand), best = hand[0], bestScore = 1e9;
-    hand.forEach(function (t) {
-      var v = c[t] * 10;
-      if (t < 27) {
-        if (t % 9 > 0) v += c[t - 1] * 4;
-        if (t % 9 < 8) v += c[t + 1] * 4;
-        if (t % 9 > 1) v += c[t - 2] * 2;
-        if (t % 9 < 7) v += c[t + 2] * 2;
+  /* ===== 電腦 AI：向聽數 + 有效進張(ukeire) + 台數價值 + 後段防守 =====
+     等級 idx 0-9（畫面 1-10 級）：低級靠失誤率與雜訊弱化，絕不亂改規則；
+     4 級起用向聽，5 級起加進張，中級防守弱，8-10 級全力（向聽→進張→安全牌）。 */
+  var MJ_BLUNDER = [0.50, 0.40, 0.30, 0.15, 0.08, 0.05, 0.03, 0.01, 0.005, 0];
+  var MJ_NOISE = [4200, 3200, 2200, 900, 480, 300, 180, 60, 25, 0];
+  var MJ_DEF = [0, 0, 0.10, 0.25, 0.40, 0.55, 0.70, 1, 1, 1];
+  function mjLvl() { return window.GLEVEL10 ? GLEVEL10() : 4; }
+  /* 向聽數：16 張制胡牌 = 5 組面子 + 1 將。聽牌=0、胡牌=-1。
+     c 為 34 種牌計數，meldCount 為已副露（吃碰槓）組數。DFS 枚舉面子/搭子/將，取最佳拆解。 */
+  var shantenCache = {}, shantenCacheSize = 0;
+  function shantenOf(c, meldCount) {
+    var key = meldCount + String.fromCharCode.apply(null, c);
+    var hit = shantenCache[key];
+    if (hit !== undefined) return hit;
+    var need = 5 - meldCount, cc = c.slice(), best = 99, memo = {};
+    (function dfs(pos, m, t, p) {
+      while (pos < 34 && !cc[pos]) pos++;
+      if (pos >= 34) {
+        var tt = Math.min(t, Math.max(0, need - m));
+        var s = 2 * need - 2 * m - tt - p;
+        if (s < best) best = s;
+        return;
       }
-      v += Math.random() * 3;
-      if (v < bestScore) { bestScore = v; best = t; }
-    });
+      var k = pos + ',' + m + ',' + t + ',' + p + ',' + String.fromCharCode.apply(null, cc.slice(pos));
+      if (memo[k]) return;
+      memo[k] = 1;
+      var suit = pos < 27, r = pos % 9;
+      if (m < need && cc[pos] >= 3) { cc[pos] -= 3; dfs(pos, m + 1, t, p); cc[pos] += 3; }
+      if (m < need && suit && r <= 6 && cc[pos + 1] && cc[pos + 2]) {
+        cc[pos]--; cc[pos + 1]--; cc[pos + 2]--; dfs(pos, m + 1, t, p);
+        cc[pos]++; cc[pos + 1]++; cc[pos + 2]++;
+      }
+      if (cc[pos] >= 2) {
+        if (!p) { cc[pos] -= 2; dfs(pos, m, t, 1); cc[pos] += 2; }
+        if (t < need - m) { cc[pos] -= 2; dfs(pos, m, t + 1, p); cc[pos] += 2; }
+      }
+      if (suit && t < need - m) {
+        if (r <= 7 && cc[pos + 1]) { cc[pos]--; cc[pos + 1]--; dfs(pos, m, t + 1, p); cc[pos]++; cc[pos + 1]++; }
+        if (r <= 6 && cc[pos + 2]) { cc[pos]--; cc[pos + 2]--; dfs(pos, m, t + 1, p); cc[pos]++; cc[pos + 2]++; }
+      }
+      cc[pos]--; dfs(pos, m, t, p); cc[pos]++;
+    })(0, 0, 0, 0);
+    if (++shantenCacheSize > 30000) { shantenCache = {}; shantenCacheSize = 0; }
+    shantenCache[key] = best;
     return best;
+  }
+  /* 有效進張：摸到能讓向聽進步的牌種與剩餘張數（扣除已見：自己手牌、捨牌河、副露） */
+  function ukeireOf(c, meldCount, visible, baseShanten) {
+    var types = 0, total = 0, tiles = [];
+    for (var x = 0; x < 34; x++) {
+      var remain = 4 - (visible ? visible[x] : c[x]);
+      if (remain <= 0) continue;
+      // 只驗與手牌有關聯的牌（同張或同花色 ±2），孤張不可能讓向聽進步
+      var related = c[x] > 0;
+      if (!related && x < 27) {
+        var r = x % 9;
+        related = (r > 0 && c[x - 1]) || (r < 8 && c[x + 1]) ||
+          (r > 1 && c[x - 2]) || (r < 7 && c[x + 2]);
+      }
+      if (!related) continue;
+      c[x]++;
+      if (shantenOf(c, meldCount) < baseShanten) { types++; total += remain; tiles.push(x); }
+      c[x]--;
+    }
+    return { types: types, count: total, tiles: tiles };
+  }
+  function honorTaiValue(t, ctx) { // 字牌刻子台數價值：三元/圈風/門風 = 1 台
+    if (t >= 31) return 1;
+    if (t === 27 + ctx.roundWind) return 1;
+    if (t === 27 + ctx.seatWind) return 1;
+    return 0;
+  }
+  /* 棄牌後手牌形狀價值：字牌對子、對子/刻子、清一色/混一色傾向、孤張懲罰 */
+  function shapeBonus(c, ctx) {
+    var v = 0, suitTiles = [0, 0, 0], honorTiles = 0, i;
+    for (i = 0; i < 34; i++) {
+      if (!c[i]) continue;
+      if (i < 27) suitTiles[Math.floor(i / 9)] += c[i]; else honorTiles += c[i];
+      if (c[i] === 2) v += i >= 27 ? 14 + honorTaiValue(i, ctx) * 46 : 7;
+      if (c[i] >= 3) v += i >= 27 ? 30 + honorTaiValue(i, ctx) * 70 : 16;
+      if (c[i] === 1) {
+        if (i >= 27) v -= honorTaiValue(i, ctx) ? 4 : 16; // 孤張客風優先打
+        else {
+          var r = i % 9, near = (r > 0 && c[i - 1]) || (r < 8 && c[i + 1]) ||
+            (r > 1 && c[i - 2]) || (r < 7 && c[i + 2]);
+          if (!near) v -= (r === 0 || r === 8) ? 18 : 10; // 孤張邊張優先打
+        }
+      }
+    }
+    (ctx.meldTiles || []).forEach(function (t) {
+      if (t < 27) suitTiles[Math.floor(t / 9)]++; else honorTiles++;
+    });
+    var sorted = suitTiles.slice().sort(function (a, b) { return b - a; });
+    if (sorted[0] >= 9) { // 往清一色（8台）/混一色（4台）靠
+      v += (sorted[0] - 8) * (sorted[1] === 0 ? 26 : 15) - sorted[1] * 12 - sorted[2] * 12;
+      if (sorted[1] === 0 && honorTiles === 0) v += 60;
+    }
+    return v;
+  }
+  /* 每張牌的危險度 0-100：中張最危險；已見越多越安全；對手捨過的現物最安全，筋牌次之 */
+  function dangerTable(ctx) {
+    var danger = new Array(34).fill(0);
+    for (var t = 0; t < 34; t++) {
+      var base;
+      if (t >= 27) base = honorTaiValue(t, ctx) ? 26 : 18;
+      else { var r = t % 9; base = [28, 38, 48, 58, 62, 58, 48, 38, 28][r]; }
+      var seen = ctx.visible ? ctx.visible[t] : 0;
+      if (seen >= 4) { danger[t] = 0; continue; }
+      if (seen === 3) base *= 0.22;
+      else if (seen === 2) base *= 0.55;
+      var worst = 0;
+      (ctx.opponents || []).forEach(function (o) {
+        var w = o.threat; // 0-1：副露多/後段越高
+        if (!w) return;
+        var f = 1;
+        if (o.pileSet[t]) f = 0.12; // 現物
+        else if (t < 27) {
+          var rr = t % 9;
+          if ((rr >= 3 && o.pileSet[t - 3]) || (rr <= 5 && o.pileSet[t + 3])) f = 0.62; // 筋
+        }
+        if (base * w * f > worst) worst = base * w * f;
+      });
+      danger[t] = worst;
+    }
+    return danger;
+  }
+  /* 評估所有棄牌候選，回傳排序後清單（分數高 = 優先打） */
+  function evaluateDiscards(hand, meldCount, ctx, lvl) {
+    var c0 = counts(hand), seenTile = {}, cands = [];
+    hand.forEach(function (t) {
+      if (seenTile[t]) return;
+      seenTile[t] = 1;
+      var c = c0.slice(); c[t]--;
+      cands.push({ tile: t, counts: c, shanten: shantenOf(c, meldCount) });
+    });
+    var bestShanten = Math.min.apply(null, cands.map(function (x) { return x.shanten; }));
+    var danger = dangerTable(ctx);
+    // 防守權重：自己聽牌主攻、一向聽攻守兼顧、二向聽以上後段棄胡防守
+    var threatMax = 0;
+    (ctx.opponents || []).forEach(function (o) { threatMax = Math.max(threatMax, o.threat); });
+    var defW = 0;
+    if (threatMax > 0) {
+      if (bestShanten <= 0) defW = 26;
+      else if (bestShanten === 1) defW = 130;
+      else defW = ctx.wallLeft <= 16 ? 520 : 300;
+      defW *= MJ_DEF[lvl] * threatMax;
+    }
+    var useUkeire = lvl >= 3;
+    cands.forEach(function (x) {
+      x.shape = shapeBonus(x.counts, ctx);
+      x.danger = danger[x.tile];
+      x.ukeire = { types: 0, count: 0, tiles: [] };
+    });
+    if (useUkeire) {
+      // 只對最佳向聽中形狀前 8 名算進張，控制手機耗時
+      var top = cands.filter(function (x) { return x.shanten === bestShanten; })
+        .sort(function (a, b) { return (b.shape - b.danger * defW) - (a.shape - a.danger * defW); })
+        .slice(0, 8);
+      top.forEach(function (x) {
+        var visible = ctx.visible ? ctx.visible.slice() : x.counts.slice();
+        // ctx.visible 已含棄牌前手牌，打出的牌仍算已見一張，不再加
+        x.ukeire = ukeireOf(x.counts, meldCount, visible, x.shanten);
+      });
+    }
+    cands.forEach(function (x) {
+      x.score = -x.shanten * 10000
+        + x.ukeire.count * 120 + x.ukeire.types * 90
+        + x.shape
+        - x.danger * defW
+        + Math.random() * MJ_NOISE[lvl];
+    });
+    cands.sort(function (a, b) { return b.score - a.score; });
+    return cands;
+  }
+  function chooseDiscardPure(hand, meldCount, ctx, lvl) {
+    if (Math.random() < MJ_BLUNDER[lvl]) {
+      return hand[Math.floor(Math.random() * hand.length)];
+    }
+    return evaluateDiscards(hand, meldCount, ctx, lvl)[0].tile;
+  }
+  /* 由目前牌局組 AI 上下文（已見牌、對手威脅） */
+  function aiContext(i) {
+    var visible = counts(hands[i]), opponents = [];
+    for (var p = 0; p < 4; p++) {
+      piles[p].forEach(function (t) { visible[t]++; });
+      melds[p].forEach(function (m) { m.tiles.forEach(function (t) { visible[t]++; }); });
+    }
+    for (var q = 0; q < 4; q++) {
+      if (q === i) continue;
+      var threat = 0;
+      if (melds[q].length >= 4) threat = 1;
+      else if (melds[q].length === 3) threat = 0.9;
+      else if (melds[q].length === 2 && wall.length <= 36) threat = 0.45;
+      else if (wall.length <= 16) threat = 0.55;
+      else if (wall.length <= 28) threat = 0.25;
+      var pileSet = {};
+      piles[q].forEach(function (t) { pileSet[t] = 1; });
+      opponents.push({ seat: q, meldCount: melds[q].length, threat: threat, pileSet: pileSet });
+    }
+    return {
+      visible: visible, opponents: opponents, wallLeft: wall.length,
+      seatWind: seatWind(i), roundWind: roundWind,
+      meldTiles: melds[i].reduce(function (a, m) { return a.concat(m.tiles); }, [])
+    };
+  }
+  function aiDiscardChoiceFor(i) {
+    return chooseDiscardPure(hands[i], melds[i].length, aiContext(i), mjLvl());
+  }
+  /* 吃/碰/槓決策：模擬副露後最佳棄牌的向聽與進張，對比不副露。
+     回傳 {take, afterShanten, afterUkeire, passShanten} */
+  function claimEvalPure(hand, meldCount, t, kind, option, ctx, lvl) {
+    if (lvl < 3) { // 低級不做昂貴模擬，機率式副露
+      return { take: Math.random() < [0.30, 0.40, 0.50][lvl] || (t >= 27 && Math.random() < 0.7),
+        afterShanten: 99, afterUkeire: 0, passShanten: 99, passUkeire: 0 };
+    }
+    var c = counts(hand);
+    var passShanten = shantenOf(c, meldCount);
+    var passUkeire = ukeireOf(c, meldCount, ctx.visible, passShanten);
+    var rest = hand.slice();
+    function remove(x, n) {
+      for (var k = 0; k < n; k++) rest.splice(rest.indexOf(x), 1);
+    }
+    var taiBonus = 0;
+    if (kind === 'pong') { remove(t, 2); taiBonus = honorTaiValue(t, ctx); }
+    else if (kind === 'kong') { remove(t, 3); taiBonus = honorTaiValue(t, ctx); }
+    else { option.forEach(function (x) { remove(x, 1); }); }
+    var afterShanten, afterUkeire;
+    if (kind === 'kong') { // 槓後補牌：以補牌前手牌向聽/進張估
+      var ck = counts(rest);
+      afterShanten = shantenOf(ck, meldCount + 1);
+      afterUkeire = ukeireOf(ck, meldCount + 1, ctx.visible, afterShanten);
+    } else {
+      var best = evaluateDiscards(rest, meldCount + 1,
+        Object.assign({}, ctx, { opponents: [] }), Math.max(lvl, 7))[0];
+      afterShanten = best.shanten;
+      afterUkeire = best.ukeire;
+    }
+    var take;
+    {
+      var noise = lvl >= 7 ? 0 : (Math.random() - 0.5) * (7 - lvl);
+      if (afterShanten < passShanten) take = true; // 向聽進步就副露搶速度
+      else if (afterShanten === passShanten) {
+        take = afterUkeire.count + taiBonus * 14 + noise >= passUkeire.count - 2 ||
+          (afterShanten === 0 && afterUkeire.count >= 4);
+      } else {
+        take = taiBonus > 0 && passShanten >= 3 && afterShanten === passShanten + 1 &&
+          kind === 'kong' && ctx.wallLeft > 24;
+      }
+      if (kind === 'chow' && afterShanten >= passShanten && lvl >= 7) {
+        // 高級吃牌保守：不進向聽就不吃（保留門清與彈性），除非聽牌且進張夠寬
+        take = afterShanten === 0 && afterUkeire.count >= 6;
+      }
+    }
+    return { take: take, afterShanten: afterShanten, afterUkeire: afterUkeire.count,
+      passShanten: passShanten, passUkeire: passUkeire.count };
+  }
+  function chowOptionsFor(hand, t) {
+    var opts = [], c = counts(hand);
+    if (t >= 27) return opts;
+    [[t - 2, t - 1], [t - 1, t + 1], [t + 1, t + 2]].forEach(function (p) {
+      if (p[0] < 0 || p[1] > 26) return;
+      if (Math.floor(p[0] / 9) !== Math.floor(t / 9) || Math.floor(p[1] / 9) !== Math.floor(t / 9)) return;
+      if (c[p[0]] && c[p[1]]) opts.push(p);
+    });
+    return opts;
+  }
+  function aiChow(i, option, t, from) {
+    option.forEach(function (x) { hands[i].splice(hands[i].indexOf(x), 1); });
+    melds[i].push({ type: 'chow', tiles: [option[0], t, option[1]].sort(function (a, b) { return a - b; }), concealed: false });
+    piles[from].pop(); lastTile = null;
+    gMsg(NAMES[i] + ' 吃 ' + tname(t));
+    sfx('tap'); render();
+    waitNext('▶ ' + NAMES[i] + '出牌', function () { if (!over) aiDiscard(i); });
+  }
+  /* 電腦副露檢查：碰/槓優先於吃，吃只能吃上家（下家吃 from 的牌） */
+  function aiClaimCheck(from) {
+    var t = lastTile, lvl = mjLvl(), i;
+    for (i = 1; i < 4; i++) {
+      if (i === from) continue;
+      var c = counts(hands[i]), ctx = aiContext(i);
+      if (c[t] >= 3 && claimEvalPure(hands[i], melds[i].length, t, 'kong', null, ctx, lvl).take) {
+        aiKong(i, t, from); return true;
+      }
+      if (c[t] >= 2 && claimEvalPure(hands[i], melds[i].length, t, 'pong', null, ctx, lvl).take) {
+        aiPong(i, t, from); return true;
+      }
+    }
+    var next = (from + 1) % 4;
+    if (next !== 0) {
+      var opts = chowOptionsFor(hands[next], t);
+      if (opts.length) {
+        var ctx2 = aiContext(next), bestOpt = null, bestEv = null;
+        opts.forEach(function (o) {
+          var ev = claimEvalPure(hands[next], melds[next].length, t, 'chow', o, ctx2, lvl);
+          if (!bestEv || ev.afterShanten < bestEv.afterShanten ||
+            (ev.afterShanten === bestEv.afterShanten && ev.afterUkeire > bestEv.afterUkeire)) {
+            bestEv = ev; bestOpt = o;
+          }
+        });
+        if (bestEv && bestEv.take) { aiChow(next, bestOpt, t, from); return true; }
+      }
+    }
+    return false;
+  }
+  /* 暗槓/補槓決策：槓後向聽不退步、或聽牌進張不變窄太多才槓 */
+  function kongSelfDecision(i, t, isAdded) {
+    var lvl = mjLvl();
+    if (lvl < 3) return Math.random() < 0.75;
+    var ctx = aiContext(i);
+    var bestDiscard = evaluateDiscards(hands[i], melds[i].length,
+      Object.assign({}, ctx, { opponents: [] }), Math.max(lvl, 7))[0];
+    var rest = hands[i].slice();
+    var removeN = isAdded ? 1 : 4;
+    for (var k = 0; k < removeN; k++) rest.splice(rest.indexOf(t), 1);
+    var ck = counts(rest);
+    var meldAfter = melds[i].length + (isAdded ? 0 : 1);
+    var afterShanten = shantenOf(ck, meldAfter);
+    var afterUkeire = ukeireOf(ck, meldAfter, ctx.visible, afterShanten);
+    if (afterShanten > bestDiscard.shanten) return false; // 槓了向聽退步不槓
+    if (bestDiscard.shanten === 0 && afterUkeire.count < bestDiscard.ukeire.count * 0.6) return false;
+    if (isAdded && wall.length <= 14 && bestDiscard.shanten >= 1) return false; // 後段防搶槓/放槍
+    return true;
   }
   function aiDrawDiscard(i, fromKong) {
     if (over || !root) return;
@@ -474,7 +771,7 @@ GAMES.gmj = (function () {
     // 電腦暗槓／補槓
     var c = counts(hands[i]), k;
     for (k = 0; k < 34; k++) {
-      if (c[k] === 4) {
+      if (c[k] === 4 && kongSelfDecision(i, k, false)) {
         removeTiles(i, k, 4);
         melds[i].push({ type: 'kong', tiles: [k, k, k, k], concealed: true });
         gMsg(NAMES[i] + ' 暗槓');
@@ -485,7 +782,7 @@ GAMES.gmj = (function () {
     }
     for (var m = 0; m < melds[i].length; m++) {
       var mm = melds[i][m];
-      if (mm.type === 'pong' && c[mm.tiles[0]] >= 1) {
+      if (mm.type === 'pong' && c[mm.tiles[0]] >= 1 && kongSelfDecision(i, mm.tiles[0], true)) {
         var tt = mm.tiles[0];
         if (canWin(hands[0].concat([tt]), melds[0].length)) {
           phase = 'claim';
@@ -511,7 +808,7 @@ GAMES.gmj = (function () {
     aiDiscard(i);
   }
   function aiDiscard(i) {
-    var t = aiDiscardChoice(hands[i]);
+    var t = aiDiscardChoiceFor(i);
     hands[i].splice(hands[i].indexOf(t), 1);
     piles[i].push(t);
     lastTile = t; lastFrom = i;
@@ -583,6 +880,13 @@ GAMES.gmj = (function () {
     reset: newMatch,
     stop: function () { clearTimers(); },
     resume: function () { if (!over && phase === 'ai') later(function () { nextTurn((lastFrom + 1) % 4); }, 400); },
-    kill: function () { clearTimers(); root = null; GB.classList.remove('mj'); }
+    kill: function () { clearTimers(); root = null; GB.classList.remove('mj'); },
+    _test: { shanten: function (hand, meldCount) { return shantenOf(counts(hand), meldCount || 0); },
+      ukeire: function (hand, meldCount, visible) {
+        var c = counts(hand);
+        return ukeireOf(c, meldCount || 0, visible || c.slice(), shantenOf(c, meldCount || 0));
+      },
+      evaluateDiscards: evaluateDiscards, chooseDiscard: chooseDiscardPure,
+      claimEval: claimEvalPure, chowOptionsFor: chowOptionsFor, canWin: canWin }
   };
 })();
